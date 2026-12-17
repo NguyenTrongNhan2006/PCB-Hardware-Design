@@ -1,0 +1,33 @@
+# KiCad local settings, locks, and backups
+*.kicad_prl
+*.lck
+*-backups/
+fp-info-cache
+*.kicad_sch-bak
+*.kicad_pcb-bak
+
+# Embedded C/C++ build and CMake artifacts
+**/11_Firmware/build/
+**/11_Firmware/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.obj
+*.elf
+*.d
+
+# VS Code caches and local settings
+.vscode/ipch/
+.vscode/browse.VC.db*
+.vscode/*.local.json
+.history/
+
+# Temporary files and OS metadata
+*.bak
+*.bck
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
