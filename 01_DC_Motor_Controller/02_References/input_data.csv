@@ -1,0 +1,46 @@
+id,parameter,symbol,min,typ,max,unit,condition,source_id,location,data_class,used_by
+IN-01,VM operating voltage DRV8701,VM_drv,5.9,,45,V,Recommended operating,S1,p.5 §6.3; p.7 §6.5,SRC,REQ-PWR-01 C-06
+IN-02,VM absolute maximum DRV8701,VM_drv_abs,-0.3,,47,V,Absolute maximum,S1,p.5 §6.1,SRC,REQ-PWR-03
+IN-03,Current shunt amplifier gain,AV,18,20,22,V/V,50 mV < VSP < 200 mV; VSN = GND,S1,p.8 §6.5,SRC,C-02 C-13
+IN-04,SO output offset,VOFF,,0.05,0.25,V,VSP = VSN = GND,S1,p.8 §6.5,SRC,C-02 C-13
+IN-05,PWM current regulation off-time,tOFF,,25,,us,,S1,p.8 §6.5,SRC,C-05
+IN-06,PWM blanking time,tBLANK,,2,,us,,S1,p.8 §6.5,SRC,C-05
+IN-07,VDS overcurrent trip level,VDS_OCP,0.8,1.0,,V,High-side VM-SHx; low-side SHx-SP,S1,p.8 §6.5,SRC,C-03
+IN-08,VSP overcurrent trip level,VSP_OCP,0.8,1.0,,V,VSP w.r.t. GND,S1,p.8 §6.5,SRC,C-03
+IN-09,Overcurrent deglitch / retry time,tOCP / tRETRY,,4.5 / 3000,,us,,S1,p.8 §6.5,SRC,REQ-PROT-03
+IN-10,Charge pump current capacity,IVCP,10,,,mA,8 V < VM < 12 V (12 mA min for VM > 12 V),S1,p.7 §6.5,SRC,C-06
+IN-11,High-side VGS gate drive,VGHS,8.5,9.5,10.5,V,VM > 12 V (VM = 8 V: 5.5-7.0 V),S1,p.7 §6.5,SRC,C-06
+IN-12,Applied PWM frequency limit,fPWM_max,,,100,kHz,PH/EN or IN1/IN2,S1,p.5 §6.3,SRC,REQ-CTL-02
+IN-13,IDRIVE source / sink setting (selected),IDRIVE,,100 / 200,,mA,IDRIVE pin High-Z or >500 kOhm to GND,S1,p.20 Table 5/6,SRC,C-06 C-07
+IN-14,Output dead time,tDEAD,,380,,ns,Observed tDEAD depends on IDRIVE,S1,p.7 §6.5,SRC,C-07
+IN-15,Thermal shutdown die temperature,TTSD,150,,,degC,Hysteresis 20 degC,S1,p.8 §6.5,SRC,REQ-PROT-05
+IN-16,VM UVLO falling threshold,VUVLO,,5.4,5.8,V,VM falling,S1,p.8 §6.5,SRC,REQ-PROT-01
+IN-17,AVDD / DVDD regulator output,AVDD/DVDD,,4.8 / 3.3,,V,0-30 mA load each,S1,p.7 §6.5,SRC,C-13
+IN-18,VREF input range for chopping,VREF,0.3,,AVDD,V,Accuracy degraded below 0.3 V,S1,p.8 §6.5,SRC,C-02
+IN-19,MOSFET VDS rating,VDS_fet,,,60,V,Absolute maximum,S2,p.1 Abs Max,SRC,REQ-PWR-03
+IN-20,MOSFET RDS(on) at VGS = 10 V,RDS10,,1.8,2.2,mOhm,ID = 28 A; TA = 25 degC,S2,p.3 §5.1,SRC,C-03 C-07
+IN-21,MOSFET RDS(on) at VGS = 4.5 V,RDS45,,2.6,3.3,mOhm,ID = 28 A; TA = 25 degC,S2,p.3 §5.1,SRC,C-06
+IN-22,Normalized RDS(on) at TC = 125 degC,kT125,,1.55,,-,VGS = 10 V; ID = 28 A; read from graph,S2,p.6 Fig. 8,SRC,C-03 C-07
+IN-23,Total gate charge at 10 V,Qg,,41,53,nC,VDS = 30 V; ID = 28 A,S2,p.3 §5.1,SRC,C-06
+IN-24,Gate-to-drain charge,Qgd,,6.7,,nC,VDS = 30 V; ID = 28 A,S2,p.3 §5.1,SRC,C-06 C-07
+IN-25,Output charge,Qoss,,83,,nC,VDS = 30 V; VGS = 0 V,S2,p.3 §5.1,SRC,C-07
+IN-26,Body diode reverse recovery charge,Qrr,,145,,nC,VDS = 30 V; IF = 28 A; di/dt = 300 A/us,S2,p.3 §5.1,SRC,C-07
+IN-27,Body diode forward voltage,VSD,,0.8,1.0,V,ISD = 28 A,S2,p.3 §5.1,SRC,C-07
+IN-28,Junction-to-ambient thermal resistance,RthJA,,40,50,degC/W,1 in2 2-oz Cu pad on FR4 (typ p.1; max p.3),S2,p.1 note (1); p.3 §5.2,SRC,C-07 C-10
+IN-29,Pulsed drain current,IDM,,,400,A,TA = 25 degC; pulse <= 100 us; duty <= 1%,S2,p.1 Abs Max,SRC,C-03
+IN-30,Max junction temperature,TJmax,,,175,degC,,S2,p.1 Abs Max,SRC,REQ-THM-01
+IN-31,Reference motor nominal voltage,VN_mot,,12,,V,maxon RE 40 148866 (150 W graphite brush),S3,product page data,SRC-INDIRECT,C-01 C-11
+IN-32,Reference motor terminal resistance,R_mot,,0.115,,Ohm,at 25 degC,S3,product page data,SRC-INDIRECT,C-01 C-05 C-10
+IN-33,Reference motor terminal inductance,L_mot,,24.5,,uH,,S3,product page data,SRC-INDIRECT,C-04 C-05
+IN-34,Reference motor stall current,I_stall_N,,105,,A,at VN = 12 V,S3,product page data,SRC-INDIRECT,C-01
+IN-35,Reference motor nominal (max continuous) current,I_nom_mot,,6,,A,,S3,product page data,SRC-INDIRECT,REQ-OUT-01 C-11
+IN-36,Reference motor no-load current,I0_mot,,0.241,,A,at VN,S3,product page data,SRC-INDIRECT,C-11
+IN-37,Reference motor torque constant,kt,,16.4,,mNm/A,,S3,product page data,SRC-INDIRECT,C-11
+IN-38,Reference motor thermal resistance winding-housing,Rth_wh,,1.93,,K/W,,S3,product page data,SRC-INDIRECT,C-10
+IN-39,Reference motor winding thermal time constant,tau_w,,41.9,,s,,S3b,TraceParts listing,SRC-INDIRECT,C-10
+IN-40,Integrated H-bridge alternative peak current,IOUT_8874,,,6,A,DRV8874,S4,p.1 Features; p.4 Abs Max,SRC,Concept trade-off
+IN-41,Integrated H-bridge alternative RDS(on) HS / LS,RDS_8874,,100 / 100,120 / 120,mOhm,VVM = 24 V; IO = 2 A; TJ = 25 degC,S4,p.6 §7.5,SRC,Concept trade-off
+IN-42,Ambient temperature (bench prototype),Ta,0,25,40,degC,Indoor bench; no forced airflow,ASM,-,ASM,C-07 C-10
+IN-43,Current sense resistor (design choice),R_sense,,5,,mOhm,1% metal element; >= 3 W,DES,-,TGT,C-02 C-03 C-13
+IN-44,Effective FET RthJA on prototype PCB,RthJA_pcb,,40,,degC/W,Assume >= 1 in2 2-oz copper per FET (equal to S2 test board),ASM,-,ASM,C-07 C-10
+IN-45,MCU ADC full scale,V_ADC_FS,,3.3,,V,STM32F407 devkit (repo 03) with VDDA = 3.3 V,ASM,-,ASM,C-12 C-13
