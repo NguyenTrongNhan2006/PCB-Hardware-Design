@@ -6,6 +6,19 @@ fp-info-cache
 *.kicad_sch-bak
 *.kicad_pcb-bak
 
+# Altium Designer local state and outputs regenerated from the project
+__Previews/
+History/
+Project Logs for */
+Project Outputs for */
+*.PcbDoc.htm
+*.SchDocPreview
+*.PcbDocPreview
+
+# Python caches (scripts/, tools/)
+__pycache__/
+*.pyc
+
 # Embedded C/C++ build and CMake artifacts
 **/11_Firmware/build/
 **/11_Firmware/cmake-build-*/

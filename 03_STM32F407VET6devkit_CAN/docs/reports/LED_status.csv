@@ -1,0 +1,8 @@
+﻿Nhãn,RefDes,Màu,Mã LED,Điện trở riêng,Vf typ @ 2 mA (V),I sáng ước tính (mA),Nguồn hoặc GPIO,Điều kiện sáng / nháy,Phụ thuộc
+PWR,D3,Xanh lá,APHD1608LCGCK,R28 · 1 kΩ,1.9,"1,40",+3.3V chính,Tự sáng khi J5 cấp nguồn và U5 tạo +3.3V.,Phần cứng
+RUN,D2,Đỏ,APT1608LSECK/J3-PRV,R5 · 1 kΩ,1.8,"1,50","U1 PD12, chân 59, LED_STATUS",Đảo GPIO mỗi 500 ms để có heartbeat 1 Hz khi firmware đang chạy.,Firmware STM32
+DBG,U10 / LD1 COM,"Hai màu, đỏ/xanh",Tích hợp trên STLINK-V3MODS,Có sẵn trên module,,,"STLINK-V3MODS, nguồn USB của U10",COM hiển thị theo firmware của ST-LINK và phiên debug.,ST-LINK tự điều khiển
+RTC,D5,Đỏ,APHD1608LSURCK,"R30 · 1,5 kΩ",1.75,"0,77–1,03","U14 DS3231SN, INT/SQW chân 3","Sáng ở nửa chu kỳ SQW mức thấp. LED và pull-up R33 lấy nguồn chính, D5 tắt khi chỉ còn pin.","Cấu hình RTC, SQW 1 Hz"
+CAN,D6,Xanh lá,APHD1608LCGCK,R31 · 1 kΩ,1.9,"1,40","U1 PD13, chân 60, LED_CAN",Tạo xung ~50 ms khi một frame đã TX thành công hoặc RX hợp lệ.,Firmware STM32
+LOG,D7,Vàng,APHD1608LSYCK,R32 · 1 kΩ,1.85,"1,45","U1 PD14, chân 61, LED_LOG",Tạo xung ~50 ms khi hoàn tất ghi bản ghi Flash và kiểm tra trạng thái thành công.,Firmware STM32
+SENS,D4,Vàng,APHD1608LSYCK,R29 · 1 kΩ,1.85,"1,45","U1 PD15, chân 62, LED_SENS","Sáng sau khi đọc hợp lệ cả BMP280 và TMP102. Tắt khi khởi động, có lỗi hoặc mất một cảm biến.",Firmware STM32

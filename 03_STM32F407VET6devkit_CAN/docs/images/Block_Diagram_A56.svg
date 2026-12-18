@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1120 792">
+<title>Sơ đồ khối STM32F407 DEVKIT A56</title>
+<defs><marker id="end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#28635f"/></marker><marker id="start" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M8 0L0 4L8 8Z" fill="#28635f"/></marker></defs>
+<rect width="1120" height="792" fill="white"/>
+<g xml:space="preserve" font-family="Inter, DejaVu Sans, sans-serif" fill="#172e36">
+<text x="36" y="42" font-size="30" font-weight="700" text-anchor="start" fill="#172e36">Sơ đồ khối</text>
+<text x="36" y="70" font-size="16" font-weight="700" text-anchor="start" fill="#28635f">STM32F407 DEVKIT</text>
+<text x="1084" y="41" font-size="16" font-weight="700" text-anchor="end" fill="#28635f">A56   /   12.12.2026</text>
+<text x="1084" y="68" font-size="14" font-weight="400" text-anchor="end" fill="#172e36">Nguyễn Trọng Nhân   ·   PCB 50 × 50 mm   ·   4 lớp</text>
+<path d="M36 88 H1084" stroke="#b7c6c7" stroke-width="1.2"/>
+<text x="36" y="117" font-size="14" font-weight="700" text-anchor="start" fill="#28635f">01    NGUỒN CẤP</text>
+<rect x="36" y="133" width="225" height="67" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="148.5" y="162.5" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">J5  ·  USB-C 5 V</text>
+<text x="148.5" y="184.5" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">F1 và D1 bảo vệ đầu vào</text>
+<path d="M262 167 H355" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round"  marker-end="url(#end)"/>
+<text x="309" y="157" font-size="13" font-weight="700" text-anchor="middle" fill="#28635f">+5VP</text>
+<rect x="357" y="133" width="408" height="67" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="561.0" y="162.5" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">U5  ·  3,3 V   |   U6  ·  3,0 V   |   U8  ·  3,8 V</text>
+<text x="561.0" y="184.5" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">MCU và ngoại vi     /     Logic OLED     /     OLED</text>
+<rect x="797" y="133" width="287" height="67" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="940.5" y="162.5" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">J4  ·  PI_3V3</text>
+<text x="940.5" y="184.5" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">Cấp riêng cho U11 và U12</text>
+<text x="36" y="240" font-size="14" font-weight="700" text-anchor="start" fill="#28635f">02    XỬ LÝ VÀ NGOẠI VI</text>
+<rect x="36" y="258" width="262" height="76" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="167.0" y="281" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">Cảm biến và RTC</text>
+<text x="167.0" y="302" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">U2 BMP280  ·  U3 TMP102</text>
+<rect x="36" y="351" width="262" height="76" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="167.0" y="385.0" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">Ngõ vào analog</text>
+<text x="167.0" y="407.0" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">RV1 giả lập IAT  ·  RV2 giả lập MAP</text>
+<rect x="36" y="444" width="262" height="76" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="167.0" y="478.0" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">Nạp và debug</text>
+<text x="167.0" y="500.0" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">U10 STLINK-V3MODS qua U9</text>
+<rect x="822" y="258" width="262" height="76" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="953.0" y="292.0" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">Màn hình OLED</text>
+<text x="953.0" y="314.0" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">U7 SN74LVC541A → DS1</text>
+<rect x="822" y="351" width="262" height="76" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="953.0" y="385.0" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">Bộ nhớ Flash</text>
+<text x="953.0" y="407.0" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">U13 W25Q32JV  ·  CS riêng</text>
+<rect x="822" y="444" width="262" height="76" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="953.0" y="478.0" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">Giao diện người dùng</text>
+<text x="953.0" y="500.0" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">SW1–SW3  ·  LED trạng thái</text>
+<rect x="426" y="258" width="268" height="262" rx="7" fill="#eaf4f2" stroke="#28635f" stroke-width="1.35"/>
+<text x="560" y="296" font-size="14" font-weight="700" text-anchor="middle" fill="#28635f">U1   /   MCU</text>
+<text x="560" y="330" font-size="22" font-weight="700" text-anchor="middle" fill="#172e36">STM32F407VET6</text>
+<text x="560" y="356" font-size="15" font-weight="400" text-anchor="middle" fill="#172e36">LQFP-100  ·  Y1 8 MHz</text>
+<path d="M454 380 H666" stroke="#a0bfbb"/>
+<text x="560" y="411" font-size="15" font-weight="400" text-anchor="middle" fill="#172e36">Đọc cảm biến và ADC</text>
+<text x="560" y="441" font-size="15" font-weight="400" text-anchor="middle" fill="#172e36">Ghi dữ liệu kèm thời gian</text>
+<text x="560" y="471" font-size="15" font-weight="400" text-anchor="middle" fill="#172e36">Hiển thị và trao đổi CAN</text>
+<path d="M300 296 H424" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#start)" marker-end="url(#end)"/>
+<text x="362" y="285" font-size="13" font-weight="700" text-anchor="middle" fill="#28635f">I²C1</text>
+<text x="362" y="318" font-size="12" font-weight="400" text-anchor="middle" fill="#28635f">TEMP_ALERT</text>
+<path d="M300 389 H424" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round"  marker-end="url(#end)"/>
+<text x="362" y="378" font-size="13" font-weight="700" text-anchor="middle" fill="#28635f">ADC</text>
+<path d="M300 482 H424" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#start)" marker-end="url(#end)"/>
+<text x="362" y="471" font-size="13" font-weight="700" text-anchor="middle" fill="#28635f">SWD</text>
+<text x="362" y="504" font-size="12" font-weight="400" text-anchor="middle" fill="#28635f">J2 ngoài</text>
+<path d="M696 296 H820" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round"  marker-end="url(#end)"/>
+<text x="758" y="285" font-size="13" font-weight="700" text-anchor="middle" fill="#28635f">SPI1</text>
+<text x="758" y="318" font-size="12" font-weight="400" text-anchor="middle" fill="#28635f">CS, DC, RST</text>
+<path d="M696 389 H820" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#start)" marker-end="url(#end)"/>
+<text x="758" y="378" font-size="13" font-weight="700" text-anchor="middle" fill="#28635f">SPI1</text>
+<path d="M696 482 H820" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#start)" marker-end="url(#end)"/>
+<text x="758" y="471" font-size="13" font-weight="700" text-anchor="middle" fill="#28635f">GPIO</text>
+<text x="758" y="504" font-size="12" font-weight="400" text-anchor="middle" fill="#28635f">NRST</text>
+<text x="167" y="322" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">U14 DS3231  ·  BT1 CR2032</text>
+<path d="M560 522 V554 H124 V597" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#start)" marker-end="url(#end)"/>
+<text x="334" y="546" font-size="13" font-weight="700" text-anchor="middle" fill="#28635f">CAN1_TX / CAN1_RX</text>
+<text x="1084" y="560" font-size="14" font-weight="700" text-anchor="end" fill="#28635f">03    BUS CAN CHUNG</text>
+<rect x="36" y="599" width="176" height="73" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="124.0" y="631.5" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">U4  ·  SN65HVD230</text>
+<text x="124.0" y="653.5" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">Node STM32</text>
+<rect x="254" y="599" width="162" height="73" rx="7" fill="#eaf4f2" stroke="#28635f" stroke-width="1.35"/>
+<text x="335.0" y="631.5" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">J3  ·  CAN</text>
+<text x="335.0" y="653.5" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">CAN_H / CAN_L</text>
+<rect x="458" y="599" width="176" height="73" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="546.0" y="631.5" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">U12  ·  SN65HVD230</text>
+<text x="546.0" y="653.5" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">Node Raspberry Pi</text>
+<rect x="676" y="599" width="172" height="73" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="762.0" y="631.5" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">U11  ·  MCP2515</text>
+<text x="762.0" y="653.5" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">Y2 8 MHz</text>
+<rect x="890" y="599" width="194" height="73" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="987.0" y="631.5" font-size="16" font-weight="700" text-anchor="middle" fill="#172e36">J4  ·  Raspberry Pi</text>
+<text x="987.0" y="653.5" font-size="13.5" font-weight="400" text-anchor="middle" fill="#3e545b">SPI, CE0 và INT</text>
+<path d="M214 635 h38" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#start)" marker-end="url(#end)"/>
+<path d="M418 635 h38" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#start)" marker-end="url(#end)"/>
+<path d="M636 635 h38" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#start)" marker-end="url(#end)"/>
+<path d="M850 635 h38" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#start)" marker-end="url(#end)"/>
+<text x="655" y="589" font-size="13" font-weight="700" text-anchor="middle" fill="#28635f">TXCAN / RXCAN</text>
+<text x="869" y="589" font-size="13" font-weight="700" text-anchor="middle" fill="#28635f">SPI</text>
+<text x="36" y="706" font-size="14" font-weight="700" text-anchor="start" fill="#172e36">J3.1  CAN_H   ·   J3.2  CAN_L   ·   J3.3  GND</text>
+<text x="1084" y="706" font-size="14" font-weight="400" text-anchor="end" fill="#172e36">Điện trở kết thúc bus     R4–JP1 và R22–JP2, mỗi nhánh 120 Ω</text>
+<path d="M36 728 H1084" stroke="#b7c6c7" stroke-width="1.2"/>
+<text x="36" y="760" font-size="14" font-weight="400" text-anchor="start" fill="#172e36">Hai nhánh CAN dùng chung GND. Nguồn PI_3V3 tách khỏi +3.3V của STM32.</text>
+<text x="1084" y="760" font-size="13" font-weight="700" text-anchor="end" fill="#28635f">STM32F407_DEVKIT   /   1</text>
+</g></svg>

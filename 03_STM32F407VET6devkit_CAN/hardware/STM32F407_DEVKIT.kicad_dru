@@ -1,0 +1,27 @@
+(version 1)
+
+# In1.Cu = solid GND reference plane: vias/zones allowed, tracks forbidden
+(rule "No_tracks_on_In1_GND_plane"
+  (layer "In1.Cu")
+  (constraint disallow track))
+
+# CAN differential pair: both nets must be routed as a coupled pair
+(rule "CAN_diff_clearance"
+  (condition "A.NetClass == 'CAN_DIFF' && B.NetClass == 'CAN_DIFF'")
+  (constraint clearance (min 0.2mm)))
+
+(rule "Y1_outer_copper_quiet_area"
+  (condition "A.intersectsArea('Y1_courtyard_plus_0p5') && A.NetName != '/HSE_IN' && A.NetName != '/HSE_OUT' && A.NetName != 'GND'")
+  (constraint disallow track via))
+
+(rule "Y2_outer_copper_quiet_area"
+  (condition "A.intersectsArea('Y2_courtyard_plus_0p5') && A.NetName != '/OSC1' && A.NetName != '/OSC2' && A.NetName != 'GND'")
+  (constraint disallow track via))
+
+(rule "Power rail minimum width"
+  (condition "A.NetName == '+3.3V' || A.NetName == '/+3V0' || A.NetName == '/+3V8' || A.NetName == '/+5VP' || A.NetName == '/OLED_VCC' || A.NetName == '/PI_3V3' || A.NetName == 'Net-(BT1-+)' || A.NetName == 'Net-(D1-A)' || A.NetName == 'Net-(U1-VCAP_1)' || A.NetName == 'Net-(U1-VCAP_2)' || A.NetName == 'Net-(U10-5V_OUT)' || A.NetName == 'Net-(U10-T_VCC)'")
+  (constraint track_width (min 0.4mm) (opt 0.4mm)))
+
+(rule "5V input minimum width"
+  (condition "A.NetName == '/+5V_IN'")
+  (constraint track_width (min 0.5mm) (opt 0.5mm)))

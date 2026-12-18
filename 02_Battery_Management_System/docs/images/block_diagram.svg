@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1120 792">
+<title>Sơ đồ khối — BATTERY MANAGEMENT SYSTEM · 4S2P</title>
+<defs><marker id="eb03a2e" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b03a2e"/></marker><marker id="sb03a2e" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M8 0L0 4L8 8Z" fill="#b03a2e"/></marker><marker id="e28635f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#28635f"/></marker><marker id="s28635f" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M8 0L0 4L8 8Z" fill="#28635f"/></marker><marker id="e2f63a8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2f63a8"/></marker><marker id="s2f63a8" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M8 0L0 4L8 8Z" fill="#2f63a8"/></marker><marker id="ec2730c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#c2730c"/></marker><marker id="sc2730c" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M8 0L0 4L8 8Z" fill="#c2730c"/></marker></defs>
+<rect width="1120" height="792" fill="white"/>
+<g xml:space="preserve" font-family="Inter, DejaVu Sans, sans-serif" fill="#172e36">
+<text x="36.0" y="42.0" font-size="30" font-weight="700" text-anchor="start" fill="#172e36">Sơ đồ khối</text>
+<text x="36.0" y="70.0" font-size="16" font-weight="700" text-anchor="start" fill="#28635f">BATTERY MANAGEMENT SYSTEM · 4S2P</text>
+<text x="1084.0" y="41.0" font-size="16" font-weight="700" text-anchor="end" fill="#28635f">Rev B   /   18.12.2026</text>
+<text x="1084.0" y="68.0" font-size="14" font-weight="400" text-anchor="end" fill="#172e36">Nguyễn Trọng Nhân   ·   pre-schematic   ·   10 A cont / 20 A ≤ 2 s</text>
+<path d="M36 88 H1084" stroke="#b7c6c7" stroke-width="1.2"/>
+<text x="36.0" y="114.0" font-size="14" font-weight="700" text-anchor="start" fill="#28635f">01    GIÁM SÁT VÀ BẢO VỆ</text>
+<rect x="36" y="130" width="260" height="62" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="166.0" y="156.5" font-size="15.5" font-weight="700" text-anchor="middle" fill="#172e36">NTC × 3 · 10 kΩ</text>
+<text x="166.0" y="178.5" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">2 trên cell · 1 ở FET/shunt</text>
+<text x="43.0" y="143.0" font-size="9.5" font-weight="700" text-anchor="start" fill="#28635f">B-08</text>
+<rect x="36" y="214" width="260" height="70" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="166.0" y="235.0" font-size="15.5" font-weight="700" text-anchor="middle" fill="#172e36">Lọc cell input</text>
+<text x="166.0" y="257.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">R_C 20 Ω · C_C 0,1 µF</text>
+<text x="166.0" y="276.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">VC0–VC4 · VC5–16 nối tắt</text>
+<text x="43.0" y="227.0" font-size="9.5" font-weight="700" text-anchor="start" fill="#28635f">B-04</text>
+<rect x="370" y="130" width="330" height="200" rx="7" fill="#e8f1f0" stroke="#28635f" stroke-width="1.8"/>
+<text x="535.0" y="160.0" font-size="13" font-weight="700" text-anchor="middle" fill="#28635f">U1  /  AFE</text>
+<text x="535.0" y="188.0" font-size="20" font-weight="700" text-anchor="middle" fill="#172e36">BQ76952</text>
+<text x="535.0" y="210.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">monitor + protector · dùng 4S (tối đa 16S)</text>
+<path d="M394 226 H676" stroke="#b7c6c7" stroke-width="1"/>
+<text x="535.0" y="250.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">COV · CUV · OCC · OCD1/2 · SCD · OT/UT</text>
+<text x="535.0" y="271.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">ADC cell ±10 mV · CC ±200 mV</text>
+<text x="535.0" y="292.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">balancing nội 49–76 mA</text>
+<text x="377.0" y="143.0" font-size="9.5" font-weight="700" text-anchor="start" fill="#28635f">B-03</text>
+<rect x="784" y="130" width="300" height="62" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="934.0" y="156.5" font-size="15.5" font-weight="700" text-anchor="middle" fill="#172e36">REG1 3,3 V</text>
+<text x="934.0" y="178.5" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">BREG + NPN ngoài · ≤ 45 mA</text>
+<text x="791.0" y="143.0" font-size="9.5" font-weight="700" text-anchor="start" fill="#28635f">B-09</text>
+<rect x="784" y="224" width="300" height="80" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="934.0" y="250.0" font-size="15.5" font-weight="700" text-anchor="middle" fill="#172e36">J3 · Host interface</text>
+<text x="934.0" y="272.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">I2C 400 kHz · ALERT</text>
+<text x="934.0" y="291.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">CFETOFF · DFETOFF · RST_SHUT</text>
+<text x="791.0" y="237.0" font-size="9.5" font-weight="700" text-anchor="start" fill="#28635f">B-10</text>
+<path d="M296 161 H370" stroke="#2f63a8" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#e2f63a8)"/>
+<text x="333.0" y="153.0" font-size="12" font-weight="700" text-anchor="middle" fill="#2f63a8">TS</text>
+<path d="M296 249 H370" stroke="#2f63a8" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#e2f63a8)"/>
+<text x="333.0" y="241.0" font-size="12" font-weight="700" text-anchor="middle" fill="#2f63a8">VC</text>
+<path d="M700 161 H784" stroke="#b03a2e" fill="none" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#eb03a2e)"/>
+<text x="742.0" y="153.0" font-size="12" font-weight="700" text-anchor="middle" fill="#b03a2e">BREG</text>
+<path d="M934 192 V224" stroke="#b03a2e" fill="none" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#eb03a2e)"/>
+<text x="940.0" y="213.0" font-size="12" font-weight="700" text-anchor="start" fill="#b03a2e">3,3 V</text>
+<path d="M700 250 H784" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#s28635f)" marker-end="url(#e28635f)"/>
+<text x="742.0" y="242.0" font-size="12" font-weight="700" text-anchor="middle" fill="#28635f">I2C</text>
+<path d="M700 285 H784" stroke="#c2730c" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ec2730c)"/>
+<text x="742.0" y="278.0" font-size="12" font-weight="700" text-anchor="middle" fill="#c2730c">ALERT</text>
+<text x="140.0" y="362.0" font-size="14" font-weight="700" text-anchor="start" fill="#28635f">02    ĐƯỜNG CÔNG SUẤT · FET HIGH-SIDE</text>
+<rect x="36" y="378" width="160" height="70" rx="7" fill="#f5f7f7" stroke="#98a9ad" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="116.0" y="399.0" font-size="15.5" font-weight="700" text-anchor="middle" fill="#172e36">Cell 4S2P</text>
+<text x="116.0" y="421.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">Molicel P28A × 8</text>
+<text x="116.0" y="440.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">10,0–16,8 V · 5,6 Ah</text>
+<text x="43.0" y="391.0" font-size="9.5" font-weight="700" text-anchor="start" fill="#28635f">B-01</text>
+<rect x="236" y="378" width="130" height="70" rx="7" fill="#f5f7f7" stroke="#98a9ad" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="301.0" y="408.5" font-size="15.5" font-weight="700" text-anchor="middle" fill="#172e36">F1 · fuse</text>
+<text x="301.0" y="430.5" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">≥ 30 A · TBD</text>
+<text x="243.0" y="391.0" font-size="9.5" font-weight="700" text-anchor="start" fill="#28635f">B-02</text>
+<rect x="406" y="378" width="150" height="70" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="481.0" y="399.0" font-size="15.5" font-weight="700" text-anchor="middle" fill="#172e36">Q1 · CHG</text>
+<text x="481.0" y="421.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">CSD18540Q5B</text>
+<text x="481.0" y="440.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">phía cell</text>
+<text x="413.0" y="391.0" font-size="9.5" font-weight="700" text-anchor="start" fill="#28635f">B-05</text>
+<rect x="596" y="378" width="150" height="70" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="671.0" y="399.0" font-size="15.5" font-weight="700" text-anchor="middle" fill="#172e36">Q2 · DSG</text>
+<text x="671.0" y="421.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">CSD18540Q5B</text>
+<text x="671.0" y="440.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">phía pack</text>
+<text x="603.0" y="391.0" font-size="9.5" font-weight="700" text-anchor="start" fill="#28635f">B-05</text>
+<rect x="596" y="470" width="150" height="52" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="671.0" y="491.5" font-size="15.5" font-weight="700" text-anchor="middle" fill="#172e36">PDSG</text>
+<text x="671.0" y="513.5" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">PFET + 47 Ω</text>
+<text x="603.0" y="483.0" font-size="9.5" font-weight="700" text-anchor="start" fill="#28635f">B-06</text>
+<rect x="786" y="378" width="130" height="70" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="851.0" y="399.0" font-size="15.5" font-weight="700" text-anchor="middle" fill="#172e36">J1 · PACK</text>
+<text x="851.0" y="421.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">PACK+ / PACK−</text>
+<text x="851.0" y="440.0" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">XT60 · TBD</text>
+<rect x="956" y="378" width="128" height="52" rx="7" fill="#f5f7f7" stroke="#98a9ad" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="1020.0" y="399.5" font-size="13" font-weight="700" text-anchor="middle" fill="#172e36">Motor ctrl 01</text>
+<text x="1020.0" y="421.5" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">10 A · 660 µF</text>
+<rect x="956" y="442" width="128" height="52" rx="7" fill="#f5f7f7" stroke="#98a9ad" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="1020.0" y="463.5" font-size="13" font-weight="700" text-anchor="middle" fill="#172e36">Charger CC-CV</text>
+<text x="1020.0" y="485.5" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">16,8 V · 3 A</text>
+<rect x="786" y="528" width="140" height="62" rx="7" fill="white" stroke="#98a9ad" stroke-width="1.35"/>
+<text x="856.0" y="554.5" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172e36">R_sense 2 mΩ</text>
+<text x="856.0" y="576.5" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">Kelvin · ≥ 3 W</text>
+<text x="793.0" y="541.0" font-size="9.5" font-weight="700" text-anchor="start" fill="#28635f">B-07</text>
+<path d="M196 413 H236" stroke="#b03a2e" fill="none" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#eb03a2e)"/>
+<text x="216.0" y="404.0" font-size="12" font-weight="700" text-anchor="middle" fill="#b03a2e">BAT+</text>
+<path d="M366 413 H406" stroke="#b03a2e" fill="none" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#eb03a2e)"/>
+<path d="M556 413 H596" stroke="#b03a2e" fill="none" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#eb03a2e)"/>
+<path d="M746 413 H750 a6 6 0 0 1 12 0 H786" stroke="#b03a2e" fill="none" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#eb03a2e)"/>
+<circle cx="576" cy="413" r="3.6" fill="#b03a2e"/>
+<circle cx="766" cy="413" r="3.6" fill="#b03a2e"/>
+<path d="M576 413 V496 H596" stroke="#b03a2e" fill="none" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#eb03a2e)"/>
+<path d="M746 496 H766 V413" stroke="#b03a2e" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M916 404 H938 a6 6 0 0 1 12 0 H956" stroke="#b03a2e" fill="none" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#eb03a2e)"/>
+<path d="M956 468 H950 a6 6 0 0 0 -12 0 H930 V440 H916" stroke="#b03a2e" fill="none" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#eb03a2e)"/>
+<path d="M851 448 V528" stroke="#b03a2e" fill="none" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#eb03a2e)"/>
+<text x="857.0" y="494.0" font-size="12" font-weight="700" text-anchor="start" fill="#b03a2e">PACK−</text>
+<path d="M786 559 H116 V448" stroke="#b03a2e" fill="none" stroke-width="3.2" stroke-linejoin="round" marker-end="url(#eb03a2e)"/>
+<text x="330.0" y="549.0" font-size="12" font-weight="700" text-anchor="middle" fill="#b03a2e">BAT− · dòng hồi ≤ 20 A</text>
+<path d="M116 378 V284" stroke="#2f63a8" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#e2f63a8)"/>
+<text x="122.0" y="334.0" font-size="12" font-weight="700" text-anchor="start" fill="#2f63a8">VC0–VC4</text>
+<path d="M481 330 V378" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#e28635f)"/>
+<text x="487.0" y="357.0" font-size="12" font-weight="700" text-anchor="start" fill="#28635f">CHG</text>
+<path d="M671 330 V378" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#e28635f)"/>
+<text x="665.0" y="357.0" font-size="12" font-weight="700" text-anchor="end" fill="#28635f">DSG</text>
+<path d="M690 330 V352 H756 V483 H746" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#e28635f)"/>
+<text x="762.0" y="470.0" font-size="12" font-weight="700" text-anchor="start" fill="#28635f">PDSG</text>
+<circle cx="776" cy="413" r="3.6" fill="#2f63a8"/>
+<path d="M776 413 V300 H700" stroke="#2f63a8" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#e2f63a8)"/>
+<text x="782.0" y="372.0" font-size="12" font-weight="700" text-anchor="start" fill="#2f63a8">PACK · LD</text>
+<path d="M926 559 H944 V316 H782 a6 6 0 0 0 -12 0 H700" stroke="#2f63a8" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#e2f63a8)"/>
+<text x="950.0" y="520.0" font-size="12" font-weight="700" text-anchor="start" fill="#2f63a8">SRP/SRN</text>
+<text x="36.0" y="606.0" font-size="14" font-weight="700" text-anchor="start" fill="#28635f">03    HOST VÀ NGƯỠNG BẢO VỆ ĐỀ XUẤT</text>
+<text x="36.0" y="640.0" font-size="13" font-weight="400" text-anchor="start" fill="#3e545b">COV 4,2504 V/cell · CUV 2,5300 V/cell (bước 50,6 mV, ±15 mV)</text>
+<text x="36.0" y="662.0" font-size="13" font-weight="400" text-anchor="start" fill="#3e545b">OCC 10 A · OCD1 30 A · OCD2 40 A · SCD 100 A (shunt 2 mΩ)</text>
+<text x="36.0" y="684.0" font-size="13" font-weight="400" text-anchor="start" fill="#3e545b">OTC 50 °C · UTC 2 °C · OTD 55 °C · UTD −20 °C · OTF 100 °C</text>
+<rect x="784" y="620" width="300" height="70" rx="7" fill="#f5f7f7" stroke="#98a9ad" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="934.0" y="650.5" font-size="15.5" font-weight="700" text-anchor="middle" fill="#172e36">STM32F407 devkit</text>
+<text x="934.0" y="672.5" font-size="13" font-weight="400" text-anchor="middle" fill="#3e545b">repo 03 · I2C master · USB-powered</text>
+<path d="M1084 264 H1100 V655 H1084" stroke="#28635f" fill="none" stroke-width="1.8" stroke-linejoin="round" marker-start="url(#s28635f)" marker-end="url(#e28635f)"/>
+<text x="1094.0" y="600.0" font-size="12" font-weight="700" text-anchor="end" fill="#28635f">I2C · GPIO</text>
+<path d="M36 742 H1084" stroke="#b7c6c7" stroke-width="1.2"/>
+<path d="M36 724 H70" stroke="#b03a2e" stroke-width="3.2" marker-end="url(#eb03a2e)"/>
+<text x="78.0" y="728.5" font-size="12" font-weight="400" text-anchor="start" fill="#3e545b">Công suất</text>
+<path d="M166.16 724 H200.16" stroke="#28635f" stroke-width="1.8" marker-end="url(#e28635f)"/>
+<text x="208.2" y="728.5" font-size="12" font-weight="400" text-anchor="start" fill="#3e545b">Điều khiển</text>
+<path d="M297.03999999999996 724 H331.03999999999996" stroke="#2f63a8" stroke-width="1.8" marker-end="url(#e2f63a8)"/>
+<text x="339.0" y="728.5" font-size="12" font-weight="400" text-anchor="start" fill="#3e545b">Đo lường</text>
+<path d="M417.11999999999995 724 H451.11999999999995" stroke="#c2730c" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ec2730c)"/>
+<text x="459.1" y="728.5" font-size="12" font-weight="400" text-anchor="start" fill="#3e545b">Bảo vệ / fault</text>
+<rect x="572.48" y="716" width="34" height="16" rx="4" fill="#f5f7f7" stroke="#98a9ad" stroke-dasharray="5 4"/>
+<text x="614.5" y="728.5" font-size="12" font-weight="400" text-anchor="start" fill="#3e545b">Ngoài board</text>
+<text x="36.0" y="766.0" font-size="12.5" font-weight="400" text-anchor="start" fill="#3e545b">Rev B: PDSG song song DSG (BQ76952 Fig. 16-1), tách tải/charger. Số liệu: docs/requirements.md · docs/data/calc_results.json.</text>
+<text x="1084.0" y="766.0" font-size="12.5" font-weight="700" text-anchor="end" fill="#28635f">BATTERY_MANAGEMENT_SYSTEM  /  1</text>
+</g>
+</svg>

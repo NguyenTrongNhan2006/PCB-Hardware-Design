@@ -1,0 +1,38 @@
+# STM32F407 DEVKIT
+
+**Nguyễn Trọng Nhân** · A56 · 12/12/2026 · KiCad 10.0.8
+
+Bo mạch thực hành thu thập dữ liệu cảm biến và giao tiếp CAN giữa STM32F407 và Raspberry Pi. Hai biến trở giả lập tín hiệu nhiệt độ khí nạp (IAT) và áp suất đường ống nạp (MAP). Thiết kế hỗ trợ hiển thị trên OLED và lưu dữ liệu kèm thời gian vào Flash.
+
+**Đã hoàn thành schematic và routing PCB.** KiCad xác nhận cả 10 kết nối hở của A43 đã được nối trên A56.
+
+| Lỗi DRC | Cảnh báo DRC | Kết nối hở | Sai khác schematic–PCB | Vi phạm ERC |
+|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 0 | 0 |
+
+[Báo cáo thiết kế](docs/README.md) · [Sơ đồ khối PDF](docs/pdf/Block_Diagram_A56.pdf) · [Schematic A2](docs/pdf/Schematic_A2.pdf) · [BOM Excel](bom/STM32F407_DEVKIT_BOM.xlsx)
+
+## Bố trí linh kiện
+
+![Hai mặt PCB A56 với vị trí OLED, ST-LINK, CAN, nguồn, RTC, SWD và hai ngõ vào analog](docs/images/A56_Layout.png)
+
+PCB **50 × 50 mm**, 4 lớp, 117 footprint và 4 lỗ bắt vít M2. OLED, nút nhấn và LED nằm ở mặt trước. Pin CR2032 và hai biến trở nằm ở mặt sau để thuận tiện khi thay pin và điều chỉnh tín hiệu.
+
+[Mặt trước](docs/images/A56_Front.png) · [Mặt sau](docs/images/A56_Back.png) · [Đường đồng CAN](docs/images/A56_CAN.png) · [Bảng LED](docs/reports/LED_status.csv)
+
+## Kiến trúc hệ thống
+
+[![Sơ đồ khối nguồn, ngoại vi STM32 và hai node CAN](docs/images/Block_Diagram_A56.svg)](docs/pdf/Block_Diagram_A56.pdf)
+
+- **Thu thập dữ liệu.** STM32F407VET6 đọc BMP280, TMP102 và RTC DS3231 qua I²C1. RV1 và RV2 đưa tín hiệu analog vào ADC qua mạch lọc RC.
+- **Hiển thị và lưu trữ.** OLED qua buffer SN74LVC541A và Flash W25Q32JV dùng chung SPI1 với hai tín hiệu chọn chip riêng. Pin CR2032 duy trì thời gian cho RTC khi mất nguồn chính.
+- **Giao tiếp CAN.** STM32 dùng CAN1 tích hợp. Raspberry Pi điều khiển MCP2515 qua SPI tại J4. Mỗi node có một SN65HVD230, cùng nối vào bus tại J3.
+- **Nạp và debug.** STLINK-V3MODS trên bo kết nối qua TMUX1574. J2 cung cấp giao tiếp SWD ngoài.
+
+## Mở project
+
+Tải toàn bộ repository và mở [STM32F407_DEVKIT.kicad_pro](hardware/STM32F407_DEVKIT.kicad_pro) trong thư mục `hardware/`. Giữ nguyên các thư mục thư viện và model đi kèm.
+
+[Schematic KiCad](hardware/STM32F407_DEVKIT.kicad_sch) · [PCB KiCad](hardware/STM32F407_DEVKIT.kicad_pcb) · [Sơ đồ khối có thể chỉnh sửa](docs/images/Block_Diagram_A56.svg) · [DRC](docs/reports/DRC_A56.json) · [ERC](docs/reports/ERC.json)
+
+Kết quả trên thuộc phạm vi kiểm tra thiết kế trong KiCad. Chưa thử nghiệm trên bo thực tế.
