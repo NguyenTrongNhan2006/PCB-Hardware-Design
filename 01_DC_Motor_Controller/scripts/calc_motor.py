@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 """Pre-schematic design calculations - 01_DC_Motor_Controller.
 
-Single source for every number labelled "CALC" in the requirements spec and the
-concept-review PDF. Inputs are read from docs/data/input_data.csv
+Single source for every number labelled "CALC" in docs/data/requirements.csv and the
+figures. Inputs are read from docs/data/input_data.csv
 (datasheet values with page references) plus the design targets defined below.
 
 Run:  python3 scripts/calc_motor.py   (from 01_DC_Motor_Controller/)
-Outputs:
-  docs/data/calc_results.json     machine-readable results (used by the diagram and PDF builds)
-  docs/calculations.md            human-readable formulas, inputs, results, decisions
-  docs/images/fig_ripple_loss.png ripple / switching-loss vs PWM frequency (needs matplotlib)
+Output: docs/data/calc_results.json (scripts/draw_figures.py đọc file này)
 
 All formulas are first-order engineering estimates (no SPICE yet). Status of each
 result is "Calculated (script)", not "Simulated" or "Measured".
@@ -61,24 +58,6 @@ TGT = {
     "Tj_limit": 125.0,    # degC design limit for FETs (datasheet max 175)
     "R_div_top": 100e3,   # Ohm VM sense divider
     "R_div_bot": 10e3,    # Ohm
-}
-
-TGT_DESC = {
-    "VM_min": ("V", "Bus thấp nhất còn vận hành (4S gần CUV / PSU 12 V sụt áp)"),
-    "VM_nom": ("V", "4S Li-ion nominal (project 02)"),
-    "VM_pack_max": ("V", "4S Li-ion sạc đầy"),
-    "VM_max": ("V", "Bus cao nhất (PSU 24 V + dung sai)"),
-    "I_cont": ("A", "Dòng motor continuous mục tiêu"),
-    "I_chop": ("A", "Giới hạn dòng cycle-by-cycle baseline"),
-    "f_pwm_default": ("Hz", "Tần số PWM mặc định"),
-    "f_pwm_list": ("Hz", "Các tần số được đánh giá"),
-    "dV_bulk_max": ("V", "Ripple bus cho phép do chuyển mạch"),
-    "C_bulk_chosen": ("F", "Tụ bulk chọn: 2 x 330 uF polymer"),
-    "ripple_target_frac": ("-", "Ripple dòng mục tiêu / I_nom motor"),
-    "t_stall_max": ("s", "Thời gian stall tối đa trước khi firmware cắt"),
-    "Tj_limit": ("°C", "Giới hạn thiết kế Tj FET (datasheet 175 °C)"),
-    "R_div_top": ("Ohm", "Bộ chia đo VM - điện trở trên"),
-    "R_div_bot": ("Ohm", "Bộ chia đo VM - điện trở dưới"),
 }
 
 # --------------------------------------------------------------------------
@@ -395,105 +374,5 @@ summary = {
 }
 (DOCS / "data" / "calc_results.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
-
-def fmt(v):
-    if isinstance(v, dict):
-        return "; ".join(f"{k}: {fmt(x)}" for k, x in v.items())
-    if isinstance(v, list):
-        return " / ".join(fmt(x) for x in v)
-    return f"{v:g}" if isinstance(v, float) else str(v)
-
-
-out = [
-    "# Design Calculations — 01_DC_Motor_Controller",
-    "",
-    "> **Tự động sinh** bởi `scripts/calc_motor.py` từ `data/input_data.csv`. Không sửa tay file này — sửa input/TGT rồi chạy lại.",
-    "> Trạng thái mọi kết quả: **Calculated (script, bậc 1)**. Chưa có mô phỏng SPICE, chưa có phép đo.",
-    "",
-    "## Quy ước",
-    "",
-    "- `IN-xx`: dữ liệu đầu vào trong `data/input_data.csv` (có nguồn, trang, điều kiện).",
-    "- `TGT`: mục tiêu/lựa chọn thiết kế khai báo trong script (khối `TGT`).",
-    "- Giả định chung: Ta = 40 °C, không quạt; RθJA hiệu dụng của FET = 40 °C/W (yêu cầu layout ≥ 1 in² đồng 2 oz/FET);"
-    f" RDS(on),hot = RDS(on),max(25 °C) × 1.55 = {RDS_hot*1e3:.2f} mΩ (S2 Fig. 8 @125 °C, đọc từ đồ thị).",
-    "- Dữ liệu motor (IN-31…IN-39) là **SRC-INDIRECT**: trích từ trang sản phẩm maxon qua search index, chưa mở trực tiếp được (CDN chặn) — phải xác nhận lại.",
-    "",
-    "## Design targets (TGT)",
-    "",
-    "| Tham số | Giá trị | Đơn vị | Ý nghĩa |",
-    "|---|---|---|---|",
-]
-for k, v in TGT.items():
-    unit, desc = TGT_DESC[k]
-    out.append(f"| `{k}` | {fmt(v)} | {unit} | {desc} |")
-out.append("")
-for cid, c in results.items():
-    out += [
-        f"## {cid} — {c['title']}",
-        "",
-        f"- **Công thức:** {c['formula']}",
-        f"- **Điều kiện:** {c['condition']}",
-        f"- **Trạng thái:** {c['status']}",
-        "",
-        "| Đầu vào | Giá trị |",
-        "|---|---|",
-    ]
-    for k, v in c["inputs"].items():
-        out.append(f"| {k} | {fmt(v)} |")
-    out += ["", "| Kết quả | Giá trị |", "|---|---|"]
-    for k, v in c["outputs"].items():
-        out.append(f"| {k} | {fmt(v)} |")
-    out += ["", f"**Quyết định thiết kế:** {c['decision']}", ""]
-(DOCS / "calculations.md").write_text("\n".join(out), encoding="utf-8")
-
-# ---------------------------------------------------------------------------
-# Figure: ripple and HS-FET loss vs PWM frequency (two panels, one axis each)
-# ---------------------------------------------------------------------------
-try:
-    import matplotlib
-
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9})
-    fs = [f * 1e3 for f in range(10, 61, 1)]
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), dpi=200)
-    s1, s2, ink, ink2, grid = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6"
-    ax = axes[0]
-    for vm, col in ((TGT["VM_nom"], s1), (TGT["VM_pack_max"], s2)):
-        ys = [vm / (4 * L_mot * f) for f in fs]
-        ax.plot([f / 1e3 for f in fs], ys, color=col, lw=2)
-        x_lab = 16 if vm > 15 else 24
-        ax.text(x_lab + 0.8, vm / (4 * L_mot * x_lab * 1e3), f"{vm:g} V", color=ink, va="bottom", ha="left", fontsize=8)
-    ax.axhline(dI_target, color=ink2, lw=1, ls="--")
-    ax.text(11, dI_target + 0.3, f"mục tiêu {dI_target:.1f} A (30 % I_nom)", color=ink2, fontsize=7.5)
-    ax.set_title("ΔIpp,max của motor tham chiếu (L = 24.5 µH)", fontsize=9, color=ink, loc="left")
-    ax.set_xlabel("f_PWM (kHz)", color=ink2)
-    ax.set_ylabel("ΔIpp (A)", color=ink2)
-    ax.set_xlim(10, 66)
-    ax.set_ylim(0, None)
-    ax2 = axes[1]
-    for vm, col in ((TGT["VM_pack_max"], s2), (TGT["VM_max"], "#00b894")):
-        ys = [fet_losses(vm, TGT["I_cont"], f, vm / (4 * L_mot * f))["P_HS_switching_FET_W"] for f in fs]
-        ax2.plot([f / 1e3 for f in fs], ys, color=col, lw=2)
-        ax2.text(60.5, ys[-1], f"{vm:g} V", color=ink, va="center", fontsize=8)
-    ax2.set_title("Tổn hao FET high-side switching @10 A", fontsize=9, color=ink, loc="left")
-    ax2.set_xlabel("f_PWM (kHz)", color=ink2)
-    ax2.set_ylabel("P (W)", color=ink2)
-    ax2.set_xlim(10, 66)
-    ax2.set_ylim(0, None)
-    for a in axes:
-        a.grid(True, color=grid, lw=0.6)
-        a.set_axisbelow(True)
-        for sp in ("top", "right"):
-            a.spines[sp].set_visible(False)
-        for sp in ("left", "bottom"):
-            a.spines[sp].set_color("#bbbbbb")
-        a.tick_params(colors=ink2, labelsize=8)
-    fig.tight_layout()
-    fig.savefig(DOCS / "images" / "fig_ripple_loss.png")
-    print("figure written")
-except ImportError:
-    print("matplotlib not installed - figure skipped")
 
 print(json.dumps({k: v["outputs"] for k, v in results.items()}, ensure_ascii=False, indent=1))

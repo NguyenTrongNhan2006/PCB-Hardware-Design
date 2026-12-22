@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Pre-schematic design calculations - 02_Battery_Management_System.
 
-Single source for every number labelled "CALC" in the requirements spec and the
-concept-review PDF. Inputs: docs/data/input_data.csv (datasheet values with
+Single source for every number labelled "CALC" in docs/data/requirements.csv and the
+figures. Inputs: docs/data/input_data.csv (datasheet values with
 page references) + design targets (TGT) below.
 
 Run:  python3 scripts/calc_bms.py   (from 02_Battery_Management_System/)
-Outputs: docs/data/calc_results.json, docs/calculations.md, docs/images/fig_thresholds.png
+Output: docs/data/calc_results.json (scripts/draw_figures.py đọc file này)
 
 Status of all results: "Calculated (script, first order)". No simulation or
 measurement has been done yet.
@@ -51,28 +51,6 @@ TGT = {
     "imbalance_frac": 0.02,   # 2 % capacity imbalance to correct
     "Ta_max": 40.0,
     "T_start": 25.0,
-}
-TGT_DESC = {
-    "n_series": ("-", "Số cell nối tiếp (4S)"),
-    "n_parallel": ("-", "Số cell song song (2P)"),
-    "R_sense": ("Ohm", "Shunt dòng pack (low-side, SRP/SRN)"),
-    "R_sense_tol": ("-", "Dung sai shunt"),
-    "I_dis_cont": ("A", "Dòng xả pack continuous mục tiêu"),
-    "I_dis_peak": ("A", "Dòng xả đỉnh ≤ 2 s (stall motor controller)"),
-    "I_chg": ("A", "Dòng sạc CC của charger ngoài"),
-    "I_regen_max": ("A", "Dòng regen tối đa cho phép từ motor controller"),
-    "V_charger_tol": ("-", "Dung sai điện áp CV của charger (ASM)"),
-    "COV_target": ("V", "Ngưỡng COV mong muốn trước lượng tử hóa"),
-    "CUV_target": ("V", "Ngưỡng CUV mong muốn trước lượng tử hóa"),
-    "OCC_mV": ("mV", "Ngưỡng OCC trên shunt"),
-    "OCD1_mV": ("mV", "Ngưỡng OCD1 trên shunt"),
-    "OCD2_mV": ("mV", "Ngưỡng OCD2 trên shunt"),
-    "SCD_mV": ("mV", "Ngưỡng SCD trên shunt"),
-    "R_PDSG": ("Ohm", "Điện trở predischarge"),
-    "R_C": ("Ohm", "Điện trở lọc ngõ vào cell (VCx)"),
-    "imbalance_frac": ("-", "Mức mất cân bằng dung lượng cần cân bằng"),
-    "Ta_max": ("°C", "Nhiệt độ môi trường max khi tính FET"),
-    "T_start": ("°C", "Nhiệt độ cell ban đầu khi tính tự gia nhiệt"),
 }
 
 nS, nP = TGT["n_series"], TGT["n_parallel"]
@@ -285,85 +263,5 @@ summary = {"targets": TGT, "derived": {"RDS_hot_mOhm": r(RDS_hot * 1e3, 2), "COV
            "calcs": results}
 (DOCS / "data" / "calc_results.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
-
-def fmt(v):
-    if isinstance(v, dict):
-        return "; ".join(f"{k}: {fmt(x)}" for k, x in v.items())
-    if isinstance(v, list):
-        return " / ".join(fmt(x) for x in v)
-    if isinstance(v, bool):
-        return "PASS" if v else "FAIL"
-    return f"{v:g}" if isinstance(v, float) else str(v)
-
-
-out = ["# Design Calculations — 02_Battery_Management_System", "",
-       "> **Tự động sinh** bởi `scripts/calc_bms.py` từ `data/input_data.csv`. Không sửa tay — sửa input/TGT rồi chạy lại.",
-       "> Trạng thái mọi kết quả: **Calculated (script, bậc 1)**. Chưa mô phỏng, chưa đo.", "",
-       "## Quy ước", "",
-       "- `IN-xx`: dữ liệu đầu vào trong `data/input_data.csv` (nguồn, trang, điều kiện).",
-       f"- RDS(on),hot của CSD18540Q5B = 2.2 mΩ × 1.55 = {RDS_hot*1e3:.2f} mΩ (B4 Fig. 8 @125 °C).",
-       "- Giả định quan trọng: c_p cell = 0.9 J/(g·K) (IN-53, không có nguồn nhà sản xuất), dung sai CV charger ±0.5 % (TGT), dòng chia đều giữa 2 cell song song.",
-       "", "## Design targets (TGT)", "", "| Tham số | Giá trị | Đơn vị | Ý nghĩa |", "|---|---|---|---|"]
-for k, v in TGT.items():
-    u, d = TGT_DESC[k]
-    out.append(f"| `{k}` | {fmt(v)} | {u} | {d} |")
-out.append("")
-for cid, c in results.items():
-    out += [f"## {cid} — {c['title']}", "", f"- **Công thức:** {c['formula']}", f"- **Điều kiện:** {c['condition']}",
-            f"- **Trạng thái:** {c['status']}", "", "| Đầu vào | Giá trị |", "|---|---|"]
-    out += [f"| {k} | {fmt(v)} |" for k, v in c["inputs"].items()]
-    out += ["", "| Kết quả | Giá trị |", "|---|---|"]
-    out += [f"| {k} | {fmt(v)} |" for k, v in c["outputs"].items()]
-    out += ["", f"**Quyết định thiết kế:** {c['decision']}", ""]
-(DOCS / "calculations.md").write_text("\n".join(out), encoding="utf-8")
-
-# Figure: cell-voltage limit ladder (datasheet vs proposed thresholds)
-try:
-    import matplotlib
-
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9})
-    ink, ink2, grid = "#191919", "#666666", "#e6e6e6"
-    c_ds, c_prop = "#257de0", "#f47230"
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.6), dpi=200)
-    panels = [
-        ("Đầu trên: sạc / COV", (4140, 4340), [
-            ("Charger CV 4.200 V ±0.5 % (ASM)", V_chg, V_chg * TGT["V_charger_tol"], c_ds),
-            (f"COV code {cov_code}: {cov:.4f} V ±15 mV", cov, acc_ov, c_prop),
-            (f"COV code {cov_code + 1} (phương án): {(cov_code + 1) * step:.4f} V", (cov_code + 1) * step, acc_ov, "#bbbbbb"),
-        ]),
-        ("Đầu dưới: CUV / cut-off", (2460, 2600), [
-            ("Cut-off datasheet 2.500 V", V_dis, 0, c_ds),
-            (f"CUV code {cuv_code}: {cuv:.4f} V ±15 mV", cuv, acc_uv, c_prop),
-        ]),
-    ]
-    for ax, (title, xl, rows) in zip(axes, panels):
-        for i, (name, v, a, col) in enumerate(rows):
-            y = len(rows) - 1 - i
-            if a:
-                ax.barh(y, 2 * a * 1e3, left=(v - a) * 1e3, height=0.36, color=col, alpha=0.35, lw=0)
-            ax.plot([v * 1e3], [y], marker="o", ms=7, color=col, mec="white", mew=1.5)
-            ax.text(xl[0] + 2, y + 0.3, name, va="bottom", fontsize=7.5, color=ink)
-        ax.set_xlim(*xl)
-        ax.set_ylim(-0.5, len(rows) - 0.1)
-        ax.set_yticks([])
-        ax.set_title(title, fontsize=9, loc="left", color=ink)
-        ax.set_xlabel("Điện áp cell (mV)", color=ink2)
-        ax.grid(True, axis="x", color=grid, lw=0.6)
-        ax.set_axisbelow(True)
-        for sp in ("top", "right", "left"):
-            ax.spines[sp].set_visible(False)
-        ax.spines["bottom"].set_color("#bbbbbb")
-        ax.tick_params(colors=ink2, labelsize=8)
-    margin = (cov - acc_ov - charger_cell_max) * 1e3
-    axes[0].annotate("", xy=((cov - acc_ov) * 1e3, 1.0), xytext=(charger_cell_max * 1e3, 1.0),
-                     arrowprops=dict(arrowstyle="<->", color=ink, lw=1))
-    axes[0].text((cov - acc_ov + charger_cell_max) / 2 * 1e3, 0.72, f"biên {margin:.0f} mV", ha="center", fontsize=7.5, color=ink)
-    fig.tight_layout()
-    fig.savefig(DOCS / "images" / "fig_thresholds.png")
-except ImportError:
-    print("matplotlib missing - figure skipped")
 
 print(json.dumps({k: v["outputs"] for k, v in results.items()}, ensure_ascii=False, indent=1))
