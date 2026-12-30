@@ -1,5 +1,24 @@
 # Thiết kế board cầu H
 
+## Sheet `power_in` Rev A (24 V, DRV8701E)
+
+Motor lab: DC servo 24 V, 60 W, encoder 1000 PPR. Phần này thay cấp nguồn của prototype 12 V bên dưới; các sheet khác chưa cập nhật.
+
+![Sheet mẫu power_in](images/power_in_revA.png)
+
+Hình mẫu để tự vẽ. ERC sạch trên bản nháp (còn một cảnh báo symbol Q1 khác bản thư viện), chưa mô phỏng và chưa đo. Symbol TLV3012 ở [motor_controller.kicad_sym](../hardware/motor_controller.kicad_sym).
+
+| Khối | Linh kiện | Ghi chú |
+| --- | --- | --- |
+| Ngõ vào | F1 (TBD), D1 SMBJ30CA, D2 Schottky 100 V (TBD dòng) | D2 chặn ngược cực và dòng trả về nguồn |
+| Rail VM | 2 × 330 µF/63 V, 1 µF, D3 SMBJ28A, R1 + LED | Kiểm tra D3 kẹp dưới 47 V (VM max của DRV8701) |
+| Đo VM | 100k/10k, 1 nF | 24 V → 2,18 V |
+| 12 V và 5 V | 2 × LMR51606XDBVR; L 68 µH và 33 µH | 12 V chỉ cấp cho driver mạch hãm |
+| 3,3 V | AP2112K-3.3 | |
+| Mạch hãm | TLV3012, UCC27511A, CSD19531Q5A, D5, J2 | Bật khi VM > 27,9 V, tắt dưới 26,4 V; R hãm ngoài (TBD) |
+
+Nguồn bench không chỉnh quá 25 V, vì tính sai số thì ngưỡng tắt hãm có thể xuống 25,2 V. Net ra ngoài sheet: `VM_SENSE`, `BRAKE_ON`.
+
 ## Linh kiện cho prototype 12 V
 
 Bản demo actuator cửa gió chạy bằng nguồn bench 12 V giới hạn dòng. STM32F407 devkit có nguồn riêng và dùng chung GND tín hiệu với board cầu H. Ghép pack 4S và xác nhận cấu hình 10 A là các bước riêng.
