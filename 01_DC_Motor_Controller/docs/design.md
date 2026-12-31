@@ -4,18 +4,39 @@
 
 Motor lab: DC servo 24 V, 60 W, encoder 1000 PPR. Phần này thay cấp nguồn của prototype 12 V bên dưới; các sheet khác chưa cập nhật.
 
-![Sheet mẫu power_in](images/power_in_revA.png)
+Schematic đã vẽ, ERC đạt trước khi đổi Q1 và D1 (đổi trong KiCad rồi chạy lại ERC); chưa mô phỏng và chưa đo. [Sheet mẫu cũ](images/power_in_revA.png) dùng tên linh kiện khác và còn D2 Schottky. Symbol TLV3012 ở [motor_controller.kicad_sym](../hardware/motor_controller.kicad_sym).
 
-Hình mẫu để tự vẽ. ERC sạch trên bản nháp (còn một cảnh báo symbol Q1 khác bản thư viện), chưa mô phỏng và chưa đo. Symbol TLV3012 ở [motor_controller.kicad_sym](../hardware/motor_controller.kicad_sym).
+![Ngõ vào và ideal diode](images/power_input.png)
 
-| Khối | Linh kiện | Ghi chú |
-| --- | --- | --- |
-| Ngõ vào | F1 (TBD), D1 SMBJ30CA, D2 Schottky 100 V (TBD dòng) | D2 chặn ngược cực và dòng trả về nguồn |
-| Rail VM | 2 × 330 µF/63 V, 1 µF, D3 SMBJ28A, R1 + LED | Kiểm tra D3 kẹp dưới 47 V (VM max của DRV8701) |
-| Đo VM | 100k/10k, 1 nF | 24 V → 2,18 V |
-| 12 V và 5 V | 2 × LMR51606XDBVR; L 68 µH và 33 µH | 12 V chỉ cấp cho driver mạch hãm |
-| 3,3 V | AP2112K-3.3 | |
-| Mạch hãm | TLV3012, UCC27511A, CSD19531Q5A, D5, J2 | Bật khi VM > 27,9 V, tắt dưới 26,4 V; R hãm ngoài (TBD) |
+![Nguồn phụ và đo VM](images/power_rails.png)
+
+![Mạch hãm](images/power_brake.png)
+
+| Khối | Linh kiện | Ghi chú | Nguồn |
+| --- | --- | --- | --- |
+| Ngõ vào | F1 (TBD), D1 SMBJ26CA, U1 LM74700-Q1 + Q1 CSD19531Q5A | Chặn ngược cực và dòng trả về nguồn | [S6, tr. 12–15](https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf) |
+| Rail VM | C1, C2 330 µF/63 V, C3 1 µF, D3 SMBJ28A, R1 + D4 | D3 kẹp 45,4 V, driver chịu tối đa 47 V | [S1, tr. 5](https://www.ti.com/lit/ds/symlink/drv8701.pdf), S13 |
+| Đo VM | R12/R13 100k/10k, C18 1 nF | 24 V → 2,18 V | Tính toán |
+| 12 V và 5 V | U2, U3 LMR51606XDBVR; L 68 µH và 33 µH | 12 V chỉ cấp cho driver mạch hãm | [S7, tr. 17, Bảng 8-1](https://www.ti.com/lit/ds/symlink/lmr51606.pdf) |
+| 3,3 V | U4 AP2112K-3.3 | | S14 |
+| Mạch hãm | U5 TLV3012, U6 UCC27511A, Q3 CSD19531Q5A, D2, J2 | Bật khi VM > 27,9 V, tắt dưới 26,4 V; R hãm ngoài (TBD) | [S11, tr. 21](https://www.ti.com/lit/an/slvaf66/slvaf66.pdf), [S8, tr. 6](https://www.ti.com/lit/ds/symlink/tlv3012.pdf) |
+
+Mã S1–S14 tra ở [sources.csv](data/sources.csv). S13 và S14 đọc qua nhà phân phối, chưa đối chiếu datasheet hãng.
+
+- [x] **Q1 = CSD19531Q5A (100 V), D1 = SMBJ26CA (kẹp 42,1 V).** TI khuyên MOSFET 75 V cho hệ 24 V ([S6, tr. 19](https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf)). Khi có xung âm, Q1 và chân CATHODE–ANODE của U1 chịu 27,9 + 42,1 ≈ 70 V, dưới mức 100 V và 75 V.
+- [ ] Chọn F1 và R hãm sau khi đo motor; thêm hạn dòng nạp tụ và diode kẹp cho `VM_SENSE`.
+
+**Ideal diode** (thay diode Schottky): IC so áp hai đầu MOSFET, mở khi dòng đi vào board, ngắt khi dòng chảy ngược. Tổn hao ở 10 A tối đa 0,64 W ở 25 °C ([S10, tr. 3](https://www.ti.com/lit/ds/symlink/csd19531q5a.pdf)); Schottky là 6–7 W (giả định sụt 0,6–0,7 V).
+
+| Chân LM74700 (SOT-23-6) | Nối vào |
+| --- | --- |
+| 6 ANODE, 3 EN | `VIN_F` (source của FET, chân 1–3) |
+| 4 CATHODE | `VM` (drain, chân 5) |
+| 5 GATE | gate, chân 4 |
+| 1 VCAP | 100 nF về `VIN_F` |
+| 2 GND | GND |
+
+Thêm 100 nF từ `VIN_F` xuống GND. TI yêu cầu tối thiểu: ANODE 22 nF, CATHODE 100 nF, VCAP–ANODE 100 nF ([datasheet](https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf)).
 
 Nguồn bench không chỉnh quá 25 V, vì tính sai số thì ngưỡng tắt hãm có thể xuống 25,2 V. Net ra ngoài sheet: `VM_SENSE`, `BRAKE_ON`.
 

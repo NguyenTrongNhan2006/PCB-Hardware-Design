@@ -6,8 +6,8 @@ Board cầu H điều khiển động cơ DC chổi than: đảo chiều, chỉn
 
 | | Khối | Vai trò |
 | --- | --- | --- |
-| 1 | Nguồn vào | Pack 4S của [BMS](../02_Battery_Management_System/README.md) hoặc nguồn 12/24 V |
-| 2 | Bảo vệ và tụ bulk | Cầu chì, chống ngược cực, TVS; tụ gánh dòng xung của PWM |
+| 1 | Nguồn vào | Nguồn lab 24 V; baseline cũ dùng pack 4S của [BMS](../02_Battery_Management_System/README.md) |
+| 2 | Sheet nguồn (đã vẽ) | Cầu chì, TVS, ideal diode, tụ bulk, nguồn phụ, mạch hãm |
 | 3 | Cầu H | 4 MOSFET CSD18540Q5B, shunt 5 mΩ |
 | 4 | Gate driver | DRV8701E lái 4 gate, khuếch đại dòng và giới hạn dòng theo VREF |
 | 5 | MCU | [STM32F407 devkit](../03_STM32F407VET6devkit_CAN/README.md) cấp PWM, đọc dòng và encoder |
@@ -22,6 +22,6 @@ Board cầu H điều khiển động cơ DC chổi than: đảo chiều, chỉn
 - [Thiết kế: linh kiện, các sheet KiCad, quy tắc đi PCB](docs/design.md)
 - [Board mẫu: schematic, layout, ảnh](reference/README.md)
 
-**Prototype 12 V:** dùng Pololu #4885 làm motor tham chiếu cho mô hình cửa gió. Xem [danh sách linh kiện demo](docs/design.md#linh-kiện-cho-prototype-12-v). Bảng công suất và hình trên mô tả baseline dùng maxon RE 40.
+**Prototype 12 V:** dùng Pololu #4885 làm motor tham chiếu cho mô hình cửa gió. Xem [danh sách linh kiện demo](docs/design.md#linh-kiện-cho-prototype-12-v). Bảng công suất trên là baseline dùng maxon RE 40; hình là bản 24 V.
 
-Trạng thái: đã chọn linh kiện chính cho pre-schematic. Cần xác nhận motor trong lab và số đo thực tế.
+Trạng thái: đã vẽ schematic phần nguồn, chưa vẽ gate driver và cầu H. Cần xác nhận motor trong lab và số đo thực tế.

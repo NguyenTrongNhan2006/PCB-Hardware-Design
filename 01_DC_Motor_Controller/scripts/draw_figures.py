@@ -21,94 +21,343 @@ def vn(x, nd=0):
     return f"{x:.{nd}f}".replace(".", ",")
 
 
-VREF = vn(K["C-02"]["VREF_for_20A [V]"], 2)
+def cut1(x):
+    """Cắt (không làm tròn) còn 1 số lẻ, khớp ngưỡng 27,9/26,4 V trong design.md."""
+    return vn(int(x * 10) / 10, 1)
+
+
+# Trị số linh kiện của sheet power_in (đổi schematic thì sửa ở đây)
+VIN, RDS_Q1 = 24.0, 6.4e-3            # Q1 CSD19531Q5A, max ở 10 V, 25 °C
+C_BULK, V_REF, V_FB = 660e-6, 1.242, 0.8
+R6, R7, R8 = 100.0, 4.75, 220.0       # kΩ
+V_ON = V_REF * (1 + R6 / R7 + R6 / R8)
+V_OFF = V_ON - 3.3 * R6 / R8
+V12, V5 = V_FB * (1 + 309 / 22.1), V_FB * (1 + 118 / 22.1)
+E_BULK = C_BULK * (V_ON**2 - VIN**2) / 2
+DONE, TODO = ("#f1faf5", "#9ed3b6"), ("#fbfbfb", "#9aa7ad")
 
 
 # ===================================================================== 1. sơ đồ khối
 def block_diagram():
-    f = Fig(1400, 850, "Board cầu H điều khiển động cơ DC")
-    f.legend(150, 822, ["power", "gnd", "ctrl", "sense", "fault"])
-    top, bot = 160, 770
-    # nền vùng cầu H
-    f.panel(820, 100, 544, 700, "#fff8f0", "#f0cfa6")
-    f.text(1092, 136, "CẦU H", 18, True, "middle", "#b5651d")
+    f = Fig(1640, 980, "Board điều khiển động cơ DC 24 V")
+    f.legend(780, 936, ["power", "gnd", "ctrl", "sense", "fault"])
+    top, bot = 190, 900
+    f.panel(190, 84, 830, 470, *DONE)
+    f.text(212, 116, "ĐÃ VẼ: sheet nguồn", 18, True, color="#0f8a4a")
+    f.panel(1076, 84, 540, 760, *TODO, dash="10 7")
+    f.text(1098, 116, "CHƯA VẼ: cầu H", 18, True, color=MUTED)
+    f.panel(590, 590, 296, 254, *TODO, dash="10 7")
+    f.text(608, 618, "CHƯA VẼ: gate driver", 16, True, color=MUTED)
 
-    # nguồn vào
-    f.wire([(84, 340), (84, top), (1244, top), (1244, 226)])
-    f.wire([(940, top), (940, 226)])
-    f.wire([(84, 500), (84, bot), (1092, bot), (1092, 716)], "gnd")
-    f.cell(84, 330, 96, 180, 0.8)
-    f.text(84, 410, "4S", 26, True, "middle")
-    f.text(84, 440, "Li-ion", 16, False, "middle")
-    f.text(150, 360, "Nguồn vào", 18, True)
-    f.text(150, 384, "9–26 V", 17, color=MUTED)
-    f.fuse(190, top)
-    f.text(190, 130, "Cầu chì 20 A", 15, anchor="middle")
-    f.nmos(320, top, rot=90)
-    f.text(320, 226, "Chống ngược cực", 15, anchor="middle")
-    f.tvs(450, top, 262)
-    f.gnd(450, 262)
-    f.text(450, 308, "TVS", 15, anchor="middle")
-    f.cap(580, top, 262)
-    f.gnd(580, 262)
-    f.text(580, 308, "Tụ bulk 660 µF", 15, anchor="middle")
-    for x in (450, 580, 940):
+    # đường công suất
+    f.wire([(100, 300), (100, top), (1496, top), (1496, 246)])
+    f.wire([(1192, top), (1192, 246)])
+    f.wire([(100, 400), (100, bot), (1344, bot), (1344, 780)], "gnd")
+    f.raw(f'<rect x="36" y="300" width="128" height="100" rx="10" fill="white" stroke="{INK}" stroke-width="2.8"/>')
+    f.text(100, 344, "24 V DC", 20, True, "middle")
+    f.text(100, 370, "nguồn lab", 15, False, "middle", MUTED)
+    f.text(250, 884, "Dòng hồi về cực âm nguồn", 15, color=MUTED)
+
+    f.fuse(256, top)
+    f.text(256, 164, "Cầu chì", 15, anchor="middle")
+    f.tvs2(346, top, 286)
+    f.gnd(346, 286)
+    f.text(346, 332, "TVS", 15, anchor="middle")
+    f.nmos(446, top, rot=-90, flip=True)
+    f.text(446, 144, "Ideal diode", 15, True, "middle")
+    f.text(446, 260, "LM74700", 15, anchor="middle")
+    f.cap(560, top, 286)
+    f.gnd(560, 286)
+    f.text(560, 332, "Tụ 660 µF", 15, anchor="middle")
+    f.text(640, 172, "VM", 20, True, "middle", C["power"])
+    # mạch hãm
+    f.wire([(760, top), (760, 306)])
+    f.res(760, 238)
+    f.nmos(760, 336)
+    f.gnd(760, 380)
+    f.text(782, 234, "Điện trở hãm", 15, True)
+    f.text(782, 254, f"bật khi VM > {cut1(V_ON)} V", 14, color=MUTED)
+    f.text(806, 342, "Mạch hãm", 15, True)
+    # nguồn phụ
+    f.wire([(660, top), (660, 440), (644, 440)], "power", True, 3)
+    f.chip(400, 402, 226, 116, "Nguồn phụ", "2 buck + 1 LDO", 3)
+    for y, t in ((431, "12 V"), (460, "5 V"), (489, "3,3 V")):
+        f.wire([(390, y), (330, y)], "power", True, 3)
+        f.text(312, y + 6, t, 17, True, "end", C["power"])
+    # chia áp
+    f.wire([(960, top), (960, 440)], "power", w=3)
+    f.res(960, 330, L=52)
+    f.res(960, 440, L=52)
+    f.gnd(960, 466)
+    f.text(940, 446, "Chia áp 11:1", 15, True, "end")
+    f.wire([(960, 386), (998, 386), (998, 572), (300, 572), (300, 626)], "sense", True)
+    f.dot(960, 386, "sense")
+    f.text(440, 594, "đo VM → ADC", 14, True, "middle", C["sense"])
+    f.wire([(1048, top), (1048, 656), (846, 656)], "power", True, 3)
+    f.text(964, 646, "VM cấp cho driver", 14, True, "middle", C["power"])
+    for x in (346, 560, 660, 760, 960, 1048, 1192):
         f.dot(x, top)
-    f.text(730, 146, "VM", 18, True, "middle", C["power"])
 
     # cầu H
-    for x, hs, ls, fl, g in ((940, "Q1", "Q2", False, "1"), (1244, "Q3", "Q4", True, "2")):
-        f.wire([(x, 314), (x, 506)])
-        f.wire([(x, 594), (x, 640), (1092, 640), (1092, 656)])
-        f.nmos(x, 270, flip=fl)
-        f.nmos(x, 550, flip=fl)
-        f.dot(x, 410)
-        tx, an = (x + 44, "start") if not fl else (x - 44, "end")
-        f.text(tx, 277, hs, 18, True, an)
-        f.text(tx, 557, ls, 18, True, an)
+    for x, hs, ls, fl, g in ((1192, "Q-H1", "Q-L1", False, "1"), (1496, "Q-H2", "Q-L2", True, "2")):
+        f.wire([(x, 334), (x, 546)])
+        f.wire([(x, 634), (x, 700), (1344, 700), (1344, 720)])
+        f.nmos(x, 290, flip=fl)
+        f.nmos(x, 590, flip=fl)
+        f.dot(x, 440)
         gx, ga = (x - 44, "end") if not fl else (x + 44, "start")
-        f.tag(gx, 270, f"GH{g}", anchor=ga)
-        f.tag(gx, 550, f"GL{g}", anchor=ga)
-    f.wire([(940, 410), (1244, 410)])
-    f.wire([(1092, 360), (1092, 316)], "sense")
-    f.tag(1092, 304, "Encoder → MCU", "sense", "middle")
-    f.motor(1092, 410, 54)
-    f.text(1092, 496, "Động cơ DC", 16, True, "middle")
-    f.res(1092, 686)
-    f.text(1120, 682, "Shunt 5 mΩ", 16, True)
-    f.text(1120, 704, "đo dòng motor", 14, color=MUTED)
-    f.text(420, 756, "Dòng hồi về cực âm nguồn", 15, color=MUTED)
+        f.tag(gx, 290, f"GH{g}", anchor=ga)
+        f.tag(gx, 590, f"GL{g}", anchor=ga)
+    f.wire([(1192, 440), (1496, 440)])
+    f.motor(1344, 440, 54)
+    f.text(1344, 528, "Động cơ DC 24 V, 60 W", 15, True, "middle")
+    f.res(1344, 750)
+    f.text(1372, 746, "Shunt", 16, True)
+    f.text(1372, 768, "đo dòng motor", 14, color=MUTED)
 
-    # driver + MCU
-    f.board(150, 480, 220, 210, "STM32F407", "devkit (project 03)\nPWM · ADC · DAC")
-    f.chip(560, 480, 170, 210, "DRV8701E", "gate driver\n+ khuếch đại\ndòng", 7)
-    for y, t, kind, d in ((506, "PH: chiều quay", "ctrl", 1), (546, "EN: PWM 20 kHz", "ctrl", 1),
-                          (586, "VREF: giới hạn 20 A", "ctrl", 1),
-                          (630, "SO: dòng → ADC", "sense", 0), (670, "nFAULT", "fault", 0)):
-        a, b = (376, y), (542, y)
-        f.wire([a, b] if d else [b, a], kind, True)
-        f.text(460, y - 8, t, 13.5, True, "middle", C[kind])
-    f.wire([(750, 548), (808, 548)], "ctrl", True, 7)
-    f.text(782, 524, "4 gate", 15, True, "middle", C["ctrl"])
-    f.wire([(1078, 664), (1030, 664), (1030, 726), (645, 726), (645, 702)], "sense", True)
-    f.text(760, 718, "SP / SN", 14, True, "middle", C["sense"])
-    f.wire([(690, top), (690, 472)], "power", True, 3)
-    f.dot(690, top)
+    # MCU, driver
+    f.board(200, 640, 200, 204, "STM32F407", "devkit (project 03)")
+    f.chip(650, 640, 176, 190, "DRV8701E", "lái 4 MOSFET\nđo và giới hạn dòng", 7)
+    for y, t, kind, d in ((662, "PH: chiều quay", "ctrl", 1), (702, "EN: PWM tốc độ", "ctrl", 1),
+                          (742, "VREF: giới hạn dòng", "ctrl", 1), (782, "SO: dòng → ADC", "sense", 0),
+                          (822, "nFAULT: báo lỗi", "fault", 0)):
+        q, r = (406, y), (632, y)
+        f.wire([q, r] if d else [r, q], kind, True)
+        f.text(494, y - 8, t, 13.5, True, "middle", C[kind])
+    f.wire([(842, 700), (1066, 700)], "ctrl", True, 7)
+    f.text(976, 682, "4 tín hiệu gate", 15, True, "middle", C["ctrl"])
+    f.wire([(1326, 728), (1290, 728), (1290, 790), (846, 790)], "sense", True)
+    f.text(976, 780, "đo dòng", 14, True, "middle", C["sense"])
+    f.source("TI DRV8701 (SLVSCX5B) tr. 14, 16; TI LM74700-Q1 (SNOSD17G) tr. 12; mạch hãm theo TI SLVAF66 tr. 21. Điện áp, công suất motor: thông số motor lab.")
+    return f
 
-    for x, y, n in ((36, 306, 1), (520, 204, 2), (850, 132, 3), (582, 454, 4), (172, 454, 5)):
-        f.num(x, y, n)
+
+# ===================================================================== 1b. ngõ vào và ideal diode
+def power_input():
+    f = Fig(1640, 850, "Ngõ vào: Q1 và U1 (ideal diode) chỉ cho dòng đi một chiều")
+    f.text(36, 84, "Vệt cam là đường dòng điện. MOSFET xanh = ON, xám = OFF.", 17, color=MUTED)
+    W = 510
+    data = (("1. Chạy bình thường", "run", "Dòng đi từ nguồn vào board.", "U1 mở Q1, sụt áp chỉ vài chục mV."),
+            ("2. Cắm ngược cực", "rev", "Q1 tắt, body diode cũng chặn.", "D1 hai chiều nên không dẫn, F1 không cháy."),
+            ("3. Motor trả năng lượng về", "regen", "VM cao hơn nguồn, U1 tắt Q1.", "Dòng dồn vào tụ, VM tăng: cần mạch hãm."))
+    for i, (t, k, n1, n2) in enumerate(data):
+        X, Y = 36 + i * (W + 19), 108
+        f.panel(X, Y, W, 440)
+        f.text(X + 22, Y + 38, t, 22, True)
+        yt, yb = Y + 130, Y + 300
+        xs, xf, xd, xq, xc, xe = X + 46, X + 116, X + 194, X + 290, X + 380, X + 462
+        f.wire([(xs, yt + 48), (xs, yt), (xe, yt), (xe, yt + 46)])
+        f.wire([(xs, yb - 48), (xs, yb), (xe, yb), (xe, yb - 44)], "gnd")
+        if k == "run":
+            f.flow([(xs, yb), (xs, yt), (xe, yt), (xe, yb), (xs, yb)], at=(0.28, 0.87))
+        if k == "regen":
+            f.flow([(xe, yb), (xe, yt), (xc, yt), (xc, yb), (xe, yb)], at=(0.2,))
+        f.raw(f'<rect x="{xs - 32}" y="{yt + 48}" width="64" height="{yb - yt - 96}" rx="8" fill="white" stroke="{INK}" stroke-width="2.6"/>')
+        up, dn = ("−", "+") if k == "rev" else ("+", "−")
+        f.text(xs, yt + 70, up, 22, True, "middle", C["power"] if up == "+" else INK)
+        f.text(xs, yt + 91, "24 V", 15, True, "middle")
+        f.text(xs, yt + 114, dn, 22, True, "middle", C["power"] if dn == "+" else INK)
+        f.fuse(xf, yt, 52)
+        f.text(xf, yt - 24, "F1", 16, True, "middle")
+        f.tvs2(xd, yt, yb)
+        f.text(xd + 26, (yt + yb) / 2 + 6, "D1", 16, True)
+        f.nmos(xq, yt, "on" if k == "run" else "off", rot=-90, flip=True)
+        f.text(xq, yt - 44, "Q1", 16, True, "middle")
+        f.wire([(xq, yt + 44), (xq, yt + 66)], "ctrl")
+        f.raw(f'<rect x="{xq - 34}" y="{yt + 66}" width="68" height="36" rx="6" fill="#22313a"/>')
+        f.text(xq, yt + 90, "U1", 16, True, "middle", "white")
+        f.cap(xc, yt, yb)
+        f.text(xc, yb + 26, "C1, C2", 15, True, "middle")
+        f.text(xc, yt - 16, "VM", 18, True, "middle", C["power"])
+        if k == "regen":
+            f.motor(xe, (yt + yb) / 2, 32)
+        else:
+            f.raw(f'<rect x="{xe - 34}" y="{yt + 46}" width="68" height="{yb - yt - 90}" rx="8" fill="#fff6e8" stroke="{INK}" stroke-width="2.6"/>')
+            f.text(xe, (yt + yb) / 2 + 6, "Tải", 16, True, "middle")
+        for x in (xd, xc):
+            f.dot(x, yt)
+            f.dot(x, yb, "gnd")
+        if k != "run":
+            xx = xq - 62
+            f.raw(f'<path d="M{xx - 11} {yt - 11} l22 22 M{xx + 11} {yt - 11} l-22 22" stroke="#d23c2e" stroke-width="6" stroke-linecap="round"/>')
+        f.text(X + 22, Y + 380, n1, 17, True, maxw=W - 40)
+        f.text(X + 22, Y + 410, n2, 16, color=MUTED, maxw=W - 30)
+    # so sánh tổn hao
+    f.panel(36, 570, 1568, 232)
+    f.text(60, 608, "Vì sao không dùng một con Schottky: nhiệt tỏa ra ở 10 A (tính toán)", 20, True)
+    p1, p2, k = 10 * 0.65, 100 * RDS_Q1, 150
+    for y, n, p, col, lab in ((648, "Schottky", p1, "#d23c2e", "6–7 W  =  10 A × 0,6–0,7 V (giả định)"),
+                              (716, "Ideal diode", p2, "#1b8a4b", f"{vn(p2, 2)} W  =  (10 A)² × 6,4 mΩ (Q1 tối đa, 25 °C)")):
+        f.text(200, y + 26, n, 18, True, "end")
+        f.raw(f'<rect x="220" y="{y}" width="{p * k:.0f}" height="38" rx="5" fill="{col}"/>')
+        f.text(236 + p * k, y + 26, lab, 17, True, color=col)
+    f.text(220, 784, "Motor lab chỉ cần khoảng 2,5–3 A (ước tính); 10 A là mức thiết kế của board.", 15, color=MUTED)
+    f.source("TI LM74700-Q1 (SNOSD17G) tr. 12, 15; Rds(on) 6,4 mΩ max ở 10 V: TI CSD19531Q5A (SLPS406B) tr. 3. Sụt áp Schottky và dòng motor: ước tính.")
+    return f
+
+
+# ===================================================================== 1c. nguồn phụ và đo VM
+def power_rails():
+    f = Fig(1640, 910, "Từ VM tạo ra 12 V, 5 V, 3,3 V và tín hiệu đo")
+    f.panel(36, 90, 1568, 240)
+    f.panel(36, 350, 1568, 240)
+    f.panel(36, 610, 1568, 260)
+    f.wire([(110, 130), (110, 660)], w=6)
+    f.text(110, 118, "VM 24 V", 20, True, "middle", C["power"])
+
+    def buck(y, u, l, rt, out, nets):
+        f.wire([(110, y), (240, y)])
+        f.dot(110, y)
+        f.chip(250, y - 50, 190, 128, u, "buck LMR51606\n400 kHz", 3)
+        f.wire([(450, y - 18), (700, y - 18), (1010, y - 18)], "power", True)
+        f.ind(500, y - 18)
+        f.text(548, y - 42, l, 16, True, "middle")
+        f.wire([(690, y - 18), (690, y + 116)], w=2.6, color=INK)
+        f.res(690, y + 20, L=44)
+        f.res(690, y + 86, L=44)
+        f.gnd(690, y + 108)
+        f.wire([(690, y + 53), (450, y + 53)], "sense", True)
+        f.dot(690, y + 53, "sense")
+        f.dot(690, y - 18)
+        f.text(712, y + 26, rt[0], 15, True)
+        f.text(712, y + 92, rt[1], 15, True)
+        f.text(566, y + 44, "FB = 0,8 V", 14, True, "middle", C["sense"])
+        f.cap(880, y - 18, y + 76, False)
+        f.gnd(880, y + 76)
+        f.dot(880, y - 18)
+        f.text(908, y + 34, nets[0], 15, True)
+        f.text(1036, y - 10, out, 26, True, color=C["power"])
+
+    buck(190, "U2", "L1 68 µH", ("R2 309k", "R3 22,1k"), "12 V", ("C8, C9",))
+    f.text(1150, 154, "Cấp cho U6 để lái gate Q3 (mạch hãm)", 18, True, maxw=440)
+    f.text(1150, 184, "U6 chỉ chịu 4,5–18 V nên không lấy\nthẳng 24 V được.", 16, color=MUTED, maxw=440)
+    f.text(1150, 260, f"0,8 × (1 + 309/22,1) = {vn(V12, 2)} V", 17, True, color=C["sense"])
+    buck(450, "U3", "L2 33 µH", ("R4 118k", "R5 22,1k"), "5 V", ("C12",))
+    f.wire([(1100, 432), (1180, 432)], "power", True)
+    f.chip(1200, 386, 150, 92, "U4", "LDO", 2)
+    f.wire([(1360, 432), (1430, 432)], "power", True)
+    f.text(1456, 440, "3,3 V", 26, True, color=C["power"])
+    f.text(1150, 520, f"0,8 × (1 + 118/22,1) = {vn(V5, 2)} V", 17, True, color=C["sense"])
+    f.text(1150, 550, "5 V cho encoder; 3,3 V cho U5 và tín hiệu logic", 16, color=MUTED, maxw=440)
+    # đo VM
+    f.wire([(110, 660), (300, 660), (300, 690)], w=3)
+    f.res(300, 706, L=44)
+    f.wire([(300, 728), (300, 786)], w=2.6, color=INK)
+    f.res(300, 800, L=44)
+    f.gnd(300, 822)
+    f.text(278, 712, "R12 100k", 15, True, "end")
+    f.text(278, 806, "R13 10k", 15, True, "end")
+    f.wire([(300, 754), (640, 754)], "sense", True)
+    f.dot(300, 754, "sense")
+    f.cap(450, 754, 822, False)
+    f.dot(450, 754, "sense")
+    f.gnd(450, 822)
+    f.text(478, 800, "C18 1 nF", 15, True)
+    f.tag(660, 754, "VM_SENSE", "sense")
+    f.text(800, 760, "→ ADC của STM32 (tối đa 3,3 V)", 17)
+    f.text(1150, 680, "Chia áp 11 lần", 18, True)
+    f.text(1150, 716, f"VM 24 V → {vn(24 / 11, 2)} V: đọc tốt", 17, True, color="#1b8a4b")
+    f.text(1150, 746, f"VM 45 V → {vn(45 / 11, 2)} V: vượt 3,3 V", 17, True, color="#d23c2e")
+    f.text(1150, 776, "Cần thêm diode kẹp để bảo vệ chân ADC.", 16, color=MUTED)
+    f.source("TI LMR51606 (SLUSEY1B) tr. 13 công thức (1), tr. 17 Bảng 8-1; TI UCC27511A (SLUSD95A) tr. 4. Phần chia áp: tính toán.")
+    return f
+
+
+# ===================================================================== 1d. mạch hãm
+def brake():
+    f = Fig(1640, 916, "Mạch hãm: VM lên cao thì đốt bớt năng lượng qua điện trở")
+    f.panel(36, 84, 1568, 380)
+    y = 290
+    # lấy mẫu
+    f.wire([(130, 150), (130, 176)])
+    f.text(130, 140, "VM", 18, True, "middle", C["power"])
+    f.wire([(130, 176), (130, 392)], w=2.6, color=INK)
+    f.res(130, 214, L=52)
+    f.res(130, 356, L=52)
+    f.gnd(130, 390)
+    f.text(152, 220, "R6 100k", 15, True)
+    f.text(152, 362, "R7 4,75k", 15, True)
+    f.wire([(130, y), (420, y)], "sense", True)
+    f.dot(130, y, "sense")
+    # comparator
+    f.raw(f'<path d="M430 240 V372 L560 306Z" fill="white" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+    f.text(440, 296, "+", 22, True)
+    f.text(440, 346, "−", 22, True)
+    f.text(496, 313, "U5", 17, True, "middle")
+    f.wire([(360, 340), (420, 340)], "sense", True)
+    f.text(352, 346, "1,242 V", 16, True, "end", C["sense"])
+    f.wire([(560, 306), (700, 306)], "ctrl", True)
+    f.wire([(620, 306), (620, 190), (330, 190), (330, y)], "ctrl")
+    f.dot(620, 306, "ctrl")
+    f.dot(330, y, "sense")
+    f.res(470, 190, False, 60)
+    f.text(470, 168, "R8 220k: tạo hai ngưỡng", 15, True, "middle")
+    f.wire([(620, 306), (620, 390)], "ctrl", True)
+    f.tag(620, 412, "BRAKE_ON → MCU", "ctrl", "middle")
+    # driver
+    f.chip(720, 254, 150, 104, "U6", "lái gate, 12 V", 3)
+    f.wire([(880, 306), (1116, 306)], "ctrl", True)
+    f.res(980, 306, False, 52)
+    f.text(980, 280, "R9, R10", 15, True, "middle")
+    # công suất
+    f.wire([(1170, 150), (1170, 262)])
+    f.text(1170, 140, "VM", 18, True, "middle", C["power"])
+    f.wire([(1170, 160), (1290, 160)])
+    f.wire([(1170, 250), (1290, 250)])
+    f.dot(1170, 160)
+    f.dot(1170, 250)
+    f.res(1170, 205, L=56)
+    f.diode(1290, 160, 250)
+    f.nmos(1170, 306, "on")
+    f.gnd(1170, 350)
+    f.flow([(1170, 152), (1170, 352)], at=(0.62,))
+    f.text(1144, 196, "Điện trở hãm", 15, True, "end")
+    f.text(1144, 216, "gắn ngoài, ở J2", 14, False, "end", MUTED)
+    f.text(1216, 312, "Q3", 16, True)
+    f.text(1322, 210, "D2", 16, True)
+    for i, (n, t) in enumerate((("Lấy mẫu", 130), ("So sánh", 495), ("Lái gate", 795), ("Đốt năng lượng", 1190))):
+        f.num(t - 60 if i else 80, 440, i + 1)
+        f.text(t - 36 if i else 104, 446, n, 17, True)
+    f.text(1376, 200, "Chạy bằng phần cứng:\nMCU treo vẫn hãm.", 16, True)
+    f.text(1376, 262, "Chưa cắm điện trở\nthì mạch chưa có\ntác dụng.", 16, color="#b5301f")
+
+    # dạng sóng VM
+    f.panel(36, 484, 1568, 392)
+    f.text(60, 520, "VM theo thời gian khi motor trả năng lượng về (hình minh họa, chưa đo)", 19, True)
+    ax, ay, aw, v0, s = 190, 836, 1000, 22.0, 26.0
+    Y = lambda v: round(ay - (v - v0) * s, 1)
+    f.raw(f'<rect x="{ax}" y="{Y(V_ON)}" width="{aw}" height="{Y(V_OFF) - Y(V_ON):.1f}" fill="#fff1dc"/>')
+    f.wire([(ax, 540), (ax, ay), (ax + aw + 16, ay)], w=2.4, color=INK)
+    for v, t, col in ((24.0, "24 V", MUTED), (V_OFF, f"{cut1(V_OFF)} V", "#0f8a4a"), (V_ON, f"{cut1(V_ON)} V", "#d23c2e"), (31.1, "≈ 31 V", MUTED)):
+        f.wire([(ax, Y(v)), (ax + aw, Y(v))], w=1.8, dash="8 6", color=col)
+        f.text(ax - 12, Y(v) + 6, t, 16, True, "end", col)
+    f.text(ax + aw + 24, Y(31.1) + 6, "D3 bắt đầu dẫn, đỡ xung ngắn", 16, color=MUTED)
+    f.text(ax + aw + 24, Y(V_ON) + 6, "BẬT: Q3 dẫn, VM giảm", 16, True, color="#d23c2e")
+    f.text(ax + aw + 24, Y(V_OFF) + 6, "TẮT: Q3 ngắt", 16, True, color="#0f8a4a")
+    f.text(ax + aw + 24, Y(24) + 6, "Nguồn cấp bình thường", 16, color=MUTED)
+    pts, x = [(ax, Y(24)), (ax + 150, Y(24)), (ax + 330, Y(V_ON))], ax + 330
+    for _ in range(4):
+        pts += [(x + 44, Y(V_OFF)), (x + 114, Y(V_ON))]
+        x += 114
+    pts += [(x + 44, Y(V_OFF)), (x + 160, Y(24)), (ax + aw, Y(24))]
+    f.wire(pts, w=4.5, color="#1f6fd1")
+    f.text(ax + 75, Y(24) + 30, "chạy thường", 15, False, "middle", MUTED)
+    f.text(ax + 236, Y(29.6), f"tụ chỉ chứa thêm\n≈ {vn(E_BULK, 3)} J", 15, True, "middle")
+    f.text(ax + 570, Y(29.2), "Q3 đóng cắt liên tục, giữ VM trong dải này", 15, True, "middle")
+    f.text(x + 260, Y(24) + 30, "hết năng lượng trả về", 15, False, "middle", MUTED)
+    f.source("TI SLVAF66 tr. 21 (nguyên lý); TI TLV3012 (SBOS300C) tr. 6 (1,242 V); 31 V: SMBJ28A theo nhà phân phối. Ngưỡng và năng lượng: tính toán.")
     return f
 
 
 # ===================================================================== 2. bốn chế độ chạy
 def modes():
-    f = Fig(1400, 1130, "Cầu H: 4 chế độ chạy của động cơ DC")
+    f = Fig(1400, 1136, "Cầu H: 4 chế độ chạy của động cơ DC")
     f.text(36, 84, "Vệt cam là đường dòng điện. MOSFET xanh = ON, xám = OFF.", 17, color=MUTED)
     data = [
         ("Quay thuận", "nSLEEP 1 · EN 1 · PH 1", {1, 4}, "Q1 + Q4 dẫn. PWM ở EN quyết định tốc độ.", "fwd"),
         ("Quay nghịch", "nSLEEP 1 · EN 1 · PH 0", {2, 3}, "Q3 + Q2 dẫn. Áp trên motor đảo dấu nên đảo chiều.", "rev"),
         ("Phanh (brake)", "nSLEEP 1 · EN 0", {2, 4}, "Hai đầu motor chập nhau qua Q2, Q4: dừng nhanh.", "brk"),
-        ("Thả trôi (coast)", "nSLEEP 0", set(), "Tất cả OFF, dòng dư xả qua body diode về nguồn.", "cst"),
+        ("Thả trôi (coast)", "nSLEEP 0", set(), "Tất cả OFF, dòng dư xả qua body diode về tụ VM.", "cst"),
     ]
     for i, (t, logic, on, note, kind) in enumerate(data):
         X, Y = 36 + (i % 2) * 674, 112 + (i // 2) * 502
@@ -140,6 +389,7 @@ def modes():
         f.text(xm, yt - 10, "VM", 17, True, "middle", C["power"])
         f.text(xm, yb + 24, "dòng chạy vòng, không qua shunt" if kind == "brk" else "GND (qua shunt)", 14, False, "middle", MUTED)
         f.text(X + 26, Y + 460, note, 16.5, maxw=610)
+    f.source("TI DRV8701 (SLVSCX5B) tr. 14, Bảng 1; TI SLVAF66 tr. 20 (thả trôi).")
     return f
 
 
@@ -192,6 +442,7 @@ def motor_params():
         f.text(ax + aw * i / Is, ay + 24, str(i), 15, False, "middle", MUTED)
     f.text(ax + aw / 2, ay + 52, "Dòng điện (A), tỉ lệ với mô-men", 16, False, "middle", MUTED)
     f.raw(f'<text transform="translate({ax - 26},{ay - ah / 2}) rotate(-90)" font-size="16" text-anchor="middle" fill="{MUTED}">Tốc độ</text>')
+    f.source("thông số maxon RE 40, mã 148866 (đọc gián tiếp, cần đối chiếu lại).")
     return f
 
 
@@ -221,11 +472,14 @@ def ripple():
         f.wire([(round(a, 1), round(b, 1)) for a, b in pts], w=4.5, color=col)
         f.text(ax + aw / 2, ay + 28, "4 chu kỳ PWM (200 µs) · nét đứt: trung bình 6 A", 15, False, "middle", MUTED)
         f.text(X + 24, 150, "A", 15, True, color=MUTED)
+    f.source("L = 24,5 µH: maxon RE 40, mã 148866 (đọc gián tiếp). Ripple: tính toán.")
     return f
 
 
 if __name__ == "__main__":
     out = ROOT / "docs/images"
     out.mkdir(parents=True, exist_ok=True)
-    export([(block_diagram(), out / "block_diagram.png", out / "block_diagram.pdf"), (modes(), out / "motor_modes.png", None),
+    export([(block_diagram(), out / "block_diagram.png", out / "block_diagram.pdf"),
+            (power_input(), out / "power_input.png", None), (power_rails(), out / "power_rails.png", None),
+            (brake(), out / "power_brake.png", None), (modes(), out / "motor_modes.png", None),
             (motor_params(), out / "motor_parameters.png", None), (ripple(), out / "pwm_ripple.png", None)])

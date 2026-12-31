@@ -159,6 +159,25 @@ class Fig:
                  f'<path d="M{x} {m - 13} L{x - 15} {m + 13} H{x + 15}Z" fill="{INK}"/>'
                  f'<path d="M{x - 21} {m - 7} L{x - 15} {m - 13} H{x + 15} L{x + 21} {m - 19}" fill="none" stroke="{INK}" stroke-width="3"/>')
 
+    def tvs2(self, x, y0, y1):
+        """TVS hai chiều: hai diode đối đầu."""
+        m = (y0 + y1) / 2
+        self.raw(f'<path d="M{x} {y0} V{m - 24} M{x} {m + 24} V{y1}" stroke="{INK}" stroke-width="2.6"/>'
+                 f'<path d="M{x} {m} L{x - 14} {m - 24} H{x + 14}Z M{x} {m} L{x - 14} {m + 24} H{x + 14}Z" fill="{INK}"/>'
+                 f'<path d="M{x - 20} {m + 6} L{x - 14} {m} H{x + 14} L{x + 20} {m - 6}" fill="none" stroke="{INK}" stroke-width="3"/>')
+
+    def diode(self, x, y0, y1):
+        """Diode dọc, cathode ở trên."""
+        m = (y0 + y1) / 2
+        self.raw(f'<path d="M{x} {y0} V{m - 12} M{x} {m + 12} V{y1}" stroke="{INK}" stroke-width="2.6"/>'
+                 f'<path d="M{x} {m - 12} L{x - 14} {m + 12} H{x + 14}Z" fill="{INK}"/>'
+                 f'<path d="M{x - 15} {m - 12} H{x + 15}" stroke="{INK}" stroke-width="3.4"/>')
+
+    def ind(self, x, y, n=4, color=INK):
+        """Cuộn cảm ngang, bắt đầu tại x, dài 24·n."""
+        self.raw(f'<rect x="{x}" y="{y - 5}" width="{24 * n}" height="10" fill="white"/><path d="M{x} {y}'
+                 + " a12 12 0 0 1 24 0" * n + f'" fill="none" stroke="{color}" stroke-width="3.4"/>')
+
     def gnd(self, x, y):
         self.raw(f'<path d="M{x} {y} V{y + 9} M{x - 17} {y + 9} H{x + 17} M{x - 11} {y + 16} H{x + 11} M{x - 5} {y + 23} H{x + 5}" stroke="{INK}" stroke-width="2.8"/>')
 
@@ -175,6 +194,10 @@ class Fig:
     def term(self, x, y, s, side="right", kind="power"):
         self.raw(f'<circle cx="{x}" cy="{y}" r="11" fill="#f2c94c" stroke="{INK}" stroke-width="2.6"/>')
         self.text(x + (20 if side == "right" else -20), y + 6, s, 17, True, "start" if side == "right" else "end")
+
+    def source(self, s, y=None):
+        """Dòng nguồn tham khảo ở chân hình."""
+        self.text(36, y or self.h - 14, "Nguồn: " + s, 14, color=MUTED, maxw=self.w - 60)
 
     def legend(self, x, y, kinds):
         names = {"power": "dòng công suất", "gnd": "dòng hồi (GND)", "ctrl": "điều khiển", "sense": "đo lường", "fault": "báo lỗi"}
