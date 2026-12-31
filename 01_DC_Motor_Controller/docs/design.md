@@ -12,17 +12,19 @@ Schematic đã vẽ, ERC đạt; chưa mô phỏng và chưa đo. [Sheet mẫu c
 
 ![Mạch hãm](images/power_brake.png)
 
-| Khối | Linh kiện | Ghi chú |
-| --- | --- | --- |
-| Ngõ vào | F1 (TBD), D1 SMBJ30CA, U1 LM74700-Q1 + Q1 CSD18540Q5B | Chặn ngược cực và dòng trả về nguồn |
-| Rail VM | C1, C2 330 µF/63 V, C3 1 µF, D3 SMBJ28A, R1 + D4 | Kiểm tra D3 kẹp dưới 47 V (VM max của DRV8701) |
-| Đo VM | R12/R13 100k/10k, C18 1 nF | 24 V → 2,18 V |
-| 12 V và 5 V | U2, U3 LMR51606XDBVR; L 68 µH và 33 µH | 12 V chỉ cấp cho driver mạch hãm |
-| 3,3 V | U4 AP2112K-3.3 | |
-| Mạch hãm | U5 TLV3012, U6 UCC27511A, Q3 CSD19531Q5A, D2, J2 | Bật khi VM > 27,9 V, tắt dưới 26,4 V; R hãm ngoài (TBD) |
+| Khối | Linh kiện | Ghi chú | Nguồn |
+| --- | --- | --- | --- |
+| Ngõ vào | F1 (TBD), D1 SMBJ30CA, U1 LM74700-Q1 + Q1 CSD18540Q5B | Chặn ngược cực và dòng trả về nguồn | [S6, tr. 12–15](https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf) |
+| Rail VM | C1, C2 330 µF/63 V, C3 1 µF, D3 SMBJ28A, R1 + D4 | D3 kẹp 45,4 V, driver chịu tối đa 47 V | [S1, tr. 5](https://www.ti.com/lit/ds/symlink/drv8701.pdf), S13 |
+| Đo VM | R12/R13 100k/10k, C18 1 nF | 24 V → 2,18 V | Tính toán |
+| 12 V và 5 V | U2, U3 LMR51606XDBVR; L 68 µH và 33 µH | 12 V chỉ cấp cho driver mạch hãm | [S7, tr. 17, Bảng 8-1](https://www.ti.com/lit/ds/symlink/lmr51606.pdf) |
+| 3,3 V | U4 AP2112K-3.3 | | S14 |
+| Mạch hãm | U5 TLV3012, U6 UCC27511A, Q3 CSD19531Q5A, D2, J2 | Bật khi VM > 27,9 V, tắt dưới 26,4 V; R hãm ngoài (TBD) | [S11, tr. 21](https://www.ti.com/lit/an/slvaf66/slvaf66.pdf), [S8, tr. 6](https://www.ti.com/lit/ds/symlink/tlv3012.pdf) |
 
-- [ ] **Đổi Q1 sang loại ≥ 75 V.** TI khuyên 75 V cho hệ 24 V (datasheet LM74700-Q1, mục 10.1.1.4); CSD18540Q5B chỉ 60 V. Ứng viên: CSD19531Q5A (100 V, 5,3 mΩ, tổn hao 0,53 W ở 10 A).
-- [ ] **Đổi D1 sang SMBJ26CA** để hạ áp kẹp âm: VM cộng áp kẹp của D1 phải dưới 75 V (giới hạn CATHODE–ANODE).
+Mã S1–S14 tra ở [sources.csv](data/sources.csv). S13 và S14 đọc qua nhà phân phối, chưa đối chiếu datasheet hãng.
+
+- [ ] **Đổi Q1 sang loại ≥ 75 V.** TI khuyên 75 V cho hệ 24 V ([S6, tr. 19](https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf)); CSD18540Q5B chỉ 60 V, trong khi xung âm có thể đặt 24 + 48,4 ≈ 72 V. Ứng viên: CSD19531Q5A (100 V, 5,3 mΩ, tổn hao 0,53 W ở 10 A).
+- [ ] **Đổi D1 sang SMBJ26CA** (kẹp 42,1 V): 27,9 + 42,1 ≈ 70 V, dưới mức 75 V của CATHODE–ANODE.
 - [ ] Chọn F1 và R hãm sau khi đo motor; thêm hạn dòng nạp tụ và diode kẹp cho `VM_SENSE`.
 
 **Ideal diode** (thay diode Schottky): IC so áp hai đầu MOSFET, mở khi dòng đi vào board, ngắt khi dòng chảy ngược. Tổn hao ở 10 A khoảng 0,22 W; Schottky là 6–7 W (giả định sụt 0,6–0,7 V).

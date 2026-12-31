@@ -39,7 +39,7 @@ DONE, TODO = ("#f1faf5", "#9ed3b6"), ("#fbfbfb", "#9aa7ad")
 
 # ===================================================================== 1. sơ đồ khối
 def block_diagram():
-    f = Fig(1640, 960, "Board điều khiển động cơ DC 24 V")
+    f = Fig(1640, 980, "Board điều khiển động cơ DC 24 V")
     f.legend(780, 936, ["power", "gnd", "ctrl", "sense", "fault"])
     top, bot = 190, 900
     f.panel(190, 84, 830, 470, *DONE)
@@ -128,12 +128,13 @@ def block_diagram():
     f.text(976, 682, "4 tín hiệu gate", 15, True, "middle", C["ctrl"])
     f.wire([(1326, 728), (1290, 728), (1290, 790), (846, 790)], "sense", True)
     f.text(976, 780, "đo dòng", 14, True, "middle", C["sense"])
+    f.source("TI DRV8701 (SLVSCX5B) tr. 14, 16; TI LM74700-Q1 (SNOSD17G) tr. 12; mạch hãm theo TI SLVAF66 tr. 21. Điện áp, công suất motor: thông số motor lab.")
     return f
 
 
 # ===================================================================== 1b. ngõ vào và ideal diode
 def power_input():
-    f = Fig(1640, 830, "Ngõ vào: Q1 và U1 (ideal diode) chỉ cho dòng đi một chiều")
+    f = Fig(1640, 850, "Ngõ vào: Q1 và U1 (ideal diode) chỉ cho dòng đi một chiều")
     f.text(36, 84, "Vệt cam là đường dòng điện. MOSFET xanh = ON, xám = OFF.", 17, color=MUTED)
     W = 510
     data = (("1. Chạy bình thường", "run", "Dòng đi từ nguồn vào board.", "U1 mở Q1, sụt áp chỉ vài chục mV."),
@@ -191,12 +192,13 @@ def power_input():
         f.raw(f'<rect x="220" y="{y}" width="{p * k:.0f}" height="38" rx="5" fill="{col}"/>')
         f.text(236 + p * k, y + 26, lab, 17, True, color=col)
     f.text(220, 784, "Motor lab chỉ cần khoảng 2,5–3 A (ước tính); 10 A là mức thiết kế của board.", 15, color=MUTED)
+    f.source("TI LM74700-Q1 (SNOSD17G) tr. 12, 15; Rds(on) 2,2 mΩ max ở 10 V: TI CSD18540Q5B (SLPS488B) tr. 3. Sụt áp Schottky và dòng motor: ước tính.")
     return f
 
 
 # ===================================================================== 1c. nguồn phụ và đo VM
 def power_rails():
-    f = Fig(1640, 900, "Từ VM tạo ra 12 V, 5 V, 3,3 V và tín hiệu đo")
+    f = Fig(1640, 910, "Từ VM tạo ra 12 V, 5 V, 3,3 V và tín hiệu đo")
     f.panel(36, 90, 1568, 240)
     f.panel(36, 350, 1568, 240)
     f.panel(36, 610, 1568, 260)
@@ -257,12 +259,13 @@ def power_rails():
     f.text(1150, 716, f"VM 24 V → {vn(24 / 11, 2)} V: đọc tốt", 17, True, color="#1b8a4b")
     f.text(1150, 746, f"VM 45 V → {vn(45 / 11, 2)} V: vượt 3,3 V", 17, True, color="#d23c2e")
     f.text(1150, 776, "Cần thêm diode kẹp để bảo vệ chân ADC.", 16, color=MUTED)
+    f.source("TI LMR51606 (SLUSEY1B) tr. 13 công thức (1), tr. 17 Bảng 8-1; TI UCC27511A (SLUSD95A) tr. 4. Phần chia áp: tính toán.")
     return f
 
 
 # ===================================================================== 1d. mạch hãm
 def brake():
-    f = Fig(1640, 900, "Mạch hãm: VM lên cao thì đốt bớt năng lượng qua điện trở")
+    f = Fig(1640, 916, "Mạch hãm: VM lên cao thì đốt bớt năng lượng qua điện trở")
     f.panel(36, 84, 1568, 380)
     y = 290
     # lấy mẫu
@@ -342,12 +345,13 @@ def brake():
     f.text(ax + 236, Y(29.6), f"tụ chỉ chứa thêm\n≈ {vn(E_BULK, 3)} J", 15, True, "middle")
     f.text(ax + 570, Y(29.2), "Q3 đóng cắt liên tục, giữ VM trong dải này", 15, True, "middle")
     f.text(x + 260, Y(24) + 30, "hết năng lượng trả về", 15, False, "middle", MUTED)
+    f.source("TI SLVAF66 tr. 21 (nguyên lý); TI TLV3012 (SBOS300C) tr. 6 (1,242 V); 31 V: SMBJ28A theo nhà phân phối. Ngưỡng và năng lượng: tính toán.")
     return f
 
 
 # ===================================================================== 2. bốn chế độ chạy
 def modes():
-    f = Fig(1400, 1130, "Cầu H: 4 chế độ chạy của động cơ DC")
+    f = Fig(1400, 1136, "Cầu H: 4 chế độ chạy của động cơ DC")
     f.text(36, 84, "Vệt cam là đường dòng điện. MOSFET xanh = ON, xám = OFF.", 17, color=MUTED)
     data = [
         ("Quay thuận", "nSLEEP 1 · EN 1 · PH 1", {1, 4}, "Q1 + Q4 dẫn. PWM ở EN quyết định tốc độ.", "fwd"),
@@ -385,6 +389,7 @@ def modes():
         f.text(xm, yt - 10, "VM", 17, True, "middle", C["power"])
         f.text(xm, yb + 24, "dòng chạy vòng, không qua shunt" if kind == "brk" else "GND (qua shunt)", 14, False, "middle", MUTED)
         f.text(X + 26, Y + 460, note, 16.5, maxw=610)
+    f.source("TI DRV8701 (SLVSCX5B) tr. 14, Bảng 1; TI SLVAF66 tr. 20 (thả trôi).")
     return f
 
 
@@ -437,6 +442,7 @@ def motor_params():
         f.text(ax + aw * i / Is, ay + 24, str(i), 15, False, "middle", MUTED)
     f.text(ax + aw / 2, ay + 52, "Dòng điện (A), tỉ lệ với mô-men", 16, False, "middle", MUTED)
     f.raw(f'<text transform="translate({ax - 26},{ay - ah / 2}) rotate(-90)" font-size="16" text-anchor="middle" fill="{MUTED}">Tốc độ</text>')
+    f.source("thông số maxon RE 40, mã 148866 (đọc gián tiếp, cần đối chiếu lại).")
     return f
 
 
@@ -466,6 +472,7 @@ def ripple():
         f.wire([(round(a, 1), round(b, 1)) for a, b in pts], w=4.5, color=col)
         f.text(ax + aw / 2, ay + 28, "4 chu kỳ PWM (200 µs) · nét đứt: trung bình 6 A", 15, False, "middle", MUTED)
         f.text(X + 24, 150, "A", 15, True, color=MUTED)
+    f.source("L = 24,5 µH: maxon RE 40, mã 148866 (đọc gián tiếp). Ripple: tính toán.")
     return f
 
 

@@ -7,7 +7,7 @@
 - **Chỉnh tốc độ:** băm PWM chân EN. EN = 1 thì motor được cấp điện, EN = 0 thì phanh; tỉ lệ giữa hai pha quyết định điện áp trung bình.
 - **Đảo chiều khi đang quay nhanh:** giảm tốc trước. Đảo đột ngột thì sức phản điện cộng với điện áp nguồn, dòng tăng vọt.
 - **Không bao giờ bật Q1 và Q2 cùng lúc** (hoặc Q3 và Q4): nguồn bị chập thẳng xuống GND. DRV8701E tự chèn thời gian chết để tránh lỗi này.
-- **Hãm tái sinh:** giảm duty nhanh, đảo chiều hoặc bị tải kéo thì motor thành máy phát, đẩy dòng về VM. Bản 24 V có ideal diode nên [mạch hãm](design.md) phải đốt phần này. Nếu nối thẳng với pin, giới hạn ≤ 5 A để BMS không cắt.
+- **Hãm tái sinh:** giảm duty nhanh, đảo chiều, thả trôi hoặc bị tải kéo thì motor thành máy phát, đẩy dòng về VM. Bản 24 V có ideal diode nên [mạch hãm](design.md) phải đốt phần này. Nếu nối thẳng với pin, giới hạn ≤ 5 A để BMS không cắt. ([TI SLVAF66, tr. 20–21](https://www.ti.com/lit/an/slvaf66/slvaf66.pdf))
 
 ## Thông số cần quan tâm
 

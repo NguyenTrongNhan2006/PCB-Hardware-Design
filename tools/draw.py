@@ -195,6 +195,10 @@ class Fig:
         self.raw(f'<circle cx="{x}" cy="{y}" r="11" fill="#f2c94c" stroke="{INK}" stroke-width="2.6"/>')
         self.text(x + (20 if side == "right" else -20), y + 6, s, 17, True, "start" if side == "right" else "end")
 
+    def source(self, s, y=None):
+        """Dòng nguồn tham khảo ở chân hình."""
+        self.text(36, y or self.h - 14, "Nguồn: " + s, 14, color=MUTED, maxw=self.w - 60)
+
     def legend(self, x, y, kinds):
         names = {"power": "dòng công suất", "gnd": "dòng hồi (GND)", "ctrl": "điều khiển", "sense": "đo lường", "fault": "báo lỗi"}
         for k in kinds:
