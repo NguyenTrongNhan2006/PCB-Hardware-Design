@@ -4,20 +4,28 @@
 
 Motor lab: DC servo 24 V, 60 W, encoder 1000 PPR. Phần này thay cấp nguồn của prototype 12 V bên dưới; các sheet khác chưa cập nhật.
 
-![Sheet mẫu power_in](images/power_in_revA.png)
+Schematic đã vẽ, ERC đạt; chưa mô phỏng và chưa đo. [Sheet mẫu cũ](images/power_in_revA.png) dùng tên linh kiện khác và còn D2 Schottky. Symbol TLV3012 ở [motor_controller.kicad_sym](../hardware/motor_controller.kicad_sym).
 
-Hình mẫu để tự vẽ. Hình còn vẽ D2 Schottky: thay bằng mạch ideal diode ở dưới. ERC của bản LM74700 chưa chạy lại; chưa mô phỏng và chưa đo. Symbol TLV3012 ở [motor_controller.kicad_sym](../hardware/motor_controller.kicad_sym).
+![Ngõ vào và ideal diode](images/power_input.png)
+
+![Nguồn phụ và đo VM](images/power_rails.png)
+
+![Mạch hãm](images/power_brake.png)
 
 | Khối | Linh kiện | Ghi chú |
 | --- | --- | --- |
-| Ngõ vào | F1 (TBD), D1 SMBJ30CA, ideal diode LM74700-Q1 + CSD18540Q5B | Chặn ngược cực và dòng trả về nguồn |
-| Rail VM | 2 × 330 µF/63 V, 1 µF, D3 SMBJ28A, R1 + LED | Kiểm tra D3 kẹp dưới 47 V (VM max của DRV8701) |
-| Đo VM | 100k/10k, 1 nF | 24 V → 2,18 V |
-| 12 V và 5 V | 2 × LMR51606XDBVR; L 68 µH và 33 µH | 12 V chỉ cấp cho driver mạch hãm |
-| 3,3 V | AP2112K-3.3 | |
-| Mạch hãm | TLV3012, UCC27511A, CSD19531Q5A, D5, J2 | Bật khi VM > 27,9 V, tắt dưới 26,4 V; R hãm ngoài (TBD) |
+| Ngõ vào | F1 (TBD), D1 SMBJ30CA, U1 LM74700-Q1 + Q1 CSD18540Q5B | Chặn ngược cực và dòng trả về nguồn |
+| Rail VM | C1, C2 330 µF/63 V, C3 1 µF, D3 SMBJ28A, R1 + D4 | Kiểm tra D3 kẹp dưới 47 V (VM max của DRV8701) |
+| Đo VM | R12/R13 100k/10k, C18 1 nF | 24 V → 2,18 V |
+| 12 V và 5 V | U2, U3 LMR51606XDBVR; L 68 µH và 33 µH | 12 V chỉ cấp cho driver mạch hãm |
+| 3,3 V | U4 AP2112K-3.3 | |
+| Mạch hãm | U5 TLV3012, U6 UCC27511A, Q3 CSD19531Q5A, D2, J2 | Bật khi VM > 27,9 V, tắt dưới 26,4 V; R hãm ngoài (TBD) |
 
-**Ideal diode** (thay D2): IC so áp hai đầu MOSFET, mở khi dòng đi vào board, ngắt khi dòng chảy ngược. Tổn hao ở 10 A khoảng 0,22 W; Schottky là 6–7 W (giả định sụt 0,6–0,7 V).
+- [ ] **Đổi Q1 sang loại ≥ 75 V.** TI khuyên 75 V cho hệ 24 V (datasheet LM74700-Q1, mục 10.1.1.4); CSD18540Q5B chỉ 60 V. Ứng viên: CSD19531Q5A (100 V, 5,3 mΩ, tổn hao 0,53 W ở 10 A).
+- [ ] **Đổi D1 sang SMBJ26CA** để hạ áp kẹp âm: VM cộng áp kẹp của D1 phải dưới 75 V (giới hạn CATHODE–ANODE).
+- [ ] Chọn F1 và R hãm sau khi đo motor; thêm hạn dòng nạp tụ và diode kẹp cho `VM_SENSE`.
+
+**Ideal diode** (thay diode Schottky): IC so áp hai đầu MOSFET, mở khi dòng đi vào board, ngắt khi dòng chảy ngược. Tổn hao ở 10 A khoảng 0,22 W; Schottky là 6–7 W (giả định sụt 0,6–0,7 V).
 
 | Chân LM74700 (SOT-23-6) | Nối vào |
 | --- | --- |
