@@ -27,7 +27,7 @@ def cut1(x):
 
 
 # Trị số linh kiện của sheet power_in (đổi schematic thì sửa ở đây)
-VIN, RDS_Q1 = 24.0, 2.2e-3            # Q1 CSD18540Q5B
+VIN, RDS_Q1 = 24.0, 6.4e-3            # Q1 CSD19531Q5A, max ở 10 V, 25 °C
 C_BULK, V_REF, V_FB = 660e-6, 1.242, 0.8
 R6, R7, R8 = 100.0, 4.75, 220.0       # kΩ
 V_ON = V_REF * (1 + R6 / R7 + R6 / R8)
@@ -187,12 +187,12 @@ def power_input():
     f.text(60, 608, "Vì sao không dùng một con Schottky: nhiệt tỏa ra ở 10 A (tính toán)", 20, True)
     p1, p2, k = 10 * 0.65, 100 * RDS_Q1, 150
     for y, n, p, col, lab in ((648, "Schottky", p1, "#d23c2e", "6–7 W  =  10 A × 0,6–0,7 V (giả định)"),
-                              (716, "Ideal diode", p2, "#1b8a4b", f"{vn(p2, 2)} W  =  (10 A)² × 2,2 mΩ (Q1 ở 25 °C)")):
+                              (716, "Ideal diode", p2, "#1b8a4b", f"{vn(p2, 2)} W  =  (10 A)² × 6,4 mΩ (Q1 tối đa, 25 °C)")):
         f.text(200, y + 26, n, 18, True, "end")
         f.raw(f'<rect x="220" y="{y}" width="{p * k:.0f}" height="38" rx="5" fill="{col}"/>')
         f.text(236 + p * k, y + 26, lab, 17, True, color=col)
     f.text(220, 784, "Motor lab chỉ cần khoảng 2,5–3 A (ước tính); 10 A là mức thiết kế của board.", 15, color=MUTED)
-    f.source("TI LM74700-Q1 (SNOSD17G) tr. 12, 15; Rds(on) 2,2 mΩ max ở 10 V: TI CSD18540Q5B (SLPS488B) tr. 3. Sụt áp Schottky và dòng motor: ước tính.")
+    f.source("TI LM74700-Q1 (SNOSD17G) tr. 12, 15; Rds(on) 6,4 mΩ max ở 10 V: TI CSD19531Q5A (SLPS406B) tr. 3. Sụt áp Schottky và dòng motor: ước tính.")
     return f
 
 

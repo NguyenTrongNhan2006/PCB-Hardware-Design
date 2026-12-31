@@ -2,7 +2,7 @@ id,thong_so,don_vi,min,typ,max,dieu_kien,nguon_phep_tinh,loai,trang_thai,kiem_ch
 REQ-PWR-01,Điện áp VM vận hành đầy đủ chức năng,V,9.0,14.4,26.0,"10 A, Ta ≤ 40 °C",Pack 4S 10.0–16.8 V (BMS C-01) + PSU 24 V; DRV8701 5.9–45 V (IN-01),TGT,Confirm (D-02),"T-01: quét VM 9 / 14.4 / 26 V ở 10 A → không có nFAULT, ICHOP trong REQ-OUT-02"
 REQ-PWR-02,VGS gate drive tại VM thấp nhất,V,5.5,–,–,VM = 9 V,"IN-11: 5.5–7.0 V @VM = 8 V, 8.5–10.5 V @VM > 12 V; 9 V không có trong datasheet",SRC + TBD,Open,"T-01: đo VGS của HS/LS FET ở 9 V → ≥ 5.5 V (RDS(on) @4.5 V ≤ 3.3 mΩ, IN-21)"
 REQ-PWR-03,Quá áp chịu được không hư hỏng (transient),V,–,–,40,Clamp bởi TVS; < 1 ms,"DRV8701 abs max 47 V (IN-02), FET 60 V (IN-19)",TGT,Proposed,Sim LTspice regen + TVS; T-07: VM peak ≤ 40 V
-REQ-PWR-04,Chống ngược cực,V,−26,–,–,Liên tục,"Ideal diode LM74700-Q1 + N-MOSFET CSD18540Q5B (datasheet LM74700-Q1)",TGT,Proposed,"T-08: cấp −26 V 10 s → không hư hỏng, I_in < 1 mA"
+REQ-PWR-04,Chống ngược cực,V,−26,–,–,Liên tục,"Ideal diode LM74700-Q1 + N-MOSFET CSD19531Q5A, TVS SMBJ26CA (datasheet LM74700-Q1)",TGT,Proposed,"T-08: cấp −26 V 10 s → không hư hỏng, I_in < 1 mA"
 REQ-PWR-05,Fuse ngõ vào,A,–,20,–,Slow-blow; ≥ 32 V DC,"Lớn hơn 10 A cont, chịu 20 A × 2 s (REQ-OUT-05); part TBD",TBD,Confirm,"Review datasheet fuse: I²t chịu stall 20 A/2 s, chảy ở ngắn mạch nguồn"
 REQ-PWR-06,Tụ bulk VM,µF,417,660,–,"10 A, 20 kHz, D = 0.5","C-09: C ≥ I·D(1−D)/(f·ΔV), ΔV = 0.3 V; chọn 2 × 330 µF polymer",CALC,Proposed,T-03: đo ripple VM ≤ 0.3 V pk-pk ở 10 A/20 kHz
 REQ-PWR-07,Ripple current rating tổng của tụ bulk,A rms,5.0,–,–,"D = 0.5, 10 A",C-09: I·√(D(1−D)),CALC,Proposed,"Review datasheet tụ (tổng ripple rating ≥ 5 A rms @20 kHz, 105 °C)"
