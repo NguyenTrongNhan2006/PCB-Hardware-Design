@@ -18,7 +18,7 @@
     "t_stall_max": 2.0,
     "Tj_limit": 125.0,
     "R_div_top": 100000.0,
-    "R_div_bot": 10000.0
+    "R_div_bot": 7500.0
   },
   "derived": {
     "RDS_hot_mOhm": 3.41
@@ -325,15 +325,15 @@
       "formula": "V_ADC = VM·R_bot/(R_top + R_bot)",
       "inputs": {
         "R_top [kOhm]": 100.0,
-        "R_bot [kOhm]": 10.0,
+        "R_bot [kOhm]": 7.5,
         "ADC FS [V]": 3.3
       },
       "outputs": {
-        "V_ADC_at_26V": 2.36,
-        "VM_fullscale_V": 36.3
+        "V_ADC_at_26V": 1.81,
+        "VM_fullscale_V": 47.3
       },
       "condition": "ADC 3.3 V",
-      "decision": "100 kΩ/10 kΩ: đo tới 36.3 V (bao vùng TVS clamp), 26 V -> 2.36 V. Thêm 100 nF tại ADC.",
+      "decision": "100 kΩ/7.5 kΩ (R12/R13): đo tới 47.3 V, bao cả mức D3 kẹp 45.4 V (3.17 V tại ADC) nên không cần diode kẹp; 26 V -> 1.81 V. C18 1 nF.",
       "status": "Calculated (script)"
     },
     "C-13": {

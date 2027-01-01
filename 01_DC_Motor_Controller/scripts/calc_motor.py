@@ -57,7 +57,7 @@ TGT = {
     "t_stall_max": 2.0,   # s   firmware stall cut-off
     "Tj_limit": 125.0,    # degC design limit for FETs (datasheet max 175)
     "R_div_top": 100e3,   # Ohm VM sense divider
-    "R_div_bot": 10e3,    # Ohm
+    "R_div_bot": 7.5e3,   # Ohm (R13)
 }
 
 # --------------------------------------------------------------------------
@@ -337,7 +337,7 @@ record(
     {"R_top [kOhm]": TGT["R_div_top"] / 1e3, "R_bot [kOhm]": TGT["R_div_bot"] / 1e3, "ADC FS [V]": V_ADC_FS},
     {"V_ADC_at_26V": r(V_adc_at_max, 2), "VM_fullscale_V": r(VM_fullscale, 1)},
     "ADC 3.3 V",
-    "100 kΩ/10 kΩ: đo tới 36.3 V (bao vùng TVS clamp), 26 V -> 2.36 V. Thêm 100 nF tại ADC.",
+    "100 kΩ/7.5 kΩ (R12/R13): đo tới 47.3 V, bao cả mức D3 kẹp 45.4 V (3.17 V tại ADC) nên không cần diode kẹp; 26 V -> 1.81 V. C18 1 nF.",
 )
 
 # C-13 SO -> ADC scaling --------------------------------------------------------------------

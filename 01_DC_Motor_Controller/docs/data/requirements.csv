@@ -21,7 +21,7 @@ REQ-CTL-05,Mức logic điều khiển,V,–,3.3,–,PH/EN/nSLEEP,"DRV8701 hỗ 
 REQ-CTL-06,VREF,V,0,2.05,3.3,DAC MCU → RC filter,Pull-down VREF → mặc định ICHOP ≈ 0 khi MCU chưa cấu hình (an toàn),TGT,Proposed,T-02 + T-09 (reset MCU)
 REQ-MEA-01,Đo dòng bridge (SO → ADC) — thang,A,0,–,32,Chỉ hợp lệ ở pha drive,C-13: 0.1 V/A + VOFF; S1 p.16–17,CALC,Proposed,T-05: so với DMM/shunt chuẩn 1/5/10/20 A
 REQ-MEA-02,Sai số đo dòng sau hiệu chuẩn,% FS,–,–,±3,"2 điểm, 25 °C","AV 18–22 V/V, VOFF ≤ 250 mV chưa hiệu chuẩn (IN-03/04)",TGT,Proposed,T-05
-REQ-MEA-03,Đo VM,V,0,–,36.3,"100 k/10 k, 1 %",C-12,CALC,Proposed,T-05: sai số ≤ ±2 %
+REQ-MEA-03,Đo VM,V,0,–,47.3,"100 k/7.5 k, 1 %",C-12,CALC,Proposed,T-05: sai số ≤ ±2 %
 REQ-MEA-04,Nhiệt độ board (NTC gần FET),°C,0,–,125,–,NTC 10 k (part TBD),TBD,Proposed,T-03: so với thermocouple ±3 °C
 REQ-MEA-05,Encoder quadrature,–,–,–,–,"5 V supply, A/B",Tần số cạnh max TBD theo encoder thật,TBD,Confirm (D-01),T-06
 REQ-MEA-06,Tín hiệu trạng thái,–,–,–,–,"nFAULT, SNSOUT → GPIO/EXTI","S1 §7.3.4.1, §7.3.13",SRC,Info,"T-04, T-08"
