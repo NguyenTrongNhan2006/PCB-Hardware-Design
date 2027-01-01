@@ -66,8 +66,8 @@ def powertree():
     def n(x, y, w, v, s, c, h=56):
         f.card(x, y, w, h, v, s, c, 17, 13)
     n(4, 150, 120, "24 V", "nguồn bench", "grey"); f.a([(124, 178), (164, 178)], "power", 3.4); n(168, 150, 130, "VM", "sau ideal diode", "red")
-    rows = ((8, "VM trực tiếp", "cầu H, R hãm, chân VM của U7", "red", None), (84, "12 V", "U2, LMR51606", "purple", "U6: cấp gate cho Q3 của mạch hãm"),
-            (160, "5 V", "U3, LMR51606", "purple", None), (288, "U7 tự tạo", "ngay trong DRV8701E", "blue", None))
+    rows = ((8, "VM trực tiếp", "cầu H, R hãm, chân VM của U7", "red", None), (84, "12 V", "U2, LMR51610", "purple", "U6: cấp gate cho Q3 của mạch hãm"),
+            (160, "5 V", "U3, LMR51610", "purple", None), (288, "U7 tự tạo", "ngay trong DRV8701E", "blue", None))
     f.wire([(298, 178), (330, 178)], w=3.4); f.wire([(330, 36), (330, 316)], w=3.4)
     for y, v, s, c, use in rows:
         f.a([(330, y + 28), (366, y + 28)], "power", 3)
@@ -188,7 +188,7 @@ def buck():
     f.line([(ox, 140 - 68 * D), (ox + 388, 140 - 68 * D)], GRN, 1.8, "6 5"); f.t(ox + 388, 140 - 68 * D - 7, "trung bình 5 V", 13, True, "end", GRN)
     f.t(ox + 388, 180, f"ΔI ≈ {dI:.2f} A".replace(".", ","), 14, True, "end", "#9A3412")
     f.t(ox + D * T / 2, 272, f"{D / fs * 1e6:.2f} µs".replace(".", ","), 12.5, True, "middle", GRN); f.t(ox + T, 272, "chu kỳ 2,5 µs", 12.5, True, "start", MUTED)
-    y = f.para(512, 306, "D = V_ra / V_vào = 5,07 / 24 ≈ 21 %. Cuộn cảm và tụ san phẳng xung thành điện áp đều.", 14.5, 470)
+    y = f.para(512, 306, "D = V_ra / V_vào = 4,94 / 24 ≈ 21 %. Cuộn cảm và tụ san phẳng xung thành điện áp đều.", 14.5, 470)
     f.para(512, y + 4, "Chân FB so áp chia từ R4/R5 với 0,8 V rồi tự chỉnh D: V_ra = 0,8 × (1 + R4/R5).", 14.5, 470)
     f.save("buck")
     return D, dI

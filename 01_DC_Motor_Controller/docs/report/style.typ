@@ -4,8 +4,10 @@
 #let hair = rgb("#CBD5E1")
 #let themes = (
   front: (c: rgb("#4338CA"), b: rgb("#8B5CF6"), bg: rgb("#F5F4FF"), name: "Mở đầu"),
+  p0: (c: rgb("#1D4ED8"), b: rgb("#0EA5E9"), bg: rgb("#EAF4FF"), name: "Phần 00: Thông tin chung"),
   p1: (c: rgb("#4338CA"), b: rgb("#8B5CF6"), bg: rgb("#F0EFFF"), name: "Phần 01: Ý tưởng và cơ sở lý thuyết"),
   p2: (c: rgb("#0F766E"), b: rgb("#10B981"), bg: rgb("#E9F8F4"), name: "Phần 02: Thiết kế schematic"),
+  p3: (c: rgb("#C2410C"), b: rgb("#F59E0B"), bg: rgb("#FFF4E8"), name: "Phần 03: BOM, footprint và vật liệu"),
   back: (c: rgb("#334155"), b: rgb("#64748B"), bg: rgb("#F1F5F9"), name: "Phụ lục"),
 )
 #let theme = state("theme", "front")
@@ -22,7 +24,7 @@
   if l.len() > 0 { l.last().value } else { (theme: "front", title: "") }
 }
 #let report(body) = {
-  set document(title: "Board điều khiển động cơ DC, phần 1 và 2", author: "Nguyễn Trọng Nhân")
+  set document(title: "Board điều khiển động cơ DC, phần 0 đến 3", author: "Nguyễn Trọng Nhân")
   set text(font: "Inter", size: 9.6pt, lang: "vi", fill: ink, hyphenate: false)
   set par(leading: .68em, spacing: .82em, justify: false)
   show raw: set text(font: "DejaVu Sans Mono", size: 8.4pt)
@@ -44,7 +46,7 @@
     },
     footer: context {
       set text(size: 7.6pt, fill: muted)
-      grid(columns: (1fr, auto), [#doc-title, phần 1 và 2], [Trang #text(weight: 700, fill: themes.at(current-lesson().theme).c, counter(page).display()) / #counter(page).final().first()])
+      grid(columns: (1fr, auto), [#doc-title, phần 0 đến 3], [Trang #text(weight: 700, fill: themes.at(current-lesson().theme).c, counter(page).display()) / #counter(page).final().first()])
     },
   )
   body
@@ -114,12 +116,44 @@
     ..row("Vẽ gì", ve, rgb("#1D4ED8"), rgb("#EFF4FF")), ..row("Cách vẽ", cach, rgb("#6D28D9"), rgb("#F6F2FF")), ..row("Hoạt động", chay, rgb("#0F766E"), rgb("#EAF8F4")), ..row("Con số", so, rgb("#C2410C"), rgb("#FFF4EA"))))
 }
 
+// So sánh hai cách làm, các bước nối tiếp, danh sách tự soát
+#let doi(t1, b1, t2, b2) = {
+  let o(t, b, c, bg) = box(width: 100%, fill: bg, stroke: .8pt + c.lighten(45%), radius: 5pt, clip: true, { block(width: 100%, fill: c, inset: (x: 9pt, y: 5pt), below: 0pt, text(fill: white, weight: 700, size: 8.8pt, t)); block(inset: (x: 9pt, y: 7pt), above: 0pt, text(size: 9pt, b)) })
+  block(above: 9pt, below: 11pt, breakable: false, grid(columns: (1fr, 1fr), column-gutter: 10pt, o(t1, b1, rgb("#1D4ED8"), rgb("#F3F7FF")), o(t2, b2, rgb("#C2410C"), rgb("#FFF8F2"))))
+}
+#let buoc(..items) = context {
+  let t = themes.at(theme.get()); let n = items.pos().len()
+  block(above: 8pt, below: 11pt, breakable: false, grid(columns: (20pt, 1fr), row-gutter: 0pt, ..items.pos().enumerate().map(((i, s)) => (
+    grid.cell(stroke: (left: if i < n - 1 { 1.6pt + t.b.lighten(45%) }), inset: (bottom: 7pt), move(dx: -7pt, circle(radius: 7pt, fill: t.c, inset: 0pt, align(center + horizon, text(size: 7.6pt, weight: 800, fill: white, str(i + 1)))))),
+    grid.cell(inset: (top: 1.6pt, bottom: 7pt), s))).flatten()))
+}
+#let soat(..items) = context {
+  let t = themes.at(theme.get())
+  block(width: 100%, above: 8pt, below: 11pt, breakable: false, fill: t.bg.lighten(35%), radius: 5pt, inset: (x: 11pt, y: 10pt), grid(columns: (1fr, 1fr), column-gutter: 14pt, row-gutter: 8pt,
+    ..items.pos().map(s => grid(columns: (14pt, 1fr), box(width: 8pt, height: 8pt, radius: 1.5pt, fill: white, stroke: 1pt + t.c), text(size: 8.9pt, s)))))
+}
+
+// --- ảnh ngoài: tác giả và giấy phép đọc từ photos/credits.csv
+#let credits = csv("photos/credits.csv", row-type: dictionary)
+#let ghianh(f) = { let m = credits.find(m => m.file == f); if m == none [Ảnh của tác giả báo cáo.] else [Ảnh: #m.tac_gia, #m.giay_phep.] }
+#let anhs(h, columns, ..items) = block(breakable: false, width: 100%, above: 9pt, below: 10pt, grid(columns: columns, column-gutter: 9pt, row-gutter: 6pt,
+  ..items.pos().map(((f, body)) => { box(width: 100%, height: h, radius: 5pt, clip: true, stroke: .6pt + hair, image("photos/" + f, width: 100%, height: h, fit: "cover")); cap[#body #text(fill: muted, size: 7pt, ghianh(f))] })))
+// dải trạng thái đầu bài: đã làm, chưa làm
+#let tt(xong, chua) = {
+  let o(t, b, c, bg) = box(width: 100%, fill: bg, radius: 4pt, stroke: .8pt + c.lighten(55%), inset: (x: 9pt, y: 7pt))[#pill(t, fill: c) #h(3pt) #text(size: 8.8pt, b)]
+  block(above: 0pt, below: 12pt, breakable: false, grid(columns: (1fr, 1fr), column-gutter: 10pt, o("ĐÃ LÀM", xong, rgb("#15803D"), rgb("#F0FAF3")), o("CHƯA LÀM", chua, rgb("#B91C1C"), rgb("#FEF3F2"))))
+}
+
+// --- một video hay playlist trong bảng: tên bấm được, dưới là kênh
+#let choi = box(baseline: -.4pt, polygon(fill: rgb("#DC2626"), (0pt, 0pt), (5.6pt, 3.2pt), (0pt, 6.4pt)))
+#let xem(id, ten, kenh) = [#choi#h(4pt)#link(if id.starts-with("http") { id } else if id.starts-with("PL") { "https://www.youtube.com/playlist?list=" + id } else { "https://www.youtube.com/watch?v=" + id }, text(weight: 600, features: (calt: 0), ten)) \ #text(size: 7.6pt, fill: muted, kenh)]
+
 // --- bảng
-#let bang(columns, header, ..cells, size: 8.5pt) = context {
+#let bang(columns, header, ..cells, size: 8.5pt, iy: 5.2pt) = context {
   let t = themes.at(theme.get())
   block(above: 9pt, below: 11pt, {
     set text(size: size); set par(leading: .55em)
-    table(columns: columns, inset: (x: 6pt, y: 5.2pt), align: horizon + left, stroke: .5pt + hair,
+    table(columns: columns, inset: (x: 6pt, y: iy), align: horizon + left, stroke: .5pt + hair,
       fill: (x, y) => if y == 0 { t.c } else if calc.even(y) { t.bg } else { white },
       table.header(..header.map(h => text(fill: white, weight: 700, h))), ..cells)
   })
@@ -127,7 +161,7 @@
 
 // --- nguồn
 #let refs = state("refs", ())
-#let ref-keys = ("drv", "irs", "ir2110", "lmd", "slua", "slva714", "af66", "aft0", "lm747", "idio", "lmr", "buck", "tlv", "ucc", "csd18", "csd19", "ap", "lvc", "aaem", "stm", "mca", "smbj", "tama", "phx", "srn", "mot")
+#let ref-keys = ("drv", "irs", "ir2110", "lmd", "slua", "slva714", "af66", "aft0", "lm747", "idio", "lmr", "buck", "tlv", "ucc", "csd18", "csd19", "ap", "lvc", "aaem", "stm", "mca", "smbj", "tama", "phx", "srn", "mot", "dec", "foc", "lay", "cl32", "ifx", "qfn", "sold", "msl", "pan", "cra", "mur", "grm", "life", "kt", "fr4", "hip", "kigs", "kisch", "kipcb")
 #let c(key, p: none) = { let i = ref-keys.position(k => k == key) + 1; link(label("ref-" + key), text(size: .88em, fill: rgb("#4338CA"))[[#i#if p != none [, #p]]]) }
 #let nguon(key, title, by, where, url, note: none) = {
   let i = ref-keys.position(k => k == key) + 1
@@ -142,14 +176,15 @@
 #let cover() = page(margin: 0pt, paper: "a4", header: none, footer: none)[
   #place(top, rect(width: 100%, height: 150mm, fill: gradient.linear(rgb("#1E1B4B"), rgb("#312E81"), rgb("#2E4A7F"), rgb("#0F766E"), angle: 28deg)))
   #place(top + right, dy: 14mm, { for i in range(16) { place(top + right, dy: i * 8mm, line(length: 92mm, stroke: .35pt + rgb("#FFFFFF2A"))) }; for i in range(12) { place(top + right, dx: -i * 8mm, line(start: (0mm, 0mm), end: (0mm, 120mm), stroke: .35pt + rgb("#FFFFFF2A"))) } })
-  #place(top + left, dx: 22mm, dy: 26mm, box(fill: rgb("#FFFFFF2E"), radius: 3pt, inset: (x: 8pt, y: 5pt), text(fill: white, weight: 600, size: 8.6pt)[Đồ án PCB với KiCad 10  |  Phần 1 và Phần 2]))
+  #place(top + left, dx: 22mm, dy: 26mm, box(fill: rgb("#FFFFFF2E"), radius: 3pt, inset: (x: 8pt, y: 5pt), text(fill: white, weight: 600, size: 8.6pt)[Đồ án PCB với KiCad 10  |  Phần 0 đến 3]))
   #place(top + left, dx: 22mm, dy: 43mm, box(width: 165mm)[#set par(leading: .42em); #text(fill: white, weight: 800, size: 38pt)[Board điều khiển \ động cơ DC]])
-  #place(top + left, dx: 22mm, dy: 84mm, text(fill: white, weight: 700, size: 13.5pt)[Từ ý tưởng, lý thuyết đến schematic])
+  #place(top + left, dx: 22mm, dy: 84mm, text(fill: white, weight: 700, size: 13.5pt)[Từ nguồn học, ý tưởng, schematic đến BOM và vật liệu])
   #place(top + left, dx: 22mm, dy: 92mm, text(fill: rgb("#DDE3F5"), size: 9.8pt)[Cầu H 24 V, driver DRV8701E, hãm tái sinh, MCU STM32F407VET6])
-  #place(top + left, dx: 0mm, dy: 131mm, pad(x: 22mm, box(width: 166mm, stack(spacing: 4.6mm,
-    card("04", "Vẽ PCB", "để sau", rgb("#1D4ED8"), rgb("#0891B2"), 127mm), card("03", "BOM và footprint", "để sau", rgb("#C2410C"), rgb("#F59E0B"), 140mm),
-    card("02", "Thiết kế schematic", "4 sheet, 8 khung, 88 linh kiện", rgb("#0F766E"), rgb("#10B981"), 153mm), card("01", "Ý tưởng và cơ sở lý thuyết", "phương án, MOSFET, cầu H, block diagram", rgb("#4338CA"), rgb("#8B5CF6"), 166mm)))))
-  #place(bottom + left, dx: 22mm, dy: -20mm, text(size: 8.8pt, fill: muted)[Nguyễn Trọng Nhân  |  01/01/2027  |  Bản 1.0 \ Schematic theo commit `b7a9a39`. Mọi số liệu là tính toán hoặc trích datasheet, chưa mô phỏng, chưa đo.])
+  #place(top + left, dx: 0mm, dy: 126mm, pad(x: 22mm, box(width: 166mm, stack(spacing: 3.6mm,
+    card("04", "Vẽ PCB", "chưa làm", rgb("#475569"), rgb("#94A3B8"), 118mm), card("03", "BOM, footprint và vật liệu", "88 linh kiện, chọn mã, thay mã, lắp ráp", rgb("#C2410C"), rgb("#F59E0B"), 130mm),
+    card("02", "Thiết kế schematic", "4 sheet, 8 khung, 88 linh kiện", rgb("#0F766E"), rgb("#10B981"), 142mm), card("01", "Ý tưởng và cơ sở lý thuyết", "phương án, MOSFET, cầu H, block diagram", rgb("#4338CA"), rgb("#8B5CF6"), 154mm),
+    card("00", "Thông tin chung", "lộ trình học KiCad, video nên xem: BMS, motor, ECU", rgb("#1D4ED8"), rgb("#0EA5E9"), 166mm)))))
+  #place(bottom + left, dx: 22mm, dy: -20mm, text(size: 8.8pt, fill: muted)[Nguyễn Trọng Nhân  |  01/01/2027  |  Bản 1.3 \ Schematic và BOM theo commit `3a73a95`. Mọi số liệu là tính toán hoặc trích datasheet, chưa mô phỏng, chưa đo.])
 ]
 #let part(n, title, sub, th, items) = {
   let t = themes.at(th)

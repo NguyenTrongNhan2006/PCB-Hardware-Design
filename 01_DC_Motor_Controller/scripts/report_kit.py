@@ -153,6 +153,7 @@ class R(Fig):
         pth = {
             "fwd": [(xl, yt), (xl, ym), (xr, ym), (xr, yb)], "rev": [(xr, yt), (xr, ym), (xl, ym), (xl, yb)],
             "slow": [(xl, yb), (xl, ym), (xr, ym), (xr, yb), (xl, yb)], "regen": [(xr, yb), (xr, ym), (xl, ym), (xl, yt)],
+            "slowr": [(xr, yb), (xr, ym), (xl, ym), (xl, yb), (xr, yb)],
             "coast": [(xl, yb), (xl, ym), (xr, ym), (xr, yt)], "short": [(xl, yt), (xl, yb)],
         }.get(flow)
         if pth:
