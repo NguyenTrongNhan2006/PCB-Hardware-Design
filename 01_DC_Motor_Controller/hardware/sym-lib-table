@@ -1,0 +1,5 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "motor_controller") (type "KiCad") (uri "${KIPRJMOD}/motor_controller.kicad_sym") (options "") (descr "DRV8701E, TLV3012"))
+	(lib (name "VM12V_Custom") (type "KiCad") (uri "${KIPRJMOD}/VM12V_Custom.kicad_sym") (options "") (descr "LMR51606XDBVR"))
+)
