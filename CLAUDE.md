@@ -45,6 +45,7 @@ Run inside the project folder:
 ```bash
 python3 scripts/calc_motor.py      # 02: scripts/calc_bms.py -> docs/data/calc_results.json
 python3 scripts/draw_figures.py    # -> docs/images/*.png and block_diagram.pdf
+python3 scripts/make_bom_xlsx.py   # 01 only: docs/data/bom.csv -> bom.xlsx (coloured; never edit the xlsx by hand)
 ```
 
 Needs Python 3, Node.js with `playwright` + Chromium, DejaVu fonts. No test suite: open every regenerated image and look for overlaps.

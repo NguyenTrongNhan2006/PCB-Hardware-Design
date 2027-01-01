@@ -30,7 +30,7 @@ Cuộn 75 V chạy ở 24 V chỉ đạt khoảng 1300 rpm không tải và 500 
 | Ngõ vào | F1 (TBD), D1 SMBJ26CA, U1 LM74700-Q1 + Q1 CSD19531Q5A | Chặn ngược cực và dòng trả về nguồn | [S6, tr. 12–15](https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf) |
 | Rail VM | C1, C2 330 µF/63 V, C3 1 µF, D3 SMBJ28A, R1 + D4 | D3 kẹp 45,4 V, driver chịu tối đa 47 V | [S1, tr. 5](https://www.ti.com/lit/ds/symlink/drv8701.pdf), S13 |
 | Đo VM | R12/R13 100k/7,5k, C18 1 nF | 24 V → 1,67 V; D3 kẹp 45,4 V → 3,17 V | Tính toán |
-| 12 V và 5 V | U2, U3 LMR51606XDBVR; L 68 µH và 33 µH | 12 V chỉ cấp cho driver mạch hãm | [S7, tr. 17, Bảng 8-1](https://www.ti.com/lit/ds/symlink/lmr51606.pdf) |
+| 12 V và 5 V | U2, U3 LMR51610XDBVR; L 47 µH và 33 µH | 11,66 V và 4,94 V; 12 V chỉ cấp cho driver mạch hãm | [S7, tr. 17–19](https://www.ti.com/lit/ds/symlink/lmr51606.pdf) |
 | 3,3 V | U4 AP2112K-3.3; C13, C14 1 µF/25 V 0603 | | [S14](https://www.diodes.com/assets/Datasheets/AP2112.pdf) |
 | Mạch hãm | U5 TLV3012, U6 UCC27511A, Q3 CSD19531Q5A, D2 MBRS3100, J2 | Bật khi VM > 27,9 V, tắt dưới 26,4 V; R hãm ngoài (TBD) | [S11, tr. 21](https://www.ti.com/lit/an/slvaf66/slvaf66.pdf), [S8, tr. 6](https://www.ti.com/lit/ds/symlink/tlv3012.pdf) |
 
@@ -80,7 +80,7 @@ Nguồn bench không chỉnh quá 25 V, vì tính sai số thì ngưỡng tắt 
 
 ## BOM và footprint Rev A
 
-[bom.csv](data/bom.csv): 88 linh kiện trên board, 55 dòng, thêm R hãm nằm ngoài board. MPN (mã đặt hàng) và hãng cũng nằm trong symbol KiCad. F1, R14 và R hãm ghi `TBD`, chờ đo motor. Tồn kho xem ngày 01/01/2027.
+[bom.csv](data/bom.csv): 88 linh kiện trên board, 56 dòng, thêm R hãm nằm ngoài board. Bản tô màu theo mức khó mua: [bom.xlsx](data/bom.xlsx). MPN (mã đặt hàng) và hãng cũng nằm trong symbol KiCad. F1, R14 và R hãm ghi `TBD`, chờ đo motor. Tồn kho xem ngày 01/01/2027.
 
 **Footprint** nằm trong `hardware/motor_controller.pretty`, vẽ theo land pattern (hình pad khuyến nghị) của TI:
 
@@ -94,11 +94,16 @@ Datasheet DRV8701 hiện hành không còn bản vẽ pad giữa; mã RGE0024F s
 
 **Tụ gốm và DC-bias** (điện dung giảm khi có áp DC):
 
-- C6, C10: 2,2 µF/100 V X7R, đúng khuyến nghị của TI là định mức ≥ 2 lần VIN (S7, mục 8.2.2.6). C8, C9, C12 cũng đúng Bảng 8-1.
+- C6, C10: 2,2 µF/100 V X7R, đúng khuyến nghị của TI là định mức ≥ 2 lần VIN (S7, mục 8.2.2.6). C8, C9, C12 đúng Bảng 8-1.
 - C21 10 µF/50 V giảm khoảng 55 % ở 24 V, còn khoảng 4,5 µF (đọc đồ thị, [S21](https://docs.rs-online.com/95c4/0900766b813d6930.pdf)). TI cần ≥ 10 µF trên VM (S1, tr. 4); phần thiếu do C1, C2 (660 µF) bù.
 - Các tụ gốm khác chưa có đường cong DC-bias.
 
-**Cuộn cảm:** LMR51606 giới hạn dòng đỉnh tối đa 1,4 A (S7, mục 6.5). L1 có Isat 1,60 A, L2 2,50 A (S16, giá trị điển hình); L1 chỉ dư 14 %.
+**Mã đã thay vì hết hàng** (chi tiết trong `bom.csv`, chưa thử trên board):
+
+- U2, U3: LMR51606X → LMR51610X, cùng datasheet, chân và tần số.
+- L1: 68 → 47 µH. LMR51610X giới hạn dòng đỉnh tối đa 1,95 A (S7, mục 6.5); loại 47 µH có Isat 2,00 A, loại 68 µH chỉ 1,60 A (S16, giá trị điển hình). Gợn dòng 0,36 A ở 28 V, nằm trong mức 20–60 % TI cho phép (tính toán). Biên bão hòa chỉ 3 %: cần thử ngắn mạch rail 12 V.
+- R2 300k: rail 12 V còn 11,66 V. R4/R5 120k/23,2k: rail 5 V từ 4,78 đến 5,10 V khi tính sai số.
+- C1, C2: Nichicon UPW1J331MHD, ESR 85 mΩ thay cho 33 mΩ. Cần đo gợn áp VM.
 
 **Đầu nối J1, J2, J3** (Phoenix 1715721): 17,5 A theo IEC, 10 A theo UL (S19). Đủ cho mức cắt 8,1 A, **không đủ** cho baseline 10 A liên tục, 20 A đỉnh.
 
@@ -154,6 +159,7 @@ Xem hình [layout mẫu](../reference/README.md#2-drv8701-và-mosfet-rời) tron
 3. SP và SN đi riêng một cặp dây từ đúng hai chân shunt về driver (đo kiểu Kelvin).
 4. Tụ của DRV8701 đặt sát chân IC; pad giữa hàn xuống GND qua nhiều via.
 5. Dùng 4 lớp, lớp 2 là GND liền. Tín hiệu MCU tránh xa OUT1, OUT2.
+6. Với motor 60 W, đồng ngoài 1 oz là đủ: mức cắt 8,1 A cần mảng rộng ≥ 5,4 mm để nóng thêm khoảng 10 °C (IPC-2221, tính toán).
 
 ## Cần chốt trước khi đi PCB
 
@@ -162,6 +168,7 @@ Xem hình [layout mẫu](../reference/README.md#2-drv8701-và-mosfet-rời) tron
 - [ ] Thử pin map trên board STM32F407VET6; chọn F1, R14, R hãm
 - [x] Mã L1, L2, C1, C2, D2, J5; footprint Q1–Q6 và U7 theo TI
 - [ ] Đổi J1, J3 nếu board phải chạy 10 A liên tục
+- [ ] Kích thước board, lỗ bắt vít, vị trí đầu nối; KF128 có vừa lỗ 1,3 mm của J1–J3 không
 - [ ] Đế cầu chì Keystone 3568: nhà phân phối ghi 20 A hoặc 30 A, cần xem datasheet hãng
 
 Yêu cầu đầy đủ kèm cách kiểm tra: [requirements.csv](data/requirements.csv). Số đầu vào và nguồn: [input_data.csv](data/input_data.csv), [sources.csv](data/sources.csv).

@@ -32,7 +32,7 @@ C_BULK, V_REF, V_FB = 660e-6, 1.242, 0.8
 R6, R7, R8 = 100.0, 4.75, 220.0       # kΩ
 V_ON = V_REF * (1 + R6 / R7 + R6 / R8)
 V_OFF = V_ON - 3.3 * R6 / R8
-V12, V5 = V_FB * (1 + 309 / 22.1), V_FB * (1 + 118 / 22.1)
+V12, V5 = V_FB * (1 + 300 / 22.1), V_FB * (1 + 120 / 23.2)
 R12, R13, V_CLAMP = 100.0, 7.5, 45.4  # kΩ; D3 SMBJ28A kẹp 45,4 V
 K_VM = 1 + R12 / R13
 E_BULK = C_BULK * (V_ON**2 - VIN**2) / 2
@@ -216,7 +216,7 @@ def power_rails():
     def buck(y, u, l, rt, out, nets):
         f.wire([(110, y), (240, y)])
         f.dot(110, y)
-        f.chip(250, y - 50, 190, 128, u, "buck LMR51606\n400 kHz", 3)
+        f.chip(250, y - 50, 190, 128, u, "buck LMR51610\n400 kHz", 3)
         f.wire([(450, y - 18), (700, y - 18), (1010, y - 18)], "power", True)
         f.ind(500, y - 18)
         f.text(548, y - 42, l, 16, True, "middle")
@@ -236,16 +236,16 @@ def power_rails():
         f.text(908, y + 34, nets[0], 15, True)
         f.text(1036, y - 10, out, 26, True, color=C["power"])
 
-    buck(190, "U2", "L1 68 µH", ("R2 309k", "R3 22,1k"), "12 V", ("C8, C9",))
+    buck(190, "U2", "L1 47 µH", ("R2 300k", "R3 22,1k"), "12 V", ("C8, C9",))
     f.text(1150, 154, "Cấp cho U6 để lái gate Q3 (mạch hãm)", 18, True, maxw=440)
     f.text(1150, 184, "U6 chỉ chịu 4,5–18 V nên không lấy\nthẳng 24 V được.", 16, color=MUTED, maxw=440)
-    f.text(1150, 260, f"0,8 × (1 + 309/22,1) = {vn(V12, 2)} V", 17, True, color=C["sense"])
-    buck(450, "U3", "L2 33 µH", ("R4 118k", "R5 22,1k"), "5 V", ("C12",))
+    f.text(1150, 260, f"0,8 × (1 + 300/22,1) = {vn(V12, 2)} V", 17, True, color=C["sense"])
+    buck(450, "U3", "L2 33 µH", ("R4 120k", "R5 23,2k"), "5 V", ("C12",))
     f.wire([(1100, 432), (1180, 432)], "power", True)
     f.chip(1200, 386, 150, 92, "U4", "LDO", 2)
     f.wire([(1360, 432), (1430, 432)], "power", True)
     f.text(1456, 440, "3,3 V", 26, True, color=C["power"])
-    f.text(1150, 520, f"0,8 × (1 + 118/22,1) = {vn(V5, 2)} V", 17, True, color=C["sense"])
+    f.text(1150, 520, f"0,8 × (1 + 120/23,2) = {vn(V5, 2)} V", 17, True, color=C["sense"])
     f.text(1150, 550, "5 V cho encoder; 3,3 V cho U5 và tín hiệu logic", 16, color=MUTED, maxw=440)
     # đo VM
     f.wire([(110, 660), (300, 660), (300, 690)], w=3)
@@ -267,7 +267,7 @@ def power_rails():
     f.text(1150, 716, f"VM 24 V → {vn(VIN / K_VM, 2)} V", 17, True, color="#1b8a4b")
     f.text(1150, 746, f"VM {vn(V_CLAMP, 1)} V → {vn(V_CLAMP / K_VM, 2)} V: vẫn dưới 3,3 V", 17, True, color="#1b8a4b")
     f.text(1150, 776, "45,4 V là mức D3 kẹp. Nhờ R13 = 7,5k nên\nkhông cần thêm diode kẹp cho chân ADC.", 16, color=MUTED)
-    f.source("TI LMR51606 (SLUSEY1B) tr. 13 công thức (1), tr. 17 Bảng 8-1; TI UCC27511A (SLUSD95A) tr. 4. Phần chia áp: tính toán.")
+    f.source("TI LMR51610 (SLUSEY1B) tr. 13 công thức (1); TI UCC27511A (SLUSD95A) tr. 4. Phần chia áp: tính toán.")
     return f
 
 
