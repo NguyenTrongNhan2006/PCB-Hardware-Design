@@ -33,8 +33,10 @@ R6, R7, R8 = 100.0, 4.75, 220.0       # kΩ
 V_ON = V_REF * (1 + R6 / R7 + R6 / R8)
 V_OFF = V_ON - 3.3 * R6 / R8
 V12, V5 = V_FB * (1 + 309 / 22.1), V_FB * (1 + 118 / 22.1)
+R12, R13, V_CLAMP = 100.0, 7.5, 45.4  # kΩ; D3 SMBJ28A kẹp 45,4 V
+K_VM = 1 + R12 / R13
 E_BULK = C_BULK * (V_ON**2 - VIN**2) / 2
-DONE, TODO = ("#f1faf5", "#9ed3b6"), ("#fbfbfb", "#9aa7ad")
+DONE = ("#f1faf5", "#9ed3b6")
 
 
 # ===================================================================== 1. sơ đồ khối
@@ -43,11 +45,11 @@ def block_diagram():
     f.legend(780, 936, ["power", "gnd", "ctrl", "sense", "fault"])
     top, bot = 190, 900
     f.panel(190, 84, 830, 470, *DONE)
-    f.text(212, 116, "ĐÃ VẼ: sheet nguồn", 18, True, color="#0f8a4a")
-    f.panel(1076, 84, 540, 760, *TODO, dash="10 7")
-    f.text(1098, 116, "CHƯA VẼ: cầu H", 18, True, color=MUTED)
-    f.panel(590, 590, 296, 254, *TODO, dash="10 7")
-    f.text(608, 618, "CHƯA VẼ: gate driver", 16, True, color=MUTED)
+    f.text(212, 116, "Nguồn (sheet gốc)", 18, True, color="#0f8a4a")
+    f.panel(1076, 84, 540, 760, *DONE)
+    f.text(1098, 116, "Cầu H (hbridge)", 18, True, color="#0f8a4a")
+    f.panel(590, 590, 296, 254, *DONE)
+    f.text(608, 618, "gate_driver", 16, True, color="#0f8a4a")
 
     # đường công suất
     f.wire([(100, 300), (100, top), (1496, top), (1496, 246)])
@@ -56,7 +58,7 @@ def block_diagram():
     f.raw(f'<rect x="36" y="300" width="128" height="100" rx="10" fill="white" stroke="{INK}" stroke-width="2.8"/>')
     f.text(100, 344, "24 V DC", 20, True, "middle")
     f.text(100, 370, "nguồn lab", 15, False, "middle", MUTED)
-    f.text(250, 884, "Dòng hồi về cực âm nguồn", 15, color=MUTED)
+    f.text(250, 924, "Dòng hồi về cực âm nguồn", 15, color=MUTED)
 
     f.fuse(256, top)
     f.text(256, 164, "Cầu chì", 15, anchor="middle")
@@ -89,7 +91,7 @@ def block_diagram():
     f.res(960, 330, L=52)
     f.res(960, 440, L=52)
     f.gnd(960, 466)
-    f.text(940, 446, "Chia áp 11:1", 15, True, "end")
+    f.text(940, 446, f"Chia áp {vn(K_VM, 1)}:1", 15, True, "end")
     f.wire([(960, 386), (998, 386), (998, 572), (300, 572), (300, 626)], "sense", True)
     f.dot(960, 386, "sense")
     f.text(440, 594, "đo VM → ADC", 14, True, "middle", C["sense"])
@@ -115,8 +117,14 @@ def block_diagram():
     f.text(1372, 746, "Shunt", 16, True)
     f.text(1372, 768, "đo dòng motor", 14, color=MUTED)
 
+    # encoder: về MCU qua bộ đệm U8 ở mcu_io
+    f.wire([(1344, 590), (1344, 672), (1100, 672), (1100, 872), (300, 872), (300, 850)], "sense", True)
+    f.raw(f'<rect x="1284" y="552" width="120" height="38" rx="7" fill="white" stroke="{INK}" stroke-width="2.4"/>')
+    f.text(1344, 577, "Encoder", 16, True, "middle")
+    f.text(738, 864, "encoder A, B → timer (qua bộ đệm 5 V → 3,3 V ở mcu_io)", 14, True, "middle", C["sense"])
+
     # MCU, driver
-    f.board(200, 640, 200, 204, "STM32F407", "devkit (project 03)")
+    f.board(200, 640, 200, 204, "STM32F407", "board rời, nối qua J4")
     f.chip(650, 640, 176, 190, "DRV8701E", "lái 4 MOSFET\nđo và giới hạn dòng", 7)
     for y, t, kind, d in ((662, "PH: chiều quay", "ctrl", 1), (702, "EN: PWM tốc độ", "ctrl", 1),
                           (742, "VREF: giới hạn dòng", "ctrl", 1), (782, "SO: dòng → ADC", "sense", 0),
@@ -246,7 +254,7 @@ def power_rails():
     f.res(300, 800, L=44)
     f.gnd(300, 822)
     f.text(278, 712, "R12 100k", 15, True, "end")
-    f.text(278, 806, "R13 10k", 15, True, "end")
+    f.text(278, 806, f"R13 {vn(R13, 1)}k", 15, True, "end")
     f.wire([(300, 754), (640, 754)], "sense", True)
     f.dot(300, 754, "sense")
     f.cap(450, 754, 822, False)
@@ -255,10 +263,10 @@ def power_rails():
     f.text(478, 800, "C18 1 nF", 15, True)
     f.tag(660, 754, "VM_SENSE", "sense")
     f.text(800, 760, "→ ADC của STM32 (tối đa 3,3 V)", 17)
-    f.text(1150, 680, "Chia áp 11 lần", 18, True)
-    f.text(1150, 716, f"VM 24 V → {vn(24 / 11, 2)} V: đọc tốt", 17, True, color="#1b8a4b")
-    f.text(1150, 746, f"VM 45 V → {vn(45 / 11, 2)} V: vượt 3,3 V", 17, True, color="#d23c2e")
-    f.text(1150, 776, "Cần thêm diode kẹp để bảo vệ chân ADC.", 16, color=MUTED)
+    f.text(1150, 680, f"Chia áp {vn(K_VM, 1)} lần", 18, True)
+    f.text(1150, 716, f"VM 24 V → {vn(VIN / K_VM, 2)} V", 17, True, color="#1b8a4b")
+    f.text(1150, 746, f"VM {vn(V_CLAMP, 1)} V → {vn(V_CLAMP / K_VM, 2)} V: vẫn dưới 3,3 V", 17, True, color="#1b8a4b")
+    f.text(1150, 776, "45,4 V là mức D3 kẹp. Nhờ R13 = 7,5k nên\nkhông cần thêm diode kẹp cho chân ADC.", 16, color=MUTED)
     f.source("TI LMR51606 (SLUSEY1B) tr. 13 công thức (1), tr. 17 Bảng 8-1; TI UCC27511A (SLUSD95A) tr. 4. Phần chia áp: tính toán.")
     return f
 
@@ -353,10 +361,11 @@ def brake():
 def modes():
     f = Fig(1400, 1136, "Cầu H: 4 chế độ chạy của động cơ DC")
     f.text(36, 84, "Vệt cam là đường dòng điện. MOSFET xanh = ON, xám = OFF.", 17, color=MUTED)
+    name = {1: "Q2", 2: "Q4", 3: "Q5", 4: "Q6"}  # tên trong hbridge.kicad_sch
     data = [
-        ("Quay thuận", "nSLEEP 1 · EN 1 · PH 1", {1, 4}, "Q1 + Q4 dẫn. PWM ở EN quyết định tốc độ.", "fwd"),
-        ("Quay nghịch", "nSLEEP 1 · EN 1 · PH 0", {2, 3}, "Q3 + Q2 dẫn. Áp trên motor đảo dấu nên đảo chiều.", "rev"),
-        ("Phanh (brake)", "nSLEEP 1 · EN 0", {2, 4}, "Hai đầu motor chập nhau qua Q2, Q4: dừng nhanh.", "brk"),
+        ("Quay thuận", "nSLEEP 1 · EN 1 · PH 1", {1, 4}, "Q2 + Q6 dẫn. PWM ở EN quyết định tốc độ.", "fwd"),
+        ("Quay nghịch", "nSLEEP 1 · EN 1 · PH 0", {2, 3}, "Q5 + Q4 dẫn. Áp trên motor đảo dấu nên đảo chiều.", "rev"),
+        ("Phanh (brake)", "nSLEEP 1 · EN 0", {2, 4}, "Hai đầu motor chập nhau qua Q4, Q6: dừng nhanh.", "brk"),
         ("Thả trôi (coast)", "nSLEEP 0", set(), "Tất cả OFF, dòng dư xả qua body diode về tụ VM.", "cst"),
     ]
     for i, (t, logic, on, note, kind) in enumerate(data):
@@ -383,7 +392,7 @@ def modes():
         for x, h, l, fl in ((xl, 1, 2, False), (xr, 3, 4, True)):
             for n, y in ((h, yt + 72), (l, ym + 82)):
                 f.nmos(x, y, "on" if n in on else "off", flip=fl)
-                f.text(x + (-56 if not fl else 56), y + 7, f"Q{n}", 19, True, "end" if not fl else "start",
+                f.text(x + (-56 if not fl else 56), y + 7, name[n], 19, True, "end" if not fl else "start",
                        "#0f8a4a" if n in on else "#8d9aa0")
         f.motor(xm, ym, 42)
         f.text(xm, yt - 10, "VM", 17, True, "middle", C["power"])

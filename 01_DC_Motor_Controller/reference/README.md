@@ -24,7 +24,7 @@ Cùng gate driver với project này, làm bằng KiCad.
 ![Schematic DRV8701](images/hbridge_drv8701_schematic.png)
 
 - **Học:** tụ quanh DRV8701 (C14, C15, C12, C13), shunt R20 nối SP/SN, chia áp đặt VREF.
-- **Khác bài mình:** shunt 50 mΩ chỉ cho khoảng 3 A; mình dùng 5 mΩ cho 20 A. Board này chưa có cầu chì và chống ngược cực.
+- **Khác bài mình:** shunt 50 mΩ chỉ cho khoảng 3 A; Rev A của mình dùng 20 mΩ, cắt dòng tối đa khoảng 8 A. Board này chưa có cầu chì và chống ngược cực.
 
 ![Layout nửa trái của board, lớp trên](images/hbridge_drv8701_layout.png)
 
