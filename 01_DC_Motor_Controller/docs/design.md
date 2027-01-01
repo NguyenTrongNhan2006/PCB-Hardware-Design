@@ -2,9 +2,18 @@
 
 ## Schematic Rev A (24 V, DRV8701E)
 
-Motor lab: DC servo 24 V, 60 W, encoder 1000 PPR. Schematic thay cho prototype 12 V bên dưới.
+Motor lab: Tamagawa TS1982N53E6, DC servo 60 W, encoder 1000 C/T. **Chưa biết cuộn dây 25 V hay 75 V.** Schematic thay cho prototype 12 V bên dưới.
 
-Đã vẽ đủ 4 phần, ERC (kiểm tra lỗi nối dây) bằng KiCad 10.0.5: 0 lỗi, 0 cảnh báo. **Chưa mô phỏng, chưa đo.** Xem [PDF cả 4 sheet](images/schematic.pdf) hoặc mở [project KiCad](../hardware/01_DC_Motor_Controller.kicad_pro).
+**Phân biệt cuộn dây bằng đồng hồ vạn năng:** đo điện trở hai dây motor, xoay trục vài vị trí rồi lấy số nhỏ nhất. Khoảng 1,1 Ω là cuộn 25 V, khoảng 10,5 Ω là cuộn 75 V (S18, số đọc gián tiếp).
+
+| Cuộn | Dòng định mức | Dòng stall ở 24 V (tính) | F1 đề xuất | R14 đề xuất |
+| --- | --- | --- | --- | --- |
+| 25 V | 3,9 A | 21,8 A, driver cắt ở 8,1 A | 7,5 A | 20 mΩ, 3 W |
+| 75 V | 1,4 A | 2,3 A | 3 A | 50–100 mΩ |
+
+Cuộn 75 V chạy ở 24 V chỉ đạt khoảng 1300 rpm không tải và 500 rpm ở dòng định mức (tính toán; định mức là 3000 rpm).
+
+Đã vẽ đủ 4 phần, có 7 test point và mã linh kiện ([bom.csv](data/bom.csv)). ERC (kiểm tra lỗi nối dây) bằng KiCad 10.0.5: 0 lỗi, 0 cảnh báo. **Chưa mô phỏng, chưa đo.** Xem [PDF cả 4 sheet](images/schematic.pdf) hoặc mở [project KiCad](../hardware/01_DC_Motor_Controller.kicad_pro).
 
 ### 1. Nguồn (sheet gốc)
 
@@ -22,14 +31,14 @@ Motor lab: DC servo 24 V, 60 W, encoder 1000 PPR. Schematic thay cho prototype 1
 | Rail VM | C1, C2 330 µF/63 V, C3 1 µF, D3 SMBJ28A, R1 + D4 | D3 kẹp 45,4 V, driver chịu tối đa 47 V | [S1, tr. 5](https://www.ti.com/lit/ds/symlink/drv8701.pdf), S13 |
 | Đo VM | R12/R13 100k/7,5k, C18 1 nF | 24 V → 1,67 V; D3 kẹp 45,4 V → 3,17 V | Tính toán |
 | 12 V và 5 V | U2, U3 LMR51606XDBVR; L 68 µH và 33 µH | 12 V chỉ cấp cho driver mạch hãm | [S7, tr. 17, Bảng 8-1](https://www.ti.com/lit/ds/symlink/lmr51606.pdf) |
-| 3,3 V | U4 AP2112K-3.3 | | S14 |
-| Mạch hãm | U5 TLV3012, U6 UCC27511A, Q3 CSD19531Q5A, D2, J2 | Bật khi VM > 27,9 V, tắt dưới 26,4 V; R hãm ngoài (TBD) | [S11, tr. 21](https://www.ti.com/lit/an/slvaf66/slvaf66.pdf), [S8, tr. 6](https://www.ti.com/lit/ds/symlink/tlv3012.pdf) |
+| 3,3 V | U4 AP2112K-3.3; C13, C14 1 µF/25 V 0603 | | [S14](https://www.diodes.com/assets/Datasheets/AP2112.pdf) |
+| Mạch hãm | U5 TLV3012, U6 UCC27511A, Q3 CSD19531Q5A, D2 MBRS3100, J2 | Bật khi VM > 27,9 V, tắt dưới 26,4 V; R hãm ngoài (TBD) | [S11, tr. 21](https://www.ti.com/lit/an/slvaf66/slvaf66.pdf), [S8, tr. 6](https://www.ti.com/lit/ds/symlink/tlv3012.pdf) |
 
-Mã S1–S14 tra ở [sources.csv](data/sources.csv). S13 và S14 đọc qua nhà phân phối, chưa đối chiếu datasheet hãng.
+Mã S1–S14 tra ở [sources.csv](data/sources.csv). S13 đọc qua nhà phân phối, chưa đối chiếu datasheet hãng.
 
 - [x] **Q1 = CSD19531Q5A (100 V), D1 = SMBJ26CA (kẹp 42,1 V).** TI khuyên MOSFET 75 V cho hệ 24 V ([S6, tr. 19](https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf)). Khi có xung âm, Q1 và chân CATHODE–ANODE của U1 chịu 27,9 + 42,1 ≈ 70 V, dưới mức 100 V và 75 V.
 - [x] **R13 = 7,5k** giữ `VM_SENSE` dưới 3,3 V ở mức D3 kẹp, nên không cần diode kẹp.
-- [ ] Chọn F1 và R hãm sau khi đo motor; thêm hạn dòng nạp tụ. Tạm thời đặt current limit ở nguồn bench.
+- [ ] Chọn F1, R14 và R hãm sau khi đo motor (R hãm đề xuất 8,2–10 Ω, ≥ 50 W); thêm hạn dòng nạp tụ. Tạm thời đặt current limit ở nguồn bench.
 
 **Ideal diode** (thay diode Schottky): IC so áp hai đầu MOSFET, mở khi dòng đi vào board, ngắt khi dòng chảy ngược. Tổn hao ở 10 A tối đa 0,64 W ở 25 °C ([S10, tr. 3](https://www.ti.com/lit/ds/symlink/csd19531q5a.pdf)); Schottky là 6–7 W (giả định sụt 0,6–0,7 V).
 
@@ -56,7 +65,7 @@ Nguồn bench không chỉnh quá 25 V, vì tính sai số thì ngưỡng tắt 
 
 ![Schematic cầu H](images/sch_hbridge.png)
 
-- R14 tạm chọn **20 mΩ, 1%, 2 W** cho motor 60 W; chốt lại khi có dòng motor thật.
+- R14 tạm chọn **20 mΩ, 1%, 2 W**; chốt lại sau khi đo motor. Ở 8,1 A, R14 tỏa 1,3 W (tính toán).
 - Dòng cắt = (VREF − 0,05) / (20 × 0,02): VREF 2,05 V → 5 A, 3,3 V → 8,1 A (tính toán).
 - NT1, NT2 (net tie, điểm nối hai net) tách riêng dây đo SP, SN từ hai pad của R14.
 
@@ -68,6 +77,32 @@ Nguồn bench không chỉnh quá 25 V, vì tính sai số thì ngưỡng tắt 
 - J4 chỉ chung GND, **không nối 3V3/5V** (khác REQ-IF-01) để hai nguồn không đấu vào nhau.
 - R18/R19 chia SO còn 2/3: SO tối đa 4,8 V → ADC 3,2 V.
 - U8 đổi encoder 5 V sang 3,3 V. Dùng được với ngõ ra push-pull hoặc open-collector; loại vi sai cần thêm line receiver.
+
+## BOM và footprint Rev A
+
+[bom.csv](data/bom.csv): 88 linh kiện trên board, 55 dòng, thêm R hãm nằm ngoài board. MPN (mã đặt hàng) và hãng cũng nằm trong symbol KiCad. F1, R14 và R hãm ghi `TBD`, chờ đo motor. Tồn kho xem ngày 01/01/2027.
+
+**Footprint** nằm trong `hardware/motor_controller.pretty`, vẽ theo land pattern (hình pad khuyến nghị) của TI:
+
+| Linh kiện | Footprint cũ của KiCad | Footprint mới | Nguồn |
+| --- | --- | --- | --- |
+| Q2, Q4, Q5, Q6 | TDSON-8-1: pad source và gate 0,85 × 0,5 mm | 1,372 × 0,71 mm; drain 4,44 × 4,52 mm | S2, tr. 9 |
+| Q1, Q3 | TDSON-8-1: drain 4,55 × 4,41 mm | 0,75 × 0,65 mm; drain 4,95 × 4,46 mm | S10, tr. 10–11 |
+| U7 | RGE0024H: pad giữa 2,7 mm | RGE0024F: pad giữa 2,8 mm, 5 via 0,2 mm | S15 |
+
+Datasheet DRV8701 hiện hành không còn bản vẽ pad giữa; mã RGE0024F suy ra từ BOM của board mẫu TI (S15).
+
+**Tụ gốm và DC-bias** (điện dung giảm khi có áp DC):
+
+- C6, C10: 2,2 µF/100 V X7R, đúng khuyến nghị của TI là định mức ≥ 2 lần VIN (S7, mục 8.2.2.6). C8, C9, C12 cũng đúng Bảng 8-1.
+- C21 10 µF/50 V sẽ thấp hơn 10 µF ở 24 V, nhưng C1, C2 đã cấp 660 µF trên VM.
+- Chưa có đường cong DC-bias của từng mã, nên chưa ghi được điện dung thật.
+
+**Cuộn cảm:** LMR51606 giới hạn dòng đỉnh tối đa 1,4 A (S7, mục 6.5). L1 có Isat 1,60 A, L2 2,50 A (S16, giá trị điển hình); L1 chỉ dư 14 %.
+
+**Đầu nối J1, J2, J3** (Phoenix 1715721): 17,5 A theo IEC, 10 A theo UL (S19). Đủ cho mức cắt 8,1 A, **không đủ** cho baseline 10 A liên tục, 20 A đỉnh.
+
+**Test point:** TP1 VM, TP2 +12V, TP3 +5V, TP4 +3V3, TP5 GND, TP6 ISENSE_SO, TP7 VREF_DRV.
 
 ## Linh kiện cho prototype 12 V
 
@@ -122,9 +157,11 @@ Xem hình [layout mẫu](../reference/README.md#2-drv8701-và-mosfet-rời) tron
 
 ## Cần chốt trước khi đi PCB
 
-- [ ] Motor thật: V, R, **L**, dòng định mức, encoder
+- [ ] Motor TS1982N53E6: đo R để biết cuộn 25 V hay 75 V, đo **L**, loại ngõ ra encoder
 - [ ] Nguồn: giữ 9–26 V hay chỉ dùng pack 4S
-- [ ] Thử pin map trên board STM32F407VET6; chọn cầu chì, mã L1/L2 (dòng bão hòa ≥ 1,5 A) và đầu nối
-- [ ] Footprint tạm: C1, C2, D2, J5, F1. Kiểm tra pad tản nhiệt của U7 và land pattern của Q2, Q4, Q5, Q6 theo TI
+- [ ] Thử pin map trên board STM32F407VET6; chọn F1, R14, R hãm
+- [x] Mã L1, L2, C1, C2, D2, J5; footprint Q1–Q6 và U7 theo TI
+- [ ] Đổi J1, J3 nếu board phải chạy 10 A liên tục
+- [ ] Đế cầu chì Keystone 3568: nhà phân phối ghi 20 A hoặc 30 A, cần xem datasheet hãng
 
 Yêu cầu đầy đủ kèm cách kiểm tra: [requirements.csv](data/requirements.csv). Số đầu vào và nguồn: [input_data.csv](data/input_data.csv), [sources.csv](data/sources.csv).

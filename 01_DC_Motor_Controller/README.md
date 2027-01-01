@@ -24,4 +24,4 @@ Board cầu H điều khiển động cơ DC chổi than: đảo chiều, chỉn
 
 **Prototype 12 V:** dùng Pololu #4885 làm motor tham chiếu cho mô hình cửa gió. Xem [danh sách linh kiện demo](docs/design.md#linh-kiện-cho-prototype-12-v). Bảng công suất trên là baseline dùng maxon RE 40; hình là bản 24 V.
 
-Trạng thái: đã vẽ xong schematic ([PDF](docs/images/schematic.pdf), [KiCad](hardware/)), ERC 0 lỗi. Chưa mô phỏng, chưa đo, chưa đi PCB. Cần xác nhận motor trong lab.
+Trạng thái: đã vẽ xong schematic ([PDF](docs/images/schematic.pdf), [KiCad](hardware/)), ERC 0 lỗi; đã có [BOM](docs/data/bom.csv) và footprint MOSFET, driver theo TI. Chưa mô phỏng, chưa đo, chưa đi PCB. Cần xác nhận motor trong lab.

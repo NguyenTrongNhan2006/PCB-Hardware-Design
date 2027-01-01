@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "motor_controller") (type "KiCad") (uri "${KIPRJMOD}/motor_controller.pretty") (options "") (descr "TI SON-8 Q5A/Q5B, RGE0024F"))
+)
