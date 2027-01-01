@@ -26,7 +26,7 @@ def poly(f, pts, fill, stroke="none", sw=1, op=1):
 def flow():
     f = R(1000, 268)
     st = (("Schematic", "linh kiện nào,\nnối với nhau ra sao", "đã xong", "green"), ("BOM", "mua mã nào, hãng nào,\nbao nhiêu con", "xong, còn 3 mã", "orange"),
-          ("Footprint", "chân hàn to bao nhiêu,\nnằm ở đâu", "đã gán đủ", "green"), ("Layout PCB", "đặt linh kiện,\nđi đường đồng", "chưa làm", "grey"), ("Lắp ráp", "in kem, đặt, nung,\nkiểm tra", "chưa làm", "grey"))
+          ("Footprint", "chân hàn to bao nhiêu,\nnằm ở đâu", "đã gán đủ", "green"), ("Layout PCB", "đặt linh kiện,\nđi đường đồng", "xong Rev A", "green"), ("Lắp ráp", "in kem, đặt, nung,\nkiểm tra", "chưa làm", "grey"))
     for i, (t, d, s, c) in enumerate(st):
         x = 4 + i * 202; col, bg = P[c]; cx = x + 92
         f.rect(x, 2, 184, 262, bg if c != "grey" else "#F8FAFC", 12, col, 1.8)
@@ -358,7 +358,7 @@ def chain():
 def stack():
     f = R(1000, 424)
     lay = (("Phủ xanh (solder mask)", "khoảng 20 µm, chống dính thiếc, chống ẩm; mặt dưới cũng có", MASK, 12), ("Lớp 1: đồng", "35 µm (1 oz), linh kiện và dòng lớn", CU, 18), ("Prepreg", "vải thủy tinh tẩm epoxy, dán các lớp lại", "#E7D9A8", 44), ("Lớp 2: đồng", "mảng GND liền", CU, 14),
-           ("Lõi FR-4", "vải thủy tinh và epoxy đã đóng rắn, tạo độ cứng", FR, 128), ("Lớp 3: đồng", "nguồn 12 V, 5 V, 3,3 V", CU, 14), ("Prepreg", "giống phía trên", "#E7D9A8", 44), ("Lớp 4: đồng", "tín hiệu và tản nhiệt", CU, 18), ("Phủ xanh", "", MASK, 12))
+           ("Lõi FR-4", "vải thủy tinh và epoxy đã đóng rắn, tạo độ cứng", FR, 128), ("Lớp 3: đồng", "mảng VM, 5 V, 3,3 V và GND", CU, 14), ("Prepreg", "giống phía trên", "#E7D9A8", 44), ("Lớp 4: đồng", "GND, tín hiệu, tản nhiệt", CU, 18), ("Phủ xanh", "", MASK, 12))
     x0, x1, y = 20, 560, 74; ys = []
     for n, d, c, h in lay:
         f.rect(x0, y, x1 - x0, h, c)
@@ -525,7 +525,7 @@ def place():
     f.line([(30, 330), (970, 330)], "#94A3B8", 1.6, "10 7"); f.t(36, 320, "phía trên: dòng lớn, nhiều nhiễu", 13.5, True, color=MUTED); f.t(36, 350, "phía dưới: tín hiệu, cần yên tĩnh", 13.5, True, color=MUTED)
     b(200, 372, 330, 74, "Header nối STM32", "J4, tụ và điện trở lọc", "cyan", 6); b(580, 372, 220, 74, "Encoder", "J5, U8", "cyan")
     f.a([(450, 371), (560, 304)], "ctrl", 2.4)
-    f.t(500, 498, "Đây là đề xuất sắp xếp, không theo tỉ lệ. PCB chưa vẽ, kích thước board chưa chốt.", 14.5, True, "middle", RED)
+    f.t(500, 498, "Đề xuất lập trước khi vẽ, không theo tỉ lệ. Board Rev A đã vẽ xong: xem vị trí thật ở bài 04.3.", 14.5, True, "middle", RED)
     f.save("b-place")
 
 
