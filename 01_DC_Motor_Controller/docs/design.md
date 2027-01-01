@@ -150,6 +150,33 @@ Shunt 5 mΩ, yêu cầu nhiệt và bảng ngay trên áp dụng cho baseline c�
 | `hbridge` | Q2, Q4, Q5, Q6, shunt, đầu nối motor |
 | `mcu_io` | Header MCU, bảo vệ chân SO, NTC, encoder |
 
+## PCB Rev A
+
+![Mặt trên board](images/pcb_3d_top.png)
+
+![Bốn lớp đồng](images/pcb_layers.png)
+
+100 × 70 mm, 4 lớp, 1,6 mm, 4 lỗ M3, toàn bộ linh kiện ở mặt trên ([sơ đồ các khối](images/pcb_place_plan.png)). KiCad 10.0.5: DRC 0 lỗi, 0 net chưa nối, schematic parity 0, ERC 0. **Chưa mô phỏng, chưa đo.**
+
+File gia công: [Gerber + drill](../hardware/fab/01_DC_Motor_Controller_revA_gerber.zip), [vị trí linh kiện](../hardware/fab/01_DC_Motor_Controller_revA_pos.csv). Khi đặt, chọn **đồng ngoài 1 oz, đồng trong 1 oz**, track và khe nhỏ nhất 0,2 mm, lỗ nhỏ nhất 0,2 mm (5 via dưới U7). Các giới hạn này lấy theo S22, mới đọc gián tiếp: hỏi lại xưởng.
+
+Kiểm tra ở mức nặng nhất 8,1 A. Cột phải là mật độ dòng cao nhất so với mức tăng 10 °C của IPC-2221 (tính toán, lấy trung bình ô 2 mm):
+
+| Đường | Mảng hẹp nhất | Điện trở, đồng trong 0,5 / 1 oz | So với mức 10 °C, 0,5 / 1 oz |
+| --- | --- | --- | --- |
+| VM: Q1 → Q5 (L1 + L3) | 5,7 mm | 1,7 / 1,3 mΩ | 109 / 75 % |
+| VM: Q1 → Q2 (qua L3, 36 via xuống, 24 via lên) | L3 | 2,2 / 1,5 mΩ | 146 / 88 % |
+| OUT2, OUT1 | 10,6 và 9,6 mm | 0,4–0,7 mΩ | 96 và 125 % |
+| Source Q6 → R14 | 2,6 mm, dài vài mm | 0,4 mΩ | 161 % |
+| GND: R14 → J1 (L2) | mặt phẳng | 1,1 / 0,8 mΩ | 164 / 83 % |
+
+Ở dòng định mức 3,9 A của cuộn 25 V, mọi chỗ đều dưới 80 %. Những điểm chưa đạt hoặc cần đo:
+
+- Hàng pad source của MOSFET chỉ rộng 3,25 mm, nên mức ≥ 5,4 mm đạt ở mảng đồng, không đạt ngay tại pad.
+- Mỗi MOSFET cầu H chỉ có 92–149 mm² đồng 1 oz trên L1 (Q5 chung mảng VM lớn hơn), ít hơn quy tắc 1 in² đồng 2 oz bên dưới. Đo nhiệt trước khi chạy quá 3,9 A.
+- GH2, SH2 và GL2 đi trên L4 (2 via mỗi dây) vì pad gate Q5, Q6 bị mảng công suất vây trên L1. Đo dạng sóng gate.
+- C21 cách U7 8,5 mm; sát U7 chỉ có C20.
+
 ## Quy tắc đi PCB
 
 Xem hình [layout mẫu](../reference/README.md#2-drv8701-và-mosfet-rời) trong lúc vẽ.
@@ -161,14 +188,16 @@ Xem hình [layout mẫu](../reference/README.md#2-drv8701-và-mosfet-rời) tron
 5. Dùng 4 lớp, lớp 2 là GND liền. Tín hiệu MCU tránh xa OUT1, OUT2.
 6. Với motor 60 W, đồng ngoài 1 oz là đủ: mức cắt 8,1 A cần mảng rộng ≥ 5,4 mm để nóng thêm khoảng 10 °C (IPC-2221, tính toán).
 
-## Cần chốt trước khi đi PCB
+## Cần chốt trước khi đặt gia công
 
-- [ ] Motor TS1982N53E6: đo R để biết cuộn 25 V hay 75 V, đo **L**, loại ngõ ra encoder
+- [ ] Motor TS1982N53E6: đo R để biết cuộn 25 V hay 75 V, đo **L**. Cáp encoder có 5 dây (đỏ, đen, xanh lá, trắng, vàng) nên suy ra loại A/B không vi sai; dò từng dây trước khi cắm J5
 - [ ] Nguồn: giữ 9–26 V hay chỉ dùng pack 4S
 - [ ] Thử pin map trên board STM32F407VET6; chọn F1, R14, R hãm
 - [x] Mã L1, L2, C1, C2, D2, J5; footprint Q1–Q6 và U7 theo TI
 - [ ] Đổi J1, J3 nếu board phải chạy 10 A liên tục
-- [ ] Kích thước board, lỗ bắt vít, vị trí đầu nối; KF128 có vừa lỗ 1,3 mm của J1–J3 không
+- [x] Board 100 × 70 mm, 4 lỗ M3; giữ cỡ này để dễ hàn tay
+- [ ] KF128 có vừa lỗ 1,3 mm của J1–J3 không
+- [ ] Hàn U7, Q1–Q6: pad nằm dưới thân, cần máy khò hoặc bếp nhiệt và stencil
 - [ ] Đế cầu chì Keystone 3568: nhà phân phối ghi 20 A hoặc 30 A, cần xem datasheet hãng
 
 Yêu cầu đầy đủ kèm cách kiểm tra: [requirements.csv](data/requirements.csv). Số đầu vào và nguồn: [input_data.csv](data/input_data.csv), [sources.csv](data/sources.csv).
