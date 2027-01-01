@@ -1,0 +1,313 @@
+(footprint "TI_SON-8_5x6mm_Q5A"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "TI Q5A SON 5x6 mm (CSD19531Q5A), land pattern and stencil per SLPS406B section 7.2/7.3 p.10-11 (https://www.ti.com/lit/ds/symlink/csd19531q5a.pdf)")
+	(tags "TI NexFET SON-8 5x6mm Q5")
+	(property "Reference" "REF**"
+		(at 0 -3.6 0)
+		(layer "F.SilkS")
+		(uuid "88a168c3-b771-5403-81e9-3ddae88b2ca4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TI_SON-8_5x6mm_Q5A"
+		(at 0 3.6 0)
+		(layer "F.Fab")
+		(uuid "579e7e13-bf11-5675-8187-1f29857fc6d4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.525 -2.57)
+		(end 2.875 -2.57)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "37e3d13f-ac43-59aa-8a48-67b9f5a01bf1")
+	)
+	(fp_line
+		(start -2.875 2.57)
+		(end 2.875 2.57)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0c2008ee-0002-5304-816d-6427b0e7cd63")
+	)
+	(fp_line
+		(start -3.38 -2.75)
+		(end 3.38 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "170a8857-9301-5390-8627-d2287914dadd")
+	)
+	(fp_line
+		(start 3.38 -2.75)
+		(end 3.38 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "12eb348b-a1ca-53b0-b149-609f65c85760")
+	)
+	(fp_line
+		(start 3.38 2.75)
+		(end -3.38 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "02dcc97a-caac-55de-a538-4adaf40d0ac6")
+	)
+	(fp_line
+		(start -3.38 2.75)
+		(end -3.38 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c99c3547-fdd7-5bef-a08e-761ab7a7adcc")
+	)
+	(fp_line
+		(start -1.875 -2.45)
+		(end 2.875 -2.45)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3b0ba2ae-4757-51fc-9687-d7d20a44cc4b")
+	)
+	(fp_line
+		(start 2.875 -2.45)
+		(end 2.875 2.45)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ade36f18-4de4-553b-b0f9-41ee271352b2")
+	)
+	(fp_line
+		(start 2.875 2.45)
+		(end -2.875 2.45)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "053e9628-05fa-54d2-a823-6ea292977925")
+	)
+	(fp_line
+		(start -2.875 2.45)
+		(end -2.875 -1.45)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d98328fc-5a30-56fa-aceb-8ef30c3549b6")
+	)
+	(fp_line
+		(start -2.875 -1.45)
+		(end -1.875 -2.45)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "64e4a966-1a04-59ed-a59f-6537e1e9857f")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "9df1b3a8-8a35-52f8-86d6-0160084d8268")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_poly
+		(pts
+			(xy -2.85 -2.42) (xy -3.09 -2.75) (xy -2.61 -2.75)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "3ceac6ac-52c2-5ede-a68b-852b4be60717")
+	)
+	(pad "1" smd rect
+		(at -2.7525 -1.905)
+		(size 0.75 0.65)
+		(layers "F.Cu" "F.Mask")
+		(uuid "11e13374-0c42-5312-960b-70a9dff9fc51")
+	)
+	(pad "2" smd rect
+		(at -2.7525 -0.635)
+		(size 0.75 0.65)
+		(layers "F.Cu" "F.Mask")
+		(uuid "13e7c0ca-5caf-5654-9434-f2cb026016ea")
+	)
+	(pad "3" smd rect
+		(at -2.7525 0.635)
+		(size 0.75 0.65)
+		(layers "F.Cu" "F.Mask")
+		(uuid "c38ade12-8c96-55ec-947e-7350edbc6d96")
+	)
+	(pad "4" smd rect
+		(at -2.7525 1.905)
+		(size 0.75 0.65)
+		(layers "F.Cu" "F.Mask")
+		(uuid "df565b18-164d-5d17-b985-4d75c315e277")
+	)
+	(pad "5" smd custom
+		(at 0.325 0)
+		(size 4.295 4.46)
+		(layers "F.Cu" "F.Mask")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy 2.1475 -2.23) (xy 2.8025 -2.23) (xy 2.8025 -1.58) (xy 2.1475 -1.58)
+				)
+				(width 0)
+				(fill yes)
+			)
+			(gr_poly
+				(pts
+					(xy 2.1475 -0.96) (xy 2.8025 -0.96) (xy 2.8025 -0.31) (xy 2.1475 -0.31)
+				)
+				(width 0)
+				(fill yes)
+			)
+			(gr_poly
+				(pts
+					(xy 2.1475 0.31) (xy 2.8025 0.31) (xy 2.8025 0.96) (xy 2.1475 0.96)
+				)
+				(width 0)
+				(fill yes)
+			)
+			(gr_poly
+				(pts
+					(xy 2.1475 1.58) (xy 2.8025 1.58) (xy 2.8025 2.23) (xy 2.1475 2.23)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "53c2c159-06fc-5cc2-a6b2-df49b8d170ce")
+	)
+	(pad "" smd rect
+		(at -2.77 -1.905)
+		(size 0.5 0.5)
+		(layers "F.Paste")
+		(uuid "d9e00992-ef7d-549f-8947-5c38c9bdd8d9")
+	)
+	(pad "" smd rect
+		(at 2.77 -1.905)
+		(size 0.5 0.5)
+		(layers "F.Paste")
+		(uuid "4dbd2f54-afc2-5523-ba82-2ad59fb55936")
+	)
+	(pad "" smd rect
+		(at -2.77 -0.635)
+		(size 0.5 0.5)
+		(layers "F.Paste")
+		(uuid "23f13de1-35f1-55e3-82a6-ae87841af54a")
+	)
+	(pad "" smd rect
+		(at 2.77 -0.635)
+		(size 0.5 0.5)
+		(layers "F.Paste")
+		(uuid "3e0c187d-f901-5cd7-8cda-478e4440541a")
+	)
+	(pad "" smd rect
+		(at -2.77 0.635)
+		(size 0.5 0.5)
+		(layers "F.Paste")
+		(uuid "08b0c00e-c1e8-5d4a-ac75-997cc20cb08a")
+	)
+	(pad "" smd rect
+		(at 2.77 0.635)
+		(size 0.5 0.5)
+		(layers "F.Paste")
+		(uuid "1fb7def2-f2d8-5f22-a421-4dd92580a37f")
+	)
+	(pad "" smd rect
+		(at -2.77 1.905)
+		(size 0.5 0.5)
+		(layers "F.Paste")
+		(uuid "37fcf69b-65a1-5438-b9b9-512653fffba8")
+	)
+	(pad "" smd rect
+		(at 2.77 1.905)
+		(size 0.5 0.5)
+		(layers "F.Paste")
+		(uuid "e62a32ec-08ea-5428-9f15-787117f4b811")
+	)
+	(pad "" smd rect
+		(at 1.1125 -1.095)
+		(size 1.585 1.57)
+		(layers "F.Paste")
+		(uuid "4f7430c5-9a5e-59fc-8b40-ccc6964bf85d")
+	)
+	(pad "" smd rect
+		(at -0.7975 -1.095)
+		(size 1.235 1.57)
+		(layers "F.Paste")
+		(uuid "93d75124-7c31-5baf-b835-f33691296f43")
+	)
+	(pad "" smd rect
+		(at 1.1125 1.095)
+		(size 1.585 1.57)
+		(layers "F.Paste")
+		(uuid "7aa3cacb-44ef-5c1f-99f1-a92fee5a6502")
+	)
+	(pad "" smd rect
+		(at -0.7975 1.095)
+		(size 1.235 1.57)
+		(layers "F.Paste")
+		(uuid "abf24712-5eee-53c2-bfca-8343fe14f494")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/TDSON-8-1.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
