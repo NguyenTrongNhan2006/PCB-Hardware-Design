@@ -1555,7 +1555,7 @@
 				)
 			)
 		)
-		(property "MPN" "CSD18540Q5B"
+		(property "MPN" "CSD18540Q5BT"
 			(at 181.61 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -1751,7 +1751,7 @@
 				)
 			)
 		)
-		(property "MPN" "CSD18540Q5B"
+		(property "MPN" "CSD18540Q5BT"
 			(at 181.61 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -1947,7 +1947,7 @@
 				)
 			)
 		)
-		(property "MPN" "CSD18540Q5B"
+		(property "MPN" "CSD18540Q5BT"
 			(at 97.79 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -2063,7 +2063,7 @@
 				)
 			)
 		)
-		(property "MPN" "CSD18540Q5B"
+		(property "MPN" "CSD18540Q5BT"
 			(at 96.52 57.15 0)
 			(hide yes)
 			(show_name no)
