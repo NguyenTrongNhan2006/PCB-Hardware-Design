@@ -1403,7 +1403,7 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
 #sec(1, "Vòng đời của một mã")
 #hinh("b-life")[Năm trạng thái theo cách gọi của TI #c("life"). Hãng khác dùng tên gần giống.]
 #rail[*Hết hàng* chỉ là kho của một chỗ bán đang trống; đợi hoặc sang chỗ khác là có. *Obsolete* là hãng không làm nữa. Trang tồn kho không phân biệt hai chuyện này, nên phải mở trang sản phẩm của hãng hoặc trang đóng gói ở cuối datasheet.]
-#canhbao(label: "Lỗi tìm thấy khi viết bài này")[`bom.csv` đang ghi mã thay cho U7 là `DRV8701ERGET` (cuộn nhỏ). Datasheet của TI ghi mã này *Obsolete* #c("drv", p: "trang đóng gói"). Mã chính `DRV8701ERGER` vẫn Active, nên board không bị ảnh hưởng, nhưng U7 *hiện không có mã dự phòng*. Các mã cuộn nhỏ của U1, U5, U6 và MOSFET đã kiểm tra lại, đều Active.]
+#canhbao(label: "Lỗi đã sửa khi viết bài này")[`bom.csv` từng ghi mã thay cho U7 là `DRV8701ERGET` (cuộn nhỏ), nhưng datasheet của TI ghi mã này *Obsolete* #c("drv", p: "trang đóng gói"). Mã thay giờ là `DRV8701ERGERG4`: cùng chip, cùng vỏ, cùng chữ in 8701E, vẫn Active. Ngày 01/01/2027 mã này hết hàng trên TI.com, nên nó chỉ là *dự phòng trên giấy*. Cách chắc hơn là mua dư một, hai con `DRV8701ERGER`. Các mã cuộn nhỏ của U1, U5, U6 và MOSFET đã kiểm tra lại, đều Active.]
 
 #sec(2, "Năm mức thay thế")
 #hinh("b-levels")[Từ dễ đến khó. Bốn mức đầu là những lần thay có thật trong `bom.csv`; mức 5 là một lần đã từ chối.]
@@ -1561,7 +1561,7 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
   [Danh sách linh kiện], ok, [57 dòng, khớp 88 linh kiện trên schematic],
   [Mã đặt hàng], do, [54 dòng có mã. Còn F1, R14, R hãm],
   [Tra tồn kho và giá], ok, [LCSC và bốn shop trong nước, ngày 01/01/2027. Số này đổi mỗi ngày],
-  [Mã thay thế], do, [U4, U8, D2 chưa đối chiếu datasheet. Mã thay của U7 đã ngừng sản xuất],
+  [Mã thay thế], do, [U4, U8, D2 chưa đối chiếu datasheet. Mã thay của U7 đang hết hàng trên TI.com],
   [Gán footprint], ok, [Đủ 88 linh kiện, ba loại vẽ riêng theo TI],
   [Kiểm tra footprint với linh kiện thật], no, [Chưa có linh kiện trên tay],
   [Đo lỗ giắc KF128, đế cầu chì], no, [Cần thước kẹp và hàng thật],
