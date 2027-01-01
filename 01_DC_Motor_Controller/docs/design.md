@@ -95,8 +95,8 @@ Datasheet DRV8701 hiện hành không còn bản vẽ pad giữa; mã RGE0024F s
 **Tụ gốm và DC-bias** (điện dung giảm khi có áp DC):
 
 - C6, C10: 2,2 µF/100 V X7R, đúng khuyến nghị của TI là định mức ≥ 2 lần VIN (S7, mục 8.2.2.6). C8, C9, C12 cũng đúng Bảng 8-1.
-- C21 10 µF/50 V sẽ thấp hơn 10 µF ở 24 V, nhưng C1, C2 đã cấp 660 µF trên VM.
-- Chưa có đường cong DC-bias của từng mã, nên chưa ghi được điện dung thật.
+- C21 10 µF/50 V giảm khoảng 55 % ở 24 V, còn khoảng 4,5 µF (đọc đồ thị, [S21](https://docs.rs-online.com/95c4/0900766b813d6930.pdf)). TI cần ≥ 10 µF trên VM (S1, tr. 4); phần thiếu do C1, C2 (660 µF) bù.
+- Các tụ gốm khác chưa có đường cong DC-bias.
 
 **Cuộn cảm:** LMR51606 giới hạn dòng đỉnh tối đa 1,4 A (S7, mục 6.5). L1 có Isat 1,60 A, L2 2,50 A (S16, giá trị điển hình); L1 chỉ dư 14 %.
 

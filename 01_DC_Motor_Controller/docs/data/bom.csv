@@ -10,7 +10,7 @@ C5,100nF/100V,Capacitor_SMD:C_1206_3216Metric,1,CL31B104KCFNNNE,Samsung Electro-
 "C15, C18",1nF/50V,Capacitor_SMD:C_0805_2012Metric,2,CL21B102KBCNNNC,Samsung Electro-Mechanics,https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf,LCSC C46653,"Đã đối chiếu trang LCSC: X7R, ±10%"
 C17,1uF/25V,Capacitor_SMD:C_0805_2012Metric,1,CL21B105KAFNNNE,Samsung Electro-Mechanics,https://datasheet.lcsc.com/datasheet/pdf/86683b3c59b64cf482e6f90ec31b2847.pdf,LCSC C116352,"Đã đối chiếu trang LCSC: X7R, ±10%"
 C19,1nF/50V,Capacitor_SMD:C_0603_1608Metric,1,CC0603KRX7R9BB102,YAGEO,https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf,LCSC C100040,"Đã đối chiếu trang LCSC: X7R, ±10%"
-C21,10uF/50V,Capacitor_SMD:C_1210_3225Metric,1,CL32B106KBJNNNE,Samsung Electro-Mechanics,https://datasheet.lcsc.com/datasheet/pdf/e42a32c717cc8f47823b44fed272ab10.pdf,LCSC C138687,"Đã đối chiếu trang LCSC: X7R, ±10%"
+C21,10uF/50V,Capacitor_SMD:C_1210_3225Metric,1,CL32B106KBJNNNE,Samsung Electro-Mechanics,https://docs.rs-online.com/95c4/0900766b813d6930.pdf,LCSC C138687,"Đã đối chiếu datasheet hãng: X7R, ±10 %; còn khoảng 4,5 µF ở 24 V DC"
 "C28, C29",100pF/50V,Capacitor_SMD:C_0603_1608Metric,2,CL10C101JB8NNNC,Samsung Electro-Mechanics,https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf,LCSC C14858,"Đã đối chiếu trang LCSC: C0G, ±5%"
 D1,SMBJ26CA,Diode_SMD:D_SMB,1,SMBJ26CA,Littelfuse,https://datasheet.lcsc.com/datasheet/pdf/4ab84a227fae39f9eac85241b8264ead.pdf,LCSC C83332,Đã đối chiếu trang LCSC
 D2,MBRS3100,Diode_SMD:D_SMC,1,MBRS3100T3G,onsemi,https://www.onsemi.com/pdf/datasheet/mbrs3100t3-d.pdf,LCSC C12790,"Đã đối chiếu datasheet hãng: 100 V, 3 A, vỏ SMC"
