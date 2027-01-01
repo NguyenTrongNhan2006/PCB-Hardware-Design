@@ -7993,7 +7993,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/yageo/RC0805FR-074K75L/727932"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 21.59 212.09 0)
 			(hide yes)
 			(show_name no)
@@ -8015,7 +8015,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-074K75L"
+		(property "MPN" "0805W8F4751T5E"
 			(at 21.59 212.09 0)
 			(hide yes)
 			(show_name no)
@@ -8026,7 +8026,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 21.59 212.09 0)
 			(hide yes)
 			(show_name no)
@@ -8335,7 +8335,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22.1k 1%"
+		(property "Value" "23.2k 1%"
 			(at 212.09 123.1899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8357,7 +8357,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 209.55 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -8379,7 +8379,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-0722K1L"
+		(property "MPN" "0805W8F2322T5E"
 			(at 209.55 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -8390,7 +8390,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 209.55 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -8799,7 +8799,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 271.78 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -8821,7 +8821,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-0722K1L"
+		(property "MPN" "0805W8F2212T5E"
 			(at 271.78 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -8832,7 +8832,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 271.78 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -10877,7 +10877,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "118k 1%"
+		(property "Value" "120k 1%"
 			(at 212.09 110.4899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10899,7 +10899,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/yageo/RC0805FR-07118KL/727566"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 209.55 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -10921,7 +10921,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-07118KL"
+		(property "MPN" "0805W8F1203T5E"
 			(at 209.55 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -10932,7 +10932,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 209.55 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -11292,7 +11292,7 @@
 				)
 			)
 		)
-		(property "Value" "LMR51606XDBVR"
+		(property "Value" "LMR51610XDBVR"
 			(at 223.52 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11337,7 +11337,7 @@
 				)
 			)
 		)
-		(property "MPN" "LMR51606XDBVR"
+		(property "MPN" "LMR51610XDBVR"
 			(at 223.52 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -11591,7 +11591,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "309k 1%"
+		(property "Value" "300k 1%"
 			(at 274.32 53.3399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11613,7 +11613,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 271.78 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -11635,7 +11635,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-07309KL"
+		(property "MPN" "0805W8F3003T5E"
 			(at 271.78 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -11646,7 +11646,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 271.78 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -12865,7 +12865,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/b4990d306adae1aff4b5e62ea77b1ba9.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/085ef470ab12b317fb60d0a98b9c43d8.pdf"
 			(at 106.68 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -12887,7 +12887,7 @@
 				)
 			)
 		)
-		(property "MPN" "EEUFR1J331"
+		(property "MPN" "UPW1J331MHD"
 			(at 106.68 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -12898,7 +12898,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic"
+		(property "Manufacturer" "Nichicon"
 			(at 106.68 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -12969,7 +12969,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/b4990d306adae1aff4b5e62ea77b1ba9.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/085ef470ab12b317fb60d0a98b9c43d8.pdf"
 			(at 87.63 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -12991,7 +12991,7 @@
 				)
 			)
 		)
-		(property "MPN" "EEUFR1J331"
+		(property "MPN" "UPW1J331MHD"
 			(at 87.63 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -13002,7 +13002,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic"
+		(property "Manufacturer" "Nichicon"
 			(at 87.63 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -13594,7 +13594,7 @@
 				)
 			)
 		)
-		(property "Value" "LMR51606XDBVR"
+		(property "Value" "LMR51610XDBVR"
 			(at 161.29 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13639,7 +13639,7 @@
 				)
 			)
 		)
-		(property "MPN" "LMR51606XDBVR"
+		(property "MPN" "LMR51610XDBVR"
 			(at 161.29 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -14423,7 +14423,7 @@
 				)
 			)
 		)
-		(property "Value" "68uH"
+		(property "Value" "47uH"
 			(at 257.81 46.99 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14466,7 +14466,7 @@
 				)
 			)
 		)
-		(property "MPN" "SRN6045TA-680M"
+		(property "MPN" "SRN6045TA-470M"
 			(at 257.81 41.91 0)
 			(hide yes)
 			(show_name no)
