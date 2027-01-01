@@ -21,6 +21,7 @@ Board cầu H điều khiển động cơ DC chổi than: đảo chiều, chỉn
 - [Động cơ DC: các chế độ chạy và thông số cần biết](docs/dc_motor_basics.md)
 - [Thiết kế: linh kiện, các sheet KiCad, quy tắc đi PCB](docs/design.md)
 - [Board mẫu: schematic, layout, ảnh](reference/README.md)
+- [Báo cáo PDF: từ ý tưởng, lý thuyết đến schematic](docs/report/DC_Motor_Controller_P1_P2.pdf)
 
 **Prototype 12 V:** dùng Pololu #4885 làm motor tham chiếu cho mô hình cửa gió. Xem [danh sách linh kiện demo](docs/design.md#linh-kiện-cho-prototype-12-v). Bảng công suất trên là baseline dùng maxon RE 40; hình là bản 24 V.
 
