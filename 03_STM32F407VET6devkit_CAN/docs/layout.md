@@ -41,7 +41,7 @@ Thạch anh có vùng cấm riêng, viết thành luật DRC:
 
 ![Tám điểm theo thứ tự](images/b_review.png)
 
-**C4 nằm dưới module ST-LINK.** DRC không thấy vì footprint U10 không có courtyard (đường bao chiếm chỗ). Với A56: để trống C4 khi lắp.
+**C4 nằm dưới module ST-LINK.** DRC không thấy vì footprint U10 không có courtyard (đường bao chiếm chỗ). ST cấm đặt linh kiện dưới module và trong vành 3 mm quanh nó ([UM2502](https://www.st.com/resource/en/user_manual/um2502-stlinkv3mods-and-stlinkv3mini-debuggerprogrammer-tiny-probes-for-stm32-microcontrollers-stmicroelectronics.pdf) trang 28). Với A56: để trống C4 khi lắp.
 
 ![C4 dưới U10](images/b_c4.png)
 

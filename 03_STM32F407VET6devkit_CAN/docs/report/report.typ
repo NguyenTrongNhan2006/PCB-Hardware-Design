@@ -1,6 +1,4 @@
 #import "style.typ": *
-// ESR của thạch anh: cập nhật khi mở được datasheet hãng ECS
-#let esr-note = [Chưa đọc được ESR của mã thạch anh này từ trang hãng, nên *phải tra trước khi đặt mua*.]
 #show: report
 #cover()
 #show: inner
@@ -97,7 +95,7 @@ Board *chưa được làm ra*, nên chưa có con số nào đo bằng đồng 
 #rail[
   Bên trong U1 có hàng triệu khóa đóng cắt theo nhịp 168 MHz. Mỗi nhịp là một ngụm dòng rất ngắn. Dây từ LDO tới chip có điện cảm, và điện cảm cản mọi thay đổi nhanh. LDO cũng không phản ứng kịp trong vài nano giây.
 
-  Vì thế mỗi chân nguồn có một tụ nhỏ bên cạnh, thường là 100 nF. Nó cấp ngụm dòng đó rồi từ từ nạp lại. Tụ kiểu này gọi là *tụ decoupling*.
+  Vì thế mỗi chân nguồn có một tụ nhỏ bên cạnh, thường là 100 nF. Nó cấp ngụm dòng đó rồi từ từ nạp lại. Tụ kiểu này gọi là *tụ decoupling*. Công thức của ST: mỗi chân VDD một tụ 100 nF, cả chip thêm một tụ 4,7 tới 10 µF #c("an4488", p: "tr. 9"), đặt sát chân hoặc ngay mặt sau bên dưới chân #c("an4488", p: "tr. 37").
 ]
 #hinh("t-dec")[Cùng một con tụ, đặt xa và đặt gần. Hình minh họa, không theo tỉ lệ.]
 #muc("Vì sao khoảng cách quan trọng hơn giá trị")
@@ -121,7 +119,7 @@ Board *chưa được làm ra*, nên chưa có con số nào đo bằng đồng 
 
 #sec(4, "VDDA và VREF+: cây thước của ADC")
 #rail[
-  ADC đo bằng cách so điện áp vào với VREF+. Nếu VREF+ gợn 1 % thì mọi số đo lệch 1 %, dù cảm biến hoàn hảo. Vì vậy VDDA và VREF+ cần nguồn sạch hơn các chân số. Datasheet khuyên đặt 1 µF song song 10 nF sát hai chân này #c("stm", p: "tr. 122").
+  ADC đo bằng cách so điện áp vào với VREF+. Nếu VREF+ gợn 1 % thì mọi số đo lệch 1 %, dù cảm biến hoàn hảo. Vì vậy VDDA và VREF+ cần nguồn sạch hơn các chân số. Datasheet khuyên đặt 1 µF song song 10 nF sát hai chân này #c("stm", p: "tr. 122"). Tài liệu hướng dẫn phần cứng thì ghi 1 µF với 100 nF #c("an4488", p: "tr. 9"). Điểm chung là *phải có 1 µF*.
 
   Nhiều board còn đặt một *ferrite bead* giữa 3,3 V và VDDA. Nó gần như trong suốt với DC nhưng cản nhiễu cao tần. Board này nối thẳng, chấp nhận được vì hai kênh ADC chỉ đọc biến trở.
 ]
@@ -151,20 +149,20 @@ Board *chưa được làm ra*, nên chưa có con số nào đo bằng đồng 
 
 #sec(2, "Chọn hai con tụ")
 #rail[
-  Nhà sản xuất chỉnh thạch anh để nó rung đúng tần số khi nhìn thấy một điện dung nhất định, gọi là *tụ tải* $C_L$. Thạch anh của board có $C_L$ = 12 pF #c("ecs"). Từ hai đầu thạch anh nhìn ra, hai nhánh tụ mắc nối tiếp qua GND:
+  Nhà sản xuất chỉnh thạch anh để nó rung đúng tần số khi nhìn thấy một điện dung nhất định, gọi là *tụ tải* $C_L$. Thạch anh của board có $C_L$ = 12 pF, chính là số 12 trong mã ECS-80-*12*-30 #c("ecs", p: "tr. 1"). Từ hai đầu thạch anh nhìn ra, hai nhánh tụ mắc nối tiếp qua GND:
   $ C_L = (C_1 times C_2) / (C_1 + C_2) $
   Mỗi nhánh gồm tụ trên board, điện dung chân IC và điện dung dây đồng. Với Y1: 16 + 5 + 1,4 = 22,4 pF và 16 + 5 + 2,8 = 23,8 pF, ra *11,5 pF*. Gần đúng 12.
 ]
 #bang((1fr, auto, auto, 1.4fr), ("Thạch anh", "Tụ", "Tụ tải tính được", "Nhận xét"),
   [Y1, cho STM32], [C19, C20 = 16 pF], [11,5 pF], [Khớp 12 pF],
   [Y2, cho MCP2515], [C38, C39 = 22 pF], [15,2 pF], [Dư 3 pF. Chạy chậm đi cỡ vài chục phần triệu, CAN không để ý])
-#rail[Con số 5 pF cho mỗi chân IC là *giả thiết*. Điện dung dây tính từ chiều dài đường đồng thật. Muốn Y2 cũng khớp thì đổi C38, C39 thành 15 hoặc 16 pF, tiện thể BOM bớt được một mã.]
+#rail[Con số 5 pF cho mỗi chân IC là *giả thiết*. 22 pF của Y2 đúng bằng giá trị Microchip đã thử với một thạch anh 8 MHz #c("mcp", p: "tr. 56"), nhưng họ dặn phải chỉnh lại theo thạch anh mình dùng. Điện dung dây tính từ chiều dài đường đồng thật. Muốn Y2 cũng khớp thì đổi C38, C39 thành 15 hoặc 16 pF, tiện thể BOM bớt được một mã.]
 
 #sec(3, "Chip có đẩy nổi thạch anh không")
 #rail[
-  Thạch anh có điện trở nội (ESR). ESR càng lớn thì càng khó đẩy. Bộ khuếch đại trong STM32F407 có độ mạnh $g_m$ = 5 mA/V #c("stm", p: "tr. 86"). ST khuyên lấy dư ít nhất 5 lần #c("an2867"). Mức cần thiết là:
+  Thạch anh có điện trở nội (ESR). ESR càng lớn thì càng khó đẩy. Bộ khuếch đại trong STM32F407 có độ mạnh $g_m$ = 5 mA/V #c("stm", p: "tr. 86"). ST khuyên lấy dư ít nhất 5 lần #c("an2867", p: "tr. 13, 14"). Mức cần thiết là:
   $ g_"cần" = 4 times "ESR" times (2 pi f)^2 times (C_0 + C_L)^2 $
-  Với f = 8 MHz, $C_L$ = 11,5 pF và giả thiết $C_0$ = 7 pF, điều kiện dư 5 lần tương đương *ESR dưới khoảng 290 Ω*. #esr-note
+  Hãng ECS ghi ở 8 MHz: ESR tối đa 100 Ω, $C_0$ tối đa 5 pF #c("ecs", p: "tr. 1"). Lấy $C_L$ = 11,5 pF thì $g_"cần"$ = *0,28 mA/V*. Chip có 5 mA/V, tức *dư 18 lần*. Theo tính toán, Y1 khởi động thoải mái kể cả với con thạch anh kém nhất mà hãng cho phép.
 ]
 
 #sec(4, "Cây clock: nhân lên rồi chia ra")
@@ -184,7 +182,7 @@ Board *chưa được làm ra*, nên chưa có con số nào đo bằng đồng 
 ]
 #hinh("t-usb", width: 88%)[Chân CC quyết định có điện hay không. Board có R26 và R27, mỗi chân CC một con.]
 #canhbao(label: "Lỗi kinh điển của board USB-C")[Quên hai điện trở này thì board vẫn chạy với cáp *A sang C*, vì đầu A luôn có 5 V. Tới khi cắm cáp *C sang C* thì im lặng hoàn toàn. Nối chung CC1 với CC2 vào một con 5,1 kΩ cũng là lỗi, một số cáp sẽ không nhận. Board này làm đúng: hai chân, hai điện trở riêng.]
-#rail[J5 là loại *chỉ có nguồn*, sáu chân, không có dây dữ liệu. Muốn nạp chương trình thì dùng cổng USB của ST-LINK U10.]
+#rail[J5 là loại *chỉ có nguồn*, sáu chân, không có dây dữ liệu. Chân VBUS của nó chịu được 3 A #c("gct", p: "mục 4.1"), dư xa so với cầu chì F1. Muốn nạp chương trình thì dùng cổng USB của ST-LINK U10.]
 
 #sec(2, "Sáu đường nguồn, một GND")
 #hinh("t-rails", width: 88%)[Ai nuôi ai. Số dòng tối đa theo datasheet từng LDO #c("ap", p: "tr. 1") #c("tlv", p: "tr. 1") #c("xc").]
@@ -217,7 +215,7 @@ Board *chưa được làm ra*, nên chưa có con số nào đo bằng đồng 
 #bang((1.5fr, auto, 1.5fr), ("Tải trên 3,3 V", "Dòng", "Lấy từ đâu"),
   [STM32 ở 168 MHz, bật hết ngoại vi], [93 mA], [#c("stm", p: "tr. 71")],
   [U4 khi đẩy bus], [50 mA], [17 mA cho chip #c("hvd", p: "tr. 7"), 33 mA chạy qua 60 Ω],
-  [Flash khi ghi], [25 mA], [#c("w25")],
+  [Flash khi ghi], [25 mA], [#c("w25", p: "tr. 62")],
   [Sáu LED, cảm biến, điện trở kéo], [12 mA], [Tính],
   [*Cộng*], [*180 mA*], [Cùng lúc, gần như không bao giờ xảy ra])
 #rail[
@@ -232,7 +230,7 @@ Board *chưa được làm ra*, nên chưa có con số nào đo bằng đồng 
   *SDA* chở dữ liệu, *SCL* đánh nhịp. STM32 là chủ bus: nó gọi địa chỉ, con chip nào đúng địa chỉ thì trả lời. Hai con chip trùng địa chỉ thì cùng trả lời một lúc và dữ liệu hỏng. Vì vậy chân chọn địa chỉ phải nối hẳn vào GND hoặc 3,3 V, không được thả nổi.
 ]
 #bang((auto, auto, 1.3fr, auto), ("Chip", "Địa chỉ", "Chân quyết định, trên board này", "Nếu nối ngược lại"),
-  [U2 BMP280], [`0x76`], [SDO nối GND; CSB nối 3,3 V để chọn I²C #c("bmp")], [`0x77`],
+  [U2 BMP280], [`0x76`], [SDO nối GND; CSB nối 3,3 V để chọn I²C #c("bmp", p: "tr. 28")], [`0x77`],
   [U3 TMP102], [`0x48`], [ADD0 nối GND #c("tmp", p: "tr. 11")], [`0x49`],
   [U14 DS3231], [`0x68`], [Cố định trong chip #c("ds3")], [])
 
@@ -274,7 +272,7 @@ Board *chưa được làm ra*, nên chưa có con số nào đo bằng đồng 
 
 #sec(2, "Hai thiết bị, hai tốc độ")
 #rail[
-  SPI1 lấy nhịp 84 MHz rồi chia cho 2, 4, 8, 16… OLED nhận tối đa 10 MHz #c("ssd"). Chia 8 ra 10,5 MHz, *vượt một chút*. Chia 16 ra 5,25 MHz, an toàn. Flash thì nhanh hơn nhiều #c("w25"), có thể để chia 4 (21 MHz). Firmware đổi bộ chia mỗi khi đổi thiết bị.
+  SPI1 lấy nhịp 84 MHz rồi chia cho 2, 4, 8, 16… OLED nhận tối đa 10 MHz #c("ssd"). Chia 8 ra 10,5 MHz, *vượt một chút*. Chia 16 ra 5,25 MHz, an toàn. Flash thì nhanh hơn nhiều, lệnh đọc thường cũng chịu được 50 MHz #c("w25", p: "tr. 60"), có thể để chia 4 (21 MHz). Firmware đổi bộ chia mỗi khi đổi thiết bị.
 ]
 #canhbao[Hai CS không bao giờ được cùng ở mức 0. Lúc STM32 vừa bật, các chân chưa được cấu hình và thả nổi. Vì vậy `OLED_CS` có R10 và `FLASH_CS` có R25 kéo lên 3,3 V, để cả hai thiết bị đều "bịt tai" cho tới khi chương trình chạy.]
 
@@ -290,7 +288,7 @@ Board *chưa được làm ra*, nên chưa có con số nào đo bằng đồng 
 #rail[
   Hai bên phải thống nhất hai điều: lúc nghỉ SCK nằm ở mức nào (*CPOL*), và bit được đọc ở sườn thứ nhất hay thứ hai (*CPHA*). Ghép lại thành bốn mode, đánh số 0 tới 3.
 
-  OLED và Flash trên board đều đọc dữ liệu ở *sườn lên* #c("ssd") #c("w25"), nên chạy được với mode 0 hoặc mode 3. Chọn một mode cho cả hai thì firmware chỉ cần đổi tốc độ, khỏi đổi mode.
+  OLED và Flash trên board đều đọc dữ liệu ở *sườn lên* #c("ssd") #c("w25", p: "tr. 12"), nên chạy được với mode 0 hoặc mode 3. Chọn một mode cho cả hai thì firmware chỉ cần đổi tốc độ, khỏi đổi mode.
 ]
 #bang((auto, auto, auto, 1.5fr), ("Mode", "CPOL", "CPHA", "OLED và Flash trên board"),
   [*0*], [0], [0], [*Được.* Nên chọn, vì là mặc định của đa số thư viện],
@@ -367,7 +365,7 @@ Board *chưa được làm ra*, nên chưa có con số nào đo bằng đồng 
   [Điểm đọc], [11 / 14 = 78,6 %], [6 / 8 = 75 %],
   [Trong phần mềm], [Prescaler 6, BS1 10, BS2 3, SJW 1], [Linux tự tính khi khai `oscillator=8000000`])
 #canhbao(label: "Board này không chạy được 1 Mbps")[
-MCP2515 luôn chia thạch anh cho ít nhất 2. Y2 8 MHz cho lát ngắn nhất 250 ns. Ở 1 Mbps một bit dài 1 µs, chỉ còn *4 lát*. Một bit hợp lệ của MCP2515 cần tối thiểu *5 lát* #c("mcp"). Vậy trần thực tế của node Pi là *500 kbps*. \
+MCP2515 luôn chia thạch anh cho ít nhất 2. Y2 8 MHz cho lát ngắn nhất 250 ns. Ở 1 Mbps một bit dài 1 µs, chỉ còn *4 lát*. Một bit hợp lệ của MCP2515 cần tối thiểu *5 lát*: đoạn đồng bộ 1, truyền 1, pha một 1, pha hai 2 #c("mcp", p: "tr. 40"). Vậy trần thực tế của node Pi là *500 kbps*. \
 Muốn 1 Mbps thì đổi Y2 thành 16 MHz và khai lại `oscillator=16000000`. Footprint giữ nguyên.]
 #rail[500 kbps là tốc độ phổ biến của mạng CAN chính trên ô tô, nên giới hạn này không làm hỏng mục đích của board. Nhưng phải biết để khỏi mất một buổi tối đi tìm lỗi.]
 
@@ -459,7 +457,7 @@ Muốn 1 Mbps thì đổi Y2 thành 16 MHz và khai lại `oscillator=16000000`.
   [#sch("root", 229, 23, 331, 120, marks: ((239, 62.3, "1"), (266, 45.7, "2"), (244.5, 74.3, "3"), (241, 78.8, "4"), (239, 84.5, "5"), (247.5, 92.8, "6"), (312, 32.5, "7"))) #cap[Nửa trên của U1.]],
   [#sch("root", 229, 160, 331, 222, marks: ((231.8, 193, "8"), (241.5, 202, "9"), (283, 212, "10"))) #cap[Nửa dưới của U1.]
   #rail[Chân không dùng có dấu *X* (no connect) để ERC biết là cố ý. Trong firmware nên đặt chúng về chế độ analog: tốn ít điện nhất và không thả nổi.]])
-#chu(cols: 2, [*C36* ở chân VBAT. VBAT nối 3,3 V vì giờ do U14 giữ], [*VDD* sáu chân nối chung, *VDDA* chân 22], [*NRST*: nút SW1, C3, J2 và U9 cùng vào đây], [*BOOT0*: R1 kéo xuống], [*VREF+*: nối 3,3 V, thước đo của ADC], [*HSE_IN, HSE_OUT*: ra Y1], [*J2*: cổng nạp SWD ngoài, 5 chân], [*C1* 2,2 µF cho VCAP_1], [*C2* 2,2 µF cho VCAP_2], [*VSS, VSSA*: xuống GND])
+#chu(cols: 2, [*C36* ở chân VBAT. Board không nuôi VBAT bằng pin (giờ do U14 giữ), nên nối vào 3,3 V kèm 100 nF đúng như ST khuyên #c("an4488", p: "tr. 9")], [*VDD* sáu chân nối chung, *VDDA* chân 22], [*NRST*: nút SW1, C3, J2 và U9 cùng vào đây], [*BOOT0*: R1 kéo xuống], [*VREF+*: nối 3,3 V, thước đo của ADC], [*HSE_IN, HSE_OUT*: ra Y1], [*J2*: cổng nạp SWD ngoài, 5 chân], [*C1* 2,2 µF cho VCAP_1], [*C2* 2,2 µF cho VCAP_2], [*VSS, VSSA*: xuống GND])
 
 #sec(2, "Reset, boot, thạch anh và tụ", sub: "khung 5 và 6")
 #block(breakable: false, grid(columns: (1fr, 1fr), column-gutter: 10pt,
@@ -541,7 +539,7 @@ sudo ip link set can0 up type can bitrate 500000
 
     #num(3) *C41* vẽ cho U13.
 
-    4 MB chứa được bao nhiêu? Mỗi bản ghi 32 byte, mỗi giây một bản: *36 giờ*. Flash chỉ xóa được theo cụm 4 KB và mỗi cụm chịu khoảng 100 000 lần xóa #c("w25"), nên hãy ghi xoay vòng cả chip thay vì ghi đè một chỗ.
+    4 MB chứa được bao nhiêu? Mỗi bản ghi 32 byte, mỗi giây một bản: *36 giờ*. Flash chỉ xóa được theo cụm 4 KB và mỗi cụm chịu ít nhất 100 000 lần xóa #c("w25", p: "tr. 5"), nên hãy ghi xoay vòng cả chip thay vì ghi đè một chỗ.
   ]])
 
 // ---------------------------------------------------------------- 02.6
@@ -588,7 +586,11 @@ sudo ip link set can0 up type can bitrate 500000
 #lesson("02.7", "Nạp, gỡ lỗi và những điều cần biết", "Khung 3, và bảy điểm dễ nhầm khi mở lại board này sau vài tháng", th: "p2")
 #sec(1, "Một công tắc cho hai bộ nạp", sub: "khung 3")
 #cat("root", 38, 84, 219, 158, marks: ((73.5, 123, "1"), (137.2, 133.5, "2"), (193, 147.5, "3"), (98, 95.3, "4"), (168, 109.5, "5"), (183, 131, "6"), (122, 114, "7")))[Mạch nạp và debug.]
-#chu([*U10* STLINK-V3MODS: bộ nạp thu nhỏ của ST #c("stl")], [*U9* TMUX1574: bốn công tắc, chung chân chọn SEL và chân cho phép EN], [*Q1A*: transistor đảo mức. Nửa còn lại Q1B không dùng nên nối tắt], [*R17* 47 kΩ: lấy 5 V của ST-LINK đưa vào cực B], [*R18* 100 kΩ: giữ Q1 tắt khi ST-LINK không có điện], [*R16* 10 kΩ: kéo EN lên, tức mặc định công tắc hở], [Kênh S4 đưa 3,3 V của board về `T_VCC`, để ST-LINK biết điện áp của chip cần nạp])
+#chu([*U10* STLINK-V3MODS: bộ nạp thu nhỏ của ST #c("stl", p: "tr. 19, 20")], [*U9* TMUX1574: bốn công tắc, chung chân chọn SEL và chân cho phép EN], [*Q1A*: transistor đảo mức. Nửa còn lại Q1B không dùng nên nối tắt], [*R17* 47 kΩ: lấy 5 V của ST-LINK đưa vào cực B], [*R18* 100 kΩ: giữ Q1 tắt khi ST-LINK không có điện], [*R16* 10 kΩ: kéo EN lên, tức mặc định công tắc hở], [Kênh S4 đưa 3,3 V của board về `T_VCC`, để ST-LINK biết điện áp của chip cần nạp])
+#muc("Vì sao phải có công tắc này")
+#rail[
+  Khi chưa cắm USB của ST-LINK, các chân ra của nó ở trạng thái *không đoán trước được*. ST yêu cầu board phải có mạch cách ly mọi tín hiệu trong trường hợp đó #c("stl", p: "tr. 10"). U9 và Q1 chính là mạch ấy: ST-LINK mất điện thì công tắc tự hở.
+]
 #muc("Q1 có dẫn đủ mạnh không")
 #rail[
   Dòng vào cực B: (5 − 0,7) / 47 kΩ − 0,7 / 100 kΩ ≈ *84 µA*. Dòng cực C cần có: 3,3 / 10 kΩ = *0,33 mA*. Transistor chỉ cần khuếch đại 4 lần, trong khi BC847B có khoảng 150 tới 200 lần #c("bc", p: "tr. 2"). Nó dẫn bão hòa hoàn toàn, EN xuống sát 0.
@@ -692,13 +694,15 @@ sudo ip link set can0 up type can bitrate 500000
 #sec(4, "Một chỗ va thật: C4 dưới ST-LINK")
 #hinh("b-c4")[Tụ C4 nằm trọn trong vùng của module U10, cùng mặt board.]
 #rail[
-  Module ST-LINK hàn sát mặt board bằng chân ở hai mép, đáy phẳng. C4 lại đứng ngay bên dưới nó. Hai vật không thể cùng ở một chỗ: module sẽ vênh lên và một phần chân không chạm pad. Mô hình 3D của chính board cũng cho thấy thân C4 đâm vào đáy module.
+  Module ST-LINK hàn áp mặt xuống board bằng chân ở hai mép. C4 lại đứng ngay bên dưới nó. Hai vật không thể cùng ở một chỗ: module sẽ vênh lên và một phần chân không chạm pad. Mô hình 3D của chính board cũng cho thấy thân C4 đâm vào đáy module.
+
+  *ST cấm thẳng điều này.* Hình land pattern của hãng ghi "không đặt linh kiện" trên toàn bộ vùng dưới module *và vành rộng ít nhất 3 mm quanh nó* #c("stl", p: "tr. 28"). Đo trên A56: một con nằm dưới (C4), sáu con nằm trong vành: R2, R3 (1,05 mm), C36 (1,2), U4 (1,65), U12 (1,95) và U5 (2,6 mm). Sáu con này không va vào module, chỉ làm khó lúc hàn và sửa.
 
   *Vì sao DRC báo 0 lỗi?* DRC tìm va chạm bằng cách so courtyard. Footprint U10 *không có courtyard*, và phép kiểm tra "thiếu courtyard" thì đang tắt (bài 03.9). Hai điều kiện cộng lại thành một điểm mù.
 ]
 #canhbao(label: "Xử lý")[
 *Với A56:* khi lắp, *để trống C4*. U3 vẫn còn C21 cách 4 mm, đủ cho một cảm biến dùng chừng 10 µA. \
-*Ở bản sau:* dời C4 sang mặt sau, ngay cạnh U3, và vẽ courtyard cho footprint U10.]
+*Ở bản sau:* dời C4 sang mặt sau, ngay cạnh U3, và vẽ courtyard cho footprint U10 rộng thêm 3 mm mỗi phía. Từ đó DRC canh giùm.]
 
 #sec(5, "Thao tác KiCad cho board hai mặt")
 #bang((auto, 1.3fr, 1.4fr), ("Phím", "Việc", "Dùng khi"),
@@ -745,7 +749,7 @@ sudo ip link set can0 up type can bitrate 500000
 #lesson("03.4", "Thạch anh", "Tín hiệu yếu nhất trên board, và cách giữ cho nó yên tĩnh", th: "p3")
 #sec(1, "Ba quy tắc")
 #rail[
-  Dòng chạy qua thạch anh rất nhỏ. Dây dài thì vừa bắt nhiễu, vừa thêm điện dung làm lệch tần số. Hướng dẫn của ST gói lại thành ba ý #c("an2867"): *gần*, *ngắn*, và *có GND bao quanh*.
+  Dòng chạy qua thạch anh rất nhỏ. Dây dài thì vừa bắt nhiễu, vừa thêm điện dung làm lệch tần số. Hướng dẫn của ST gói lại thành ba ý #c("an2867", p: "tr. 45"): *gần*, *ngắn*, và *có GND bao quanh*.
 ]
 #buoc([*Gần.* Thạch anh đứng sát hai chân OSC, hai tụ tải đứng sát thạch anh.], [*Không ai đi ngang.* Không dây số nào chạy dưới hoặc cạnh thạch anh.], [*GND bên dưới.* Hai tụ tải nối GND thật ngắn xuống mặt phẳng.])
 #sec(2, "Trên A56")
@@ -756,7 +760,7 @@ sudo ip link set can0 up type can bitrate 500000
   [Yên tĩnh], [Vùng cấm quanh cả hai con, có luật DRC canh], [Bốn dây đi song song cách nhau vài phần mười mm],
   [GND bên dưới], [Mặt sau có GND đổ quanh], [Lớp liền kề là In2, đã bị dây tín hiệu xẻ])
 #rail[
-  Board này có chạy không? Ở 8 MHz, bước sóng là hàng chục mét nên 26 mm vẫn là ngắn. Điện dung dây đã tính vào $C_L$ ở bài 01.3 và vẫn hợp lý. Rủi ro thật là *nhiễu chéo* giữa hai thạch anh, và khởi động khó hơn. Vì vậy hãy đo HSE đầu tiên khi có board.
+  Board này có chạy không? Ở 8 MHz, bước sóng là hàng chục mét nên 26 mm vẫn là ngắn. Điện dung dây đã tính vào $C_L$ ở bài 01.3 và vẫn hợp lý. Bộ khuếch đại cũng còn dư 18 lần. Rủi ro thật là *nhiễu chéo* giữa hai thạch anh. Vì vậy hãy đo HSE đầu tiên khi có board.
 ]
 #sec(3, "Tự tạo một vùng cấm")
 #buoc(
@@ -940,10 +944,10 @@ kicad-cli sch erc --severity-all STM32F407_DEVKIT.kicad_sch
 #sec(2, "Nên sửa ở bản sau")
 #hinh("b-review")[Tám điểm, xếp theo mức đáng làm. Đỏ nên sửa trước.]
 #bang((18pt, 1.1fr, 1.6fr, auto), ("", "Điểm", "Nếu cứ để vậy", "Công sửa"),
-  [1], [C4 dưới module U10], [Module vênh, hở chân hàn], [Dời C4; A56 thì bỏ trống],
+  [1], [C4 dưới module U10], [Module vênh, hở chân hàn], [Dời C4, chừa vành 3 mm; A56 thì bỏ trống C4],
   [2], [Tụ của U11, U12, U14], [Nhiễu nguồn trên node Pi, lỗi CAN lác đác khó tìm], [Dời 3 tụ],
   [3], [Dây MAP_ADC 84 mm], [Số đo MAP nhiễu hơn IAT], [Dời C23],
-  [4], [Dây thạch anh dài], [Có thể khởi động chậm, nhạy nhiễu], [Dời Y1, Y2],
+  [4], [Dây thạch anh dài], [Nhạy nhiễu, trái khuyến cáo đặt sát của ST], [Dời Y1, Y2],
   [5], [Y2 8 MHz], [Kẹt ở 500 kbps], [Đổi mã linh kiện],
   [6], [5 V không có TVS], [Cắm nóng bằng cáp dài có thể tạo xung], [Thêm 1 linh kiện],
   [7], [VDDA thiếu 1 µF], [ADC kém ổn định vài bậc], [Dời C17],
@@ -986,18 +990,18 @@ kicad-cli sch erc --severity-all STM32F407_DEVKIT.kicad_sch
 #lesson("A", "Nguồn tham khảo", "Tài liệu đã dùng, kèm trang và đường dẫn", th: "back")
 #muc("Vi điều khiển và clock")
 #nguon("stm", "STM32F405xx / STM32F407xx datasheet", "STMicroelectronics", "DocID 022152 rev. 2, bản PDF lưu trong kho mcauser/BLACK_F407VE", "https://github.com/mcauser/BLACK_F407VE/blob/master/docs/STM32F407VET6_datasheet.pdf")
-#nguon("an2867", "AN2867, Oscillator design guide for STM8 and STM32", "STMicroelectronics", "", "https://www.st.com/resource/en/application_note/an2867-oscillator-design-guide-for-stm8afals-stm32-mcus-and-mpus-stmicroelectronics.pdf", note: gt)
-#nguon("an4488", "AN4488, Getting started with STM32F4xxxx hardware development", "STMicroelectronics", "", "https://www.st.com/resource/en/application_note/an4488-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf", note: gt)
-#nguon("ecs", "ECX-53B, mã ECS-80-12-30-JGN-TR", "ECS Inc.", "", "https://ecsxtal.com/store/pdf/ecx-53b.pdf", note: gt)
+#nguon("an2867", "AN2867, Oscillator design guide for STM8 and STM32", "STMicroelectronics", "AN2867 rev. 25", "https://www.st.com/resource/en/application_note/an2867-oscillator-design-guide-for-stm8afals-stm32-mcus-and-mpus-stmicroelectronics.pdf")
+#nguon("an4488", "AN4488, Getting started with STM32F4xxxx hardware development", "STMicroelectronics", "AN4488 rev. 7", "https://www.st.com/resource/en/application_note/an4488-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf")
+#nguon("ecs", "ECX-53 SMD Crystal, mã ECS-80-12-30-JGN-TR", "ECS Inc", "Rev. 2017", "https://ecsxtal.com/store/pdf/ECX-53.pdf")
 #muc("CAN")
 #nguon("hvd", "SN65HVD230, 3.3-V CAN Bus Transceivers", "Texas Instruments", "SLOS346O", ti("ds/symlink/sn65hvd230.pdf"))
 #nguon("slla", "Controller Area Network Physical Layer Requirements", "Texas Instruments", "SLLA270", ti("an/slla270/slla270.pdf"))
 #nguon("sloa", "Introduction to the Controller Area Network", "Texas Instruments", "SLOA101", ti("an/sloa101b/sloa101b.pdf"))
-#nguon("mcp", "MCP2515, Stand-Alone CAN Controller with SPI", "Microchip", "", "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Stand-Alone-CAN-Controller-with-SPI-20001801J.pdf", note: gt)
+#nguon("mcp", "MCP2515, Stand-Alone CAN Controller with SPI", "Microchip", "DS20001801J", "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Stand-Alone-CAN-Controller-with-SPI-20001801J.pdf")
 #nguon("ovl", "Raspberry Pi firmware, overlays README", "Raspberry Pi", "mục mcp2515-can0, đọc 02/01/2027", "https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README")
 #muc("Nguồn và USB")
 #nguon("slyy", "A Primer on USB Type-C and USB Power Delivery", "Texas Instruments", "SLYY109", ti("wp/slyy109b/slyy109b.pdf"))
-#nguon("gct", "USB4125, USB Type-C power only receptacle", "GCT", "", "https://gct.co/connector/usb4125", note: gt)
+#nguon("gct", "USB4125, USB Type-C power only receptacle", "GCT", "bản A3, 20/12/2024", "https://gct.co/files/specs/usb4125-spec.pdf")
 #nguon("mf", "MF-MSMF Series PTC Resettable Fuses", "Bourns", "", "https://www.bourns.com/docs/Product-Datasheets/mfmsmf.pdf")
 #nguon("ss14", "SS12 tới SS16, Schottky 1 A", "Vishay", "", "https://www.vishay.com/docs/88746/ss12.pdf", note: gt)
 #nguon("ap", "AP2112 600 mA CMOS LDO Regulator", "Diodes Incorporated", "DS39724 rev. 2-2", "https://www.diodes.com/assets/Datasheets/AP2112.pdf")
@@ -1006,17 +1010,17 @@ kicad-cli sch erc --severity-all STM32F407_DEVKIT.kicad_sch
 #muc("SPI, OLED, Flash")
 #nguon("lvc", "SN74LVC541A Octal Buffer/Driver", "Texas Instruments", "", ti("ds/symlink/sn74lvc541a.pdf"))
 #nguon("ssd", "SSD1306, 128 x 64 OLED Driver", "Solomon Systech", "", "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf", note: gt)
-#nguon("w25", "W25Q32JV, 3V 32M-bit Serial Flash", "Winbond", "", "https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/?__locale=en&partNo=W25Q32JV", note: gt)
+#nguon("w25", "W25Q32JV, 3V 32M-bit Serial Flash", "Winbond", "Revision G", "https://www.winbond.com/resource-files/w25q32jv%20revg%2003272018%20plus.pdf")
 #muc("I²C, cảm biến, đồng hồ")
 #nguon("slva", "I2C Bus Pullup Resistor Calculation", "Texas Instruments", "SLVA689", ti("an/slva689/slva689.pdf"))
 #nguon("um", "UM10204, I2C-bus specification and user manual", "NXP", "", "https://www.nxp.com/docs/en/user-guide/UM10204.pdf", note: gt)
-#nguon("bmp", "BMP280 Digital Pressure Sensor", "Bosch Sensortec", "", "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf", note: gt)
+#nguon("bmp", "BMP280 Digital Pressure Sensor", "Bosch Sensortec", "BST-BMP280-DS001-26", "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf")
 #nguon("tmp", "TMP102, Low-Power Digital Temperature Sensor", "Texas Instruments", "", ti("ds/symlink/tmp102.pdf"))
 #nguon("ds3", "DS3231, Extremely Accurate I²C-Integrated RTC/TCXO/Crystal", "Analog Devices (Maxim)", "", "https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf", note: gt)
 #muc("Nạp và gỡ lỗi")
 #nguon("tmux", "TMUX1574, 2:1 (SPDT), 4-Channel Switch", "Texas Instruments", "", ti("ds/symlink/tmux1574.pdf"))
 #nguon("bc", "BC846BDW1, BC847BDW1, BC848CDW1, Dual NPN", "onsemi", "", "https://www.onsemi.com/pdf/datasheet/bc846bdw1t1-d.pdf")
-#nguon("stl", "UM2502, STLINK-V3MODS and STLINK-V3MINI", "STMicroelectronics", "", "https://www.st.com/resource/en/user_manual/um2502-stlinkv3mods-and-stlinkv3mini-debuggerprogrammer-tiny-probes-for-stm32-microcontrollers-stmicroelectronics.pdf", note: gt)
+#nguon("stl", "UM2502, STLINK-V3MODS and STLINK-V3MINI", "STMicroelectronics", "UM2502 rev. 3", "https://www.st.com/resource/en/user_manual/um2502-stlinkv3mods-and-stlinkv3mini-debuggerprogrammer-tiny-probes-for-stm32-microcontrollers-stmicroelectronics.pdf")
 #muc("PCB và KiCad")
 #nguon("kipcb", "PCB Editor, bản 10.0", "KiCad", "trang web, đọc 02/01/2027", "https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html")
 #nguon("ipc", "Microstrip Impedance (công thức gần đúng của IPC-2141)", "IPC", "dùng trong scripts/measure.py; sai số cỡ 10 %", "https://www.ipc.org", note: "Công thức quen thuộc trong nghề, không đọc từ bản tiêu chuẩn gốc.")

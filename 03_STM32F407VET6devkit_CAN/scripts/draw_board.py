@@ -3,6 +3,7 @@ import math
 
 from kit import D, F, INK, L1, L2, L3, L4, LINE, MUTED, NET, P, R, V33, V5P, X0, X1, Y0, Y1, Board, pad, side
 from measure import route
+from shapely.geometry import box
 
 FIGS = []
 
@@ -229,12 +230,20 @@ def under():
 @fig
 def c4():
     f = R(1000, 372)
-    b = Board(f, 0, 0, 12.6, (122.3, 104.6, 156, 125.4), r=8); b.open(); b.edge("#FBFCFE"); b.pads(L1, col="#CBD5E1"); draw(b, "U10", .5, sw=.2); b.pads(L1, ["U10"], col="#EAB308"); draw(b, "C4", 1, "red", .2); b.pads(L1, ["C4"], col="#DC2626"); b.close()
-    b.t(143.4, 117.4, "U10 ST-LINK, nhìn từ trên", 15, color=P["grey"][0]); b.t(128.6, 111.8, "C4", 18, color="#DC2626"); b.t(143, 120.4, "32 chân hàn ở hai mép", 12.5, False, color=MUTED)
+    near = ("R2", "R3", "C36", "U4", "U12", "U5")  # trong vành 3 mm của UM2502 tr. 28, đo mép module tới pad gần nhất
+    b = Board(f, 0, 0, 12.4, (122.4, 98.6, 157.6, 128.2), r=8); b.open(); b.edge("#FBFCFE"); b.pads(L1, col="#CBD5E1")
+    b.geom(box(123.5, 104.7, 156.5, 125.94), "#FEF3C7", .75, "#D97706", .14, dash=".7 .45")
+    draw(b, "U10", .5, sw=.2); b.pads(L1, ["U10"], col="#EAB308")
+    for q in near:
+        draw(b, q, .85, "orange", .15)
+    draw(b, "C4", 1, "red", .2); b.pads(L1, ["C4"], col="#DC2626"); b.close()
+    b.t(143.4, 117.4, "U10 ST-LINK, nhìn từ trên", 15, color=P["grey"][0]); b.t(128.6, 111.8, "C4", 18, color="#DC2626"); b.t(143, 120.4, "khung đứt cam: vành 3 mm ST cấm đặt", 12.5, False, color="#B45309")
+    for q in near:
+        b.t(mid(q)[0], mid(q)[1] + .35, q, 11.5, color="#9A3412")
     b.dim((126.1, 113.6), (132.9, 113.6), "7 mm tới chân đầu tiên", (28, 20), "#DC2626", 13)
     f.pane(450, 0, 550, 372, "Cắt ngang, phóng to chiều cao", "red")
     f.rect(470, 250, 510, 30, "#14532D", 3); f.t(725, 270, "PCB của board", 13.5, True, "middle", "white")
-    f.raw('<g transform="rotate(5 950 246)"><rect x="500" y="186" width="455" height="56" rx="3" fill="#0B3B2A"/></g>'); f.raw('<text x="745" y="204" transform="rotate(5 745 204)" font-size="14" font-weight="700" fill="white" text-anchor="middle" font-family="Inter">module U10, đáy phẳng</text>')
+    f.raw('<g transform="rotate(5 950 246)"><rect x="500" y="186" width="455" height="56" rx="3" fill="#0B3B2A"/></g>'); f.raw('<text x="745" y="204" transform="rotate(5 745 204)" font-size="14" font-weight="700" fill="white" text-anchor="middle" font-family="Inter">module U10, đáy trơn</text>')
     f.rect(520, 208, 46, 42, "#DC2626", 3, "#7F1D1D", 1.4); f.t(543, 234, "C4", 14, True, "middle", "white")
     f.rect(640, 242, 30, 8, "#EAB308"); f.rect(900, 242, 30, 8, "#EAB308")
     f.t(655, 300, "chân bị hở", 13, True, "middle", "#DC2626"); f.raw('<path d="M655 288 V254" stroke="#DC2626" stroke-width="2"/>'); f.t(915, 300, "chân chạm pad", 13, False, "middle", MUTED)

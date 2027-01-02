@@ -10,7 +10,7 @@ Bo mạch thực hành thu thập dữ liệu cảm biến và giao tiếp CAN g
 |:---:|:---:|:---:|:---:|:---:|
 | 0 | 0 | 0 | 0 | 0 |
 
-**Tài liệu học:** [PDF 68 trang](docs/report/STM32F407_Devkit_CAN_Report.pdf) · [Lý thuyết bằng hình](docs/devkit_basics.md) · [Cách bố trí và đi dây](docs/layout.md)
+**Tài liệu học:** [PDF 69 trang](docs/report/STM32F407_Devkit_CAN_Report.pdf) · [Lý thuyết bằng hình](docs/devkit_basics.md) · [Cách bố trí và đi dây](docs/layout.md)
 
 [Báo cáo thiết kế](docs/README.md) · [Sơ đồ khối PDF](docs/pdf/Block_Diagram_A56.pdf) · [Schematic A2](docs/pdf/Schematic_A2.pdf) · [BOM Excel](bom/STM32F407_DEVKIT_BOM.xlsx)
 

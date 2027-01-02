@@ -1,6 +1,6 @@
 # Lý thuyết của board devkit
 
-Bản rút gọn bằng hình. Bản đầy đủ có nguồn từng trang: [PDF 68 trang](report/STM32F407_Devkit_CAN_Report.pdf). Kiến thức nền (linh kiện, LDO, ERC, BOM, hàn) nằm ở [báo cáo project 01](../../01_DC_Motor_Controller/docs/report/DC_Motor_Controller_Report.pdf).
+Bản rút gọn bằng hình. Bản đầy đủ có nguồn từng trang: [PDF 69 trang](report/STM32F407_Devkit_CAN_Report.pdf). Kiến thức nền (linh kiện, LDO, ERC, BOM, hàn) nằm ở [báo cáo project 01](../../01_DC_Motor_Controller/docs/report/DC_Motor_Controller_Report.pdf).
 
 ![Toàn bộ board: nửa STM32 và nửa Raspberry Pi gặp nhau ở bus CAN](images/t_sys.png)
 
