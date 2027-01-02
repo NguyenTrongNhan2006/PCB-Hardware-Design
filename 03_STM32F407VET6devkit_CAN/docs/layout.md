@@ -1,6 +1,6 @@
 # Cách bố trí và đi dây board 50 × 50 mm
 
-Mọi con số đo trên file A57 bằng `scripts/measure.py`. Bản đầy đủ: phần 03 của [PDF](report/STM32F407_Devkit_CAN_Report.pdf).
+Mọi con số đo trên file A58 bằng `scripts/measure.py`. Bản đầy đủ: phần 03 của [PDF](report/STM32F407_Devkit_CAN_Report.pdf).
 
 ## 1. Sáu bước đặt linh kiện
 
@@ -37,15 +37,21 @@ Thạch anh có vùng cấm riêng, viết thành luật DRC:
 
 ![Dây thạch anh và vùng cấm](images/b_xtal.png)
 
-## 4. C4 dời khỏi vùng ST-LINK
+## 4. Ba tụ đã dời
 
-Ở A56, C4 nằm dưới module U10. DRC không thấy vì footprint U10 không có courtyard (đường bao chiếm chỗ). ST cấm đặt linh kiện dưới module và trong vành 3 mm quanh nó ([UM2502](https://www.st.com/resource/en/user_manual/um2502-stlinkv3mods-and-stlinkv3mini-debuggerprogrammer-tiny-probes-for-stm32-microcontrollers-stmicroelectronics.pdf) trang 28).
+**C4 (A57).** Ở A56 nó nằm dưới module U10, nơi ST cấm đặt linh kiện ([UM2502](https://www.st.com/resource/en/user_manual/um2502-stlinkv3mods-and-stlinkv3mini-debuggerprogrammer-tiny-probes-for-stm32-microcontrollers-stmicroelectronics.pdf) trang 28). DRC không thấy vì footprint U10 không có courtyard (đường bao chiếm chỗ).
 
 ![C4 dưới U10 ở bản A56](images/b_c4.png)
 
-Cạnh U3 không còn chỗ, nên A57 đặt C4 ở mặt sau, dưới chân nguồn của U4. Con transceiver này cần tụ 100 nF sát chân mà trước đó chưa có.
+Giờ C4 ở mặt sau, dưới chân nguồn U4:
 
-![Chỗ mới của C4 ở bản A57](images/b_c4fix.png)
+![Chỗ mới của C4](images/b_c4fix.png)
+
+**C40 (A58)** về dưới bụng U12, đường đồng từ 31,3 còn 5,4 mm:
+
+![Chỗ mới của C40](images/b_c40fix.png)
+
+**C37** vào chỗ cũ của C40. U11 vẫn cách tụ 11,5 mm: nó đứng sát U14 nên không còn chỗ nào gần hơn đáng kể.
 
 ## 5. Nên sửa ở bản sau
 
@@ -63,7 +69,7 @@ python3 scripts/build_report.py   # vẽ lại hình và PDF
 ```
 
 - [x] DRC, ERC, so schematic với board: 0 lỗi (KiCad 10.0.9)
-- [x] Dời C4 khỏi vùng ST-LINK (A57)
-- [ ] Dời C40, C37, C18 về U11, U12, U14
+- [x] Dời C4, C40, C37
+- [ ] Tách U11 và U14 để có chỗ cho tụ
 - [ ] Chốt 14 mã `CHECK_LCSC` trong BOM
 - [ ] Đo trên board thật

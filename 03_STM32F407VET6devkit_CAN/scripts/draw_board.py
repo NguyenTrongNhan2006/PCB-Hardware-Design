@@ -117,7 +117,7 @@ def place():
 STEPS = [("Cố định trước", "lỗ vít, cổng USB, header, nút, màn hình", ["J5", "J3", "J4", "JP1", "JP2", "SW1", "SW2", "SW3", "DS1", "U10"], ["J2", "RV1", "RV2", "BT1"]),
          ("Bộ não", "U1 xoay để chân hướng về bạn của nó", ["U1"], []),
          ("Tụ và thạch anh", "tụ nguồn, VCAP, reset, Y1", "C1 C2 C3 C5 C6 C10 C11 C12 C13 C35 C41 C42 R1".split(), "C9 C14 C19 C20 Y1".split()),
-         ("Khối CAN", "U4, U12 giữa MCU và J3; U11, Y2 ở mặt sau", "U4 U12 R4 C36 C40".split(), "U11 Y2 C38 C39 R22 C37 R19 R20".split()),
+         ("Khối CAN", "U4, U12 giữa MCU và J3; U11, Y2 ở mặt sau", "U4 U12 R4 C36".split(), "U11 Y2 C38 C39 R22 C40 R19 R20".split()),
          ("Nguồn", "F1, D1, U5 cạnh USB; U6, U8 cạnh OLED", "U5 C7 C34".split(), "F1 D1 U6 U8 C8 C24 C25 C33 R26 R27".split()),
          ("Phần còn lại", "cảm biến ở góc xa nguồn nóng, R và C cuối cùng", None, None)]
 
@@ -271,6 +271,26 @@ def c4fix():
 
 
 @fig
+def c40fix():
+    f = R(1000, 430)
+    pi = "/PI_3V3"
+    b = Board(f, 0, 0, 50, (141.6, 98.1, 150.6, 106.7), r=8); b.open(); b.edge("#FBFCFE"); b.zone(L4, op=.5)
+    b.tracks(L4, skip=("GND", pi), col="#CBD5E1"); b.pads(L4, col="#CBD5E1"); b.tracks(L1, ("/CAN_H", "/CAN_L"), "#93C5FD", op=.8)
+    b.pads(L1, ["U12"], col=lambda p: {pi: "#DC2626", "GND": "#64748B"}.get(p["net"], "#BFDBFE"), op=.6); b.tracks(L3, (pi,), "#F97316", op=.75)
+    b.tracks(L4, ("GND",), "#475569"); b.tracks(L1, (pi,), "#DC2626"); b.tracks(L4, (pi,), "#DC2626"); draw(b, "C40", .9, "green", .09); b.pads(L4, ["C40"], col=lambda p: "#DC2626" if p["net"] == pi else "#475569")
+    b.vias(nets=(pi, "GND"), ring="#111827"); b.close()
+    b.t(146.1, 103.67, "C40", 17, color="#14532D"); b.t(144.07, 99.3, "chân 3", 13, color="#991B1B"); b.t(147.9, 101.7, "dây cam: In2", 14, color="#C2410C"); b.t(144.0, 102.95, "via mới", 14, color="#B91C1C"); b.t(148.9, 104.95, "via GND có sẵn", 13.5, color="#334155"); b.t(143.1, 105.6, "U12, mặt trước", 13.5, color=P["blue"][0])
+    f.pane(470, 0, 530, 196, "Đường đồng từ tụ tới chân nguồn U12", "red")
+    for i, (n, d, c) in enumerate((("A57", 31.3, "#DC2626"), ("A58", 5.4, "#15803D"))):
+        f.t(486, 76 + i * 40, n, 15, True); f.rect(530, 60 + i * 40, d * 11, 22, c, 3); f.t(540 + d * 11, 77 + i * 40, vn(d) + " mm", 15, True, color=c)
+    f.para(486, 152, "Ước tính sụt áp mỗi lần đổi bit: khoảng 50 mV xuống 9 mV (1 nH/mm, 33 mA đổi trong 20 ns).", 14, 498, "#334155", lh=1.4)
+    f.pane(470, 212, 530, 218, "Đã kiểm sau khi dời", "blue")
+    for i, t in enumerate(("DRC 0, ERC 0, dây hở 0, lệch schematic 0", "Mô hình 3D: không có va mới", "Chỉ C37 và C40 đổi chỗ, 115 footprint còn lại giữ nguyên", "Cặp CAN_H, CAN_L không bị đụng tới", "Gỡ 14 đoạn dây và 1 via, thêm 4 đoạn và 1 via")):
+        f.raw(f'<circle cx="496" cy="{271 + i * 32}" r="6" fill="#15803D"/>'); f.t(512, 276 + i * 32, t, 15, False, color="#334155")
+    f.save("b-c40fix")
+
+
+@fig
 def decap():
     f = R(1000, 478)
     b = Board(f, 0, 0, 24.6, (129.5, 79.9, 155, 99.2), r=8); b.open(); b.edge("#FBFCFE"); b.zone(L1, op=.35)
@@ -309,19 +329,19 @@ def swap():
     b = Board(f, 0, 0, 14.9, (123, 79.4, 158.2, 114.3), r=9); b.open(); b.edge("#FBFCFE"); b.pads(L1, col="#E2E8F0"); b.pads(L4, col="#E2E8F0")
     for r in ("U1", "U2", "U3", "U4", "U9", "U11", "U12", "U13", "U14"):
         draw(b, r, .75, dash=".5 .35" if side(r) == L4 else None)
-    for r in ("C4", "C16", "C18", "C21"):
+    for r in ("C4", "C16", "C18", "C21", "C40"):
         draw(b, r, 1, "green", .2)
-    for r in ("C37", "C40", "C12"):
+    for r in ("C37", "C12"):
         draw(b, r, 1, "red", .2)
     b.close()
     for r in ("U1", "U4", "U9", "U11", "U12", "U13", "U14"):
         b.t(mid(r)[0] + (3 if r == "U1" else 0), mid(r)[1] + (5 if r == "U1" else 2.4 if r == "U14" else .5), r, 16, color=P[COL[r]][0])
     hot = lambda r: [(q["x"], q["y"]) for q in F[r]["pads"] if q["net"] != "GND"][0]  # noqa: E731
-    for r, u, n, s, o in (("C40", "U11", 18, "11,5", (16, 20)), ("C37", "U12", 3, "12,9", (-34, 22)), ("C12", "U14", 2, "7,3", (20, 20))):
+    for r, u, n, s, o in (("C37", "U11", 18, "11,5", (16, 20)), ("C12", "U14", 2, "7,3", (20, 20))):
         b.dim(hot(r), (pad(u, n)["x"], pad(u, n)["y"]), s + " mm", o, "#DC2626", 14.5); b.t(mid(r)[0], mid(r)[1] + 2.1, r, 13, color="#991B1B")
-    b.t(124.1, 104.6, "C18, C16, C21", 13, anchor="start", color="#14532D"); b.t(mid("C4")[0] + 2.4, mid("C4")[1] + .5, "C4", 13, color="#14532D"); b.t(129.4, 109.4, "U2", 13, color=P["green"][0]); b.t(127.6, 112.4, "U3", 13, color=P["green"][0])
+    b.t(124.1, 104.6, "C18, C16, C21", 13, anchor="start", color="#14532D"); b.t(mid("C4")[0] + 2.4, mid("C4")[1] + .5, "C4", 13, color="#14532D"); b.t(mid("C40")[0], mid("C40")[1] + 2.6, "C40", 13, color="#14532D"); b.t(129.4, 109.4, "U2", 13, color=P["green"][0]); b.t(127.6, 112.4, "U3", 13, color=P["green"][0])
     f.pane(545, 0, 455, 222, "Ba tụ quanh hai cảm biến dùng vài µA", "green"); f.para(561, 62, "BMP280 và TMP102 là hai con ăn ít điện nhất board, vậy mà có tới ba tụ 100 nF đứng cạnh.\nTrên schematic, C16 và C18 được vẽ trong khung MCU DECOUPLING.", 15, 424, "#334155", lh=1.45)
-    f.pane(545, 242, 455, 278, "Ba con chip thì tụ ở xa", "red"); f.para(561, 304, "U11 cách tụ 11,5 mm, U12 cách 12,9 mm, U14 cách 7,3 mm. Riêng U11 và U12 ăn nguồn PI_3V3 đi bằng dây 0,4 mm, không có mặt phẳng đỡ.\nDRC không thấy điều này: với nó, mọi tụ cùng net đều như nhau.", 15, 424, "#334155", lh=1.45)
+    f.pane(545, 242, 455, 278, "Hai con chip thì tụ vẫn ở xa", "red"); f.para(561, 304, "U11 cách tụ 11,5 mm, U14 cách 7,3 mm. Hai con đứng sát nhau, chỉ hở 0,16 mm giữa hai courtyard, mặt kia lại là U1. Không còn chỗ cho tụ nào.\nU12 và U4 đã có tụ ngay dưới bụng: C40, C4.\nDRC không thấy chuyện này: với nó, mọi tụ cùng net đều như nhau.", 15, 424, "#334155", lh=1.45)
     f.save("b-swap")
 
 
@@ -454,7 +474,7 @@ def review():
     for r in ("U1", "U11", "U12", "U14", "Y1", "Y2", "J3", "J5", "C23", "U4", "U10"):
         draw(b, r, .7, dash=".5 .35" if side(r) == L4 else None)
     b.close()
-    pts = [(143.2, 103.6, "red", "U11, U12, U14 xa tụ nguồn", "C40 về U11, C37 về U12, C18 về U14"), (166.9, 90.6, "red", "MAP_ADC vòng 84 mm", "dời C23 về sát chân 16"), (153.6, 91.6, "orange", "Dây thạch anh dài 12 tới 27 mm", "dời Y1, Y2 gần chân hơn"),
+    pts = [(140.7, 83.2, "red", "U11, U14 xa tụ nguồn", "tách hai con ra 1,3 mm, đặt tụ vào khe"), (166.9, 90.6, "red", "MAP_ADC vòng 84 mm", "dời C23 về sát chân 16"), (153.6, 91.6, "orange", "Dây thạch anh dài 12 tới 27 mm", "dời Y1, Y2 gần chân hơn"),
            (146.5, 91.6, "orange", "Y2 8 MHz giữ CAN ở 500 kbps", "muốn 1 Mbps: thạch anh 16 MHz"), (161.5, 120.8, "orange", "J5 không có diode TVS trên đường 5 V", "thêm một con TVS 5 V cạnh cổng"), (136, 97.3, "orange", "VDDA thiếu tụ 1 µF", "C17 đang ở cạnh Flash, cách 30 mm"),
            (138, 84, "grey", "U1 bị OLED che", "cần miếng kê, thử trước khi gắn"), (127, 115.3, "grey", "Footprint U10 chưa có courtyard", "vẽ thêm để DRC canh vùng này")]
     f.t(545, 18, "Việc nên làm ở bản sau, theo thứ tự", 16.5, True)

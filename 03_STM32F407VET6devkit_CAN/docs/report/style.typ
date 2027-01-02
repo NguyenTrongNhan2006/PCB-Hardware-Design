@@ -178,8 +178,8 @@
   #place(top + left, dx: 22mm, dy: 88mm, text(fill: rgb("#DDE3F5"), size: 9.8pt)[CAN hai node, I²C, SPI, USB-C, thạch anh, và cách bố trí tất cả vào 25 cm²])
   #place(top + left, dx: 22mm, dy: 100mm, box(width: 166mm, height: 92mm, radius: 6pt, fill: white, stroke: .9pt + hair, clip: true, align(center + horizon, image("pcb/iso.jpg", height: 88mm))))
   #place(top + left, dx: 0mm, dy: 203mm, pad(x: 22mm, box(width: 166mm, stack(spacing: 3.6mm,
-    card("01", "Lý thuyết mới", "chỉ những gì báo cáo 01 chưa dạy", rgb("#4338CA"), rgb("#8B5CF6"), 166mm), card("02", "Đọc schematic", "một sheet A2, 14 khung", rgb("#0F766E"), rgb("#10B981"), 166mm), card("03", "Bố trí và đi dây", "đo thẳng trên board A57 đã xong", rgb("#C2410C"), rgb("#F59E0B"), 166mm)))))
-  #place(bottom + left, dx: 22mm, dy: -11mm, text(size: 8.8pt, fill: muted)[Nguyễn Trọng Nhân  |  02/01/2027  |  Board A57, KiCad 10 \ DRC và ERC 0 lỗi. Các con số là đo trên file thiết kế, tính toán, hoặc trích datasheet. Chưa làm board thật.])
+    card("01", "Lý thuyết mới", "chỉ những gì báo cáo 01 chưa dạy", rgb("#4338CA"), rgb("#8B5CF6"), 166mm), card("02", "Đọc schematic", "một sheet A2, 14 khung", rgb("#0F766E"), rgb("#10B981"), 166mm), card("03", "Bố trí và đi dây", "đo thẳng trên board A58 đã xong", rgb("#C2410C"), rgb("#F59E0B"), 166mm)))))
+  #place(bottom + left, dx: 22mm, dy: -11mm, text(size: 8.8pt, fill: muted)[Nguyễn Trọng Nhân  |  02/01/2027  |  Board A58, KiCad 10 \ DRC và ERC 0 lỗi. Các con số là đo trên file thiết kế, tính toán, hoặc trích datasheet. Chưa làm board thật.])
 ]
 #let part(n, title, sub, th, items) = {
   let t = themes.at(th)

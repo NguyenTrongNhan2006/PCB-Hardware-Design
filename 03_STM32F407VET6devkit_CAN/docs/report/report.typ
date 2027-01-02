@@ -7,7 +7,7 @@
 #modau("Giới thiệu tài liệu", "Đọc trang này trước khi vào bài")
 
 #rail[
-Board STM32F407 DEVKIT thu dữ liệu từ cảm biến, hiện lên màn hình, ghi vào bộ nhớ và nói chuyện với Raspberry Pi qua bus CAN. Tất cả nằm trên một tấm *50 × 50 mm*, linh kiện ở cả hai mặt, bốn lớp đồng. Bản vẽ A57 đã xong và qua hết các phép kiểm tra của KiCad.
+Board STM32F407 DEVKIT thu dữ liệu từ cảm biến, hiện lên màn hình, ghi vào bộ nhớ và nói chuyện với Raspberry Pi qua bus CAN. Tất cả nằm trên một tấm *50 × 50 mm*, linh kiện ở cả hai mặt, bốn lớp đồng. Bản vẽ A58 đã xong và qua hết các phép kiểm tra của KiCad.
 
 Tài liệu này dùng chính board đó làm bài học. Nó trả lời hai câu hỏi: mỗi khối hoạt động thế nào, và làm sao xếp được chừng ấy thứ vào 25 cm².
 ]
@@ -16,7 +16,7 @@ Tài liệu này dùng chính board đó làm bài học. Nó trả lời hai c�
 #bang((auto, 1fr, 1.1fr), ("Phần", "Nội dung", "Học xong thì làm được gì"),
   [*01*], [Lý thuyết mới: hệ tối thiểu của MCU, thạch anh, USB-C, I²C, SPI, CAN, ADC, SWD], [Hiểu vì sao có từng linh kiện quanh một con STM32],
   [*02*], [Đọc schematic A2, từng khung một], [Mở một schematic lạ mà không bị ngợp],
-  [*03*], [Bố trí và đi dây, đo thẳng trên board A57], [Tự xếp và đi dây một board hai mặt có MCU LQFP-100])
+  [*03*], [Bố trí và đi dây, đo thẳng trên board A58], [Tự xếp và đi dây một board hai mặt có MCU LQFP-100])
 
 #sec(2, "Những gì đã có ở báo cáo 01 thì không lặp lại")
 #rail[
@@ -36,7 +36,7 @@ Tài liệu này dùng chính board đó làm bài học. Nó trả lời hai c�
 - Số trong ngoặc vuông như #c("hvd", p: "tr. 27") là nguồn, tra ở cuối tài liệu.
 
 #canhbao(label: "Ba loại con số trong tài liệu")[
-*Đo trên file thiết kế:* khoảng cách, chiều dài dây, diện tích đồng. Đúng với bản vẽ A57. \
+*Đo trên file thiết kế:* khoảng cách, chiều dài dây, diện tích đồng. Đúng với bản vẽ A58. \
 *Tính toán:* trở kháng, nhiệt độ, thời gian sườn. Ghi kèm giả thiết. \
 *Trích datasheet:* có số trang. \
 Board *chưa được làm ra*, nên chưa có con số nào đo bằng đồng hồ hay máy hiện sóng.]
@@ -504,7 +504,7 @@ dtoverlay=mcp2515-can0,oscillator=8000000,interrupt=25
 sudo ip link set can0 up type can bitrate 500000
 ```
 #y4(
-  cach: [Tụ C37 vẽ bên U11 nhưng trên board lại đứng gần J3; C40 vẽ bên U12 thì đứng ở góc trên. Xem bài 03.3.],
+  cach: [Tụ C40 vẽ bên U12 và nằm ngay dưới bụng nó. Tụ C37 vẽ bên U11 nhưng đứng cách 11,5 mm vì quanh U11 hết chỗ. Xem bài 03.3.],
   chay: [Pi gửi khung qua SPI cho U11, U11 đẩy nối tiếp ra U12, U12 đẩy lên bus. U4 nghe thấy, CAN1 trong STM32 kiểm CRC rồi kéo bit ACK.],
   so: [Khai sai `oscillator` thì tốc độ sai đúng tỉ lệ đó. Khai 16 MHz trong khi thạch anh 8 MHz, bus chạy 250 kbps thay vì 500 và không ai hiểu ai.])
 
@@ -616,14 +616,14 @@ sudo ip link set can0 up type can bitrate 500000
   ("03.6", "Thoát chân LQFP-100", "Dây nhỏ, via so le, thứ tự đi dây"),
   ("03.7", "Cặp CAN", "Hai dây đi cùng nhau từ J3 tới hai con chip"),
   ("03.8", "Nguồn và tín hiệu analog", "Dây to cho dòng, dây ngắn cho ADC"),
-  ("03.9", "Kiểm tra", "Từ 10 chỗ hở ở A43 tới 0 ở A57"),
+  ("03.9", "Kiểm tra", "Từ 10 chỗ hở ở A43 tới 0 ở A58"),
   ("03.10", "Nhận xét và bản sau", "Việc nên sửa, lắp ráp, bật điện lần đầu")))
 
 // ---------------------------------------------------------------- 03.1
 #lesson("03.1", "Bài toán và bộ luật", "Trước khi đặt con chip đầu tiên, phải biết mình có bao nhiêu chỗ", th: "p3", brk: false)
 #sec(1, "Có bao nhiêu chỗ")
-#hinh("b-place")[Vị trí thật của mọi linh kiện trên A57, tô màu theo khối chức năng.]
-#bang((1.3fr, auto, 1.6fr), ("Con số", "A57", "Nghĩa là gì"),
+#hinh("b-place")[Vị trí thật của mọi linh kiện trên A58, tô màu theo khối chức năng.]
+#bang((1.3fr, auto, 1.6fr), ("Con số", "A58", "Nghĩa là gì"),
   [Kích thước], [50 × 50 mm], [Bằng một cuốn sổ tay nhỏ gập đôi],
   [Footprint], [117], [47 dán mặt trước, 56 dán mặt sau, 14 loại chân cắm và lỗ vít],
   [Pad], [512], [Trung bình 20 pad mỗi cm²],
@@ -649,7 +649,7 @@ sudo ip link set can0 up type can bitrate 500000
   (layer "In1.Cu")
   (constraint disallow track))
 ```
-#rail[Cấm *mọi dây* trên lớp GND. Lỡ tay đi một đoạn trên In1, KiCad báo ngay. Nhờ luật này mà In1 của A57 có đúng 0 dây.]
+#rail[Cấm *mọi dây* trên lớp GND. Lỡ tay đi một đoạn trên In1, KiCad báo ngay. Nhờ luật này mà In1 của A58 có đúng 0 dây.]
 ```
 (rule "Y1_outer_copper_quiet_area"
   (condition "A.intersectsArea('Y1_courtyard_plus_0p5')
@@ -679,7 +679,7 @@ sudo ip link set can0 up type can bitrate 500000
   [*Còn lại.* Cảm biến ra góc xa chỗ nóng, rồi tới điện trở kéo và LED.])
 
 #sec(2, "Xoay U1 cho đúng hướng")
-#hinh("b-orient")[U1 trên A57 được xoay 180° so với hướng chân 1 ở góc trên trái.]
+#hinh("b-orient")[U1 trên A58 được xoay 180° so với hướng chân 1 ở góc trên trái.]
 #rail[
   Đây là quyết định lời nhất trong cả board. Bốn nhóm chân của U1 nhìn thẳng về bốn nhóm bạn của nó. Xoay sai 90° thì gần như mọi dây phải vòng quanh chip, tốn thêm via và chỗ.
 
@@ -720,7 +720,7 @@ sudo ip link set can0 up type can bitrate 500000
 #rail[Nguồn: #c("kipcb"). Mẹo: mở schematic và PCB cạnh nhau. Chọn cả khối trên schematic thì các footprint tương ứng cũng được chọn bên PCB, bấm `P` là có ngay một cụm.]
 
 // ---------------------------------------------------------------- 03.3
-#lesson("03.3", "Tụ của ai đứng cạnh người đó", "Đo lại từng tụ decoupling trên A57, kể cả chỗ chưa tốt", th: "p3")
+#lesson("03.3", "Tụ của ai đứng cạnh người đó", "Đo lại từng tụ decoupling trên A58, kể cả chỗ chưa tốt", th: "p3")
 #sec(1, "Quanh U1")
 #hinh("b-dec")[Khoảng cách từ mỗi chân nguồn của U1 tới tụ 100 nF gần nhất.]
 #rail[
@@ -733,22 +733,33 @@ sudo ip link set can0 up type can bitrate 500000
   "Tránh", [Tụ treo ở cuối một nhánh rẽ dài. Hai tụ dùng chung một via GND. Tụ ở mặt sau mà via nằm cách 5 mm.])
 
 #sec(2, "Chỗ tụ bị đổi chỗ")
-#hinh("b-swap")[Xanh lá là tụ đứng quanh cảm biến. Đỏ là tụ gần nhất của ba con chip thiếu tụ.]
+#hinh("b-swap")[Xanh lá là tụ quanh cảm biến và hai tụ đã dời. Đỏ là tụ gần nhất của hai con chip thiếu tụ.]
 #rail[
-  Ba con chip đóng cắt thật sự lại xa tụ: U11 (MCP2515), U12 (transceiver của Pi) và U14 (DS3231). Trong đó U12 đáng lo nhất. Mỗi bit dominant nó đẩy khoảng 33 mA ra bus trong vài chục nano giây. Tính theo đường đồng thì tụ C37 cách nó tới *31 mm*.
+  Ba tụ đứng quanh hai cảm biến gần như không tốn điện, trong khi hai con chip đóng cắt thật sự lại xa tụ: U11 (MCP2515) và U14 (DS3231).
 ]
 #bang((auto, auto, auto, 1.5fr), ("Chip", "Tụ gần nhất", "Khoảng cách", "Ảnh hưởng dự đoán"),
-  [U12], [C37], [12,9 mm, dây 31 mm], [Nguồn của U12 sụt theo từng bit, phát nhiễu nhiều hơn],
-  [U11], [C40], [11,5 mm], [Rủi ro lỗi SPI khi chạy nhanh],
+  [U11], [C37], [11,5 mm, dây 19 mm], [Rủi ro lỗi SPI khi chạy nhanh],
   [U14], [C12], [7,3 mm], [Nhỏ: DS3231 dùng rất ít dòng],
+  [U12], [C40], [3,6 mm, dây 5,4 mm], [Tốt, sửa ở bản A58],
   [U4], [C4], [mặt sau, dây khoảng 2 mm], [Tốt, sửa ở bản A57],
   [U13], [C17], [3,4 mm], [Ổn])
+
 #hieusau(label: "Vì sao chuyện này hay xảy ra")[
   Hai tụ 100 nF cùng nối `+3.3V` và GND là *hoàn toàn giống nhau* đối với KiCad. Khi chỗ chật, người vẽ lấy con nào tiện tay con đó, và vai trò trên schematic trôi mất. Không phép kiểm tra nào báo.
 
   Ba cách phòng: ghi tên chân cạnh tụ trên schematic; đặt tụ *cùng lúc* với chip của nó; và cuối cùng, mở từng chip ra hỏi "tụ của anh đâu", như bảng trên.
 ]
-#nho[Với U12, không cần làm lại board để sửa. Khi hàn, có thể gác thêm một tụ 100 nF 0603 trực tiếp giữa chân 3 và chân 2 của U12, hai chân này nằm cạnh nhau.]
+#sec(3, "Sửa cho U12, và vì sao chưa sửa được U11")
+#hinh("b-c40fix")[Bản A58: C40 ở mặt sau, dưới bụng U12. Nhìn xuyên từ trên.]
+#rail[
+  Tới bản A57, hai tụ của node Pi đứng *ngược vai*. C40 vẽ cạnh U12 trên schematic thì nằm ở góc trên board, còn C37 vẽ cạnh U11 thì nằm gần J3. Mỗi bit dominant, U12 đẩy khoảng 33 mA ra bus trong vài chục nano giây, mà tụ của nó cách tới 31 mm đường đồng.
+
+  Bản A58 trả C40 về U12. Nó đổi từ cỡ 0805 sang *0603*, vì khe giữa U9 và C15 không đủ cho 0805 cùng một via. C37 dọn vào đúng chỗ C40 để lại.
+
+  *U11 thì chưa sửa được.* Quét mọi vị trí hợp lệ cho cỡ 0603 và 0805 ở cả hai mặt: chỗ gần nhất cách chân nguồn 11,1 mm, không hơn gì 11,5 mm hiện tại. Lý do nằm ở bước đặt chip: U11 và U14 đứng sát nhau tới mức không lọt con tụ nào.
+]
+#doi("Cho bản sau", [Tách U11 và U14 ra khoảng 1,3 mm rồi đặt hai tụ 0402 vào khe. Một khe phục vụ cả hai chân nguồn. Phải dời C9 và đi lại dây quanh U11. Đây mới là phép tính kích thước, chưa thử đi dây.],
+  "Bài học", [Đặt tụ *cùng lúc* với chip. Khi mọi chip đã vào chỗ và dây đã đi, chỗ cho tụ không còn nữa.])
 
 // ---------------------------------------------------------------- 03.4
 #lesson("03.4", "Thạch anh", "Tín hiệu yếu nhất trên board, và cách giữ cho nó yên tĩnh", th: "p3")
@@ -757,7 +768,7 @@ sudo ip link set can0 up type can bitrate 500000
   Dòng chạy qua thạch anh rất nhỏ. Dây dài thì vừa bắt nhiễu, vừa thêm điện dung làm lệch tần số. Hướng dẫn của ST gói lại thành ba ý #c("an2867", p: "tr. 45"): *gần*, *ngắn*, và *có GND bao quanh*.
 ]
 #buoc([*Gần.* Thạch anh đứng sát hai chân OSC, hai tụ tải đứng sát thạch anh.], [*Không ai đi ngang.* Không dây số nào chạy dưới hoặc cạnh thạch anh.], [*GND bên dưới.* Hai tụ tải nối GND thật ngắn xuống mặt phẳng.])
-#sec(2, "Trên A57")
+#sec(2, "Trên A58")
 #hinh("b-xtal")[Y1 và Y2 nằm ở mặt sau. Hình nhìn xuyên từ trên xuống.]
 #bang((auto, 1.4fr, 1.4fr), ("Quy tắc", "Đạt", "Chưa đạt"),
   [Gần], [C19, C20 sát Y1. C38, C39 sát Y2], [Y1 cách tâm U1 13,5 mm. Y2 ở rất xa U11],
@@ -779,7 +790,7 @@ sudo ip link set can0 up type can bitrate 500000
 // ---------------------------------------------------------------- 03.5
 #lesson("03.5", "Bốn lớp và đường về", "Dòng điện đi bao nhiêu thì phải về bấy nhiêu. Câu hỏi là về đường nào", th: "p3")
 #sec(1, "Chia việc cho bốn lớp")
-#hinh("b-stack")[Xếp lớp của A57, đọc từ file board.]
+#hinh("b-stack")[Xếp lớp của A58, đọc từ file board.]
 #rail[
   Hai lớp ngoài cho linh kiện và tín hiệu, In1 cho GND, In2 cho nguồn. Đây là cách xếp phổ biến nhất của board bốn lớp. Để ý prepreg chỉ dày *0,1 mm*: F.Cu rất gần In1, và B.Cu rất gần In2. Hai lớp giữa thì cách nhau tới 1,24 mm.
 ]
@@ -792,7 +803,7 @@ sudo ip link set can0 up type can bitrate 500000
   Vì vậy "GND liền, không một dây nào" là luật số một của board này.
 ]
 
-#sec(3, "Nhìn hai lớp trong của A57")
+#sec(3, "Nhìn hai lớp trong của A58")
 #hinh("b-planes")[In1 và In2, nhìn xuyên từ trên. Các lỗ trắng trên In1 là khe chừa quanh via của net khác.]
 #rail[
   *In1 rất tốt.* Phủ 83,7 % diện tích, liền một khối, không có khe dài. Mọi dây trên F.Cu đều có đường về ngay bên dưới.
@@ -815,13 +826,13 @@ sudo ip link set can0 up type can bitrate 500000
 #sec(1, "Hình học quyết định cỡ dây")
 #hinh("b-fan")[Đường đồng thật quanh U1 trên F.Cu. Chấm trắng là via.]
 #rail[
-  *Thoát chân* (fan-out) là đưa từng chân ra chỗ rộng hơn bằng một đoạn dây ngắn rồi một via. Trên LQFP, dây có thể thoát *ra ngoài* hoặc *vào trong bụng chip*. Dùng cả hai phía thì số chỗ tăng gấp đôi. A57 làm đúng như vậy: dưới bụng U1 đầy via.
+  *Thoát chân* (fan-out) là đưa từng chân ra chỗ rộng hơn bằng một đoạn dây ngắn rồi một via. Trên LQFP, dây có thể thoát *ra ngoài* hoặc *vào trong bụng chip*. Dùng cả hai phía thì số chỗ tăng gấp đôi. A58 làm đúng như vậy: dưới bụng U1 đầy via.
 ]
 #nho[Dưới bụng LQFP-100 *không có pad tản nhiệt*, nên khoảng đó hoàn toàn là của bạn. Với vỏ QFN thì không: giữa bụng là pad GND lớn.]
 
 #sec(2, "Dây nào đi trước")
 #rail[Dây đi trước được chọn đường đẹp nhất. Vì vậy đi theo thứ tự *khó tính*, không theo thứ tự gần xa.]
-#bang((18pt, 1.2fr, auto, 1.5fr), ("", "Nhóm", "Dài trên A57", "Vì sao ở vị trí này"),
+#bang((18pt, 1.2fr, auto, 1.5fr), ("", "Nhóm", "Dài trên A58", "Vì sao ở vị trí này"),
   [1], [Tụ decoupling, VCAP], [1 tới 6 mm], [Ngắn nhất có thể, trên cùng một lớp],
   [2], [Thạch anh], [12 tới 27 mm], [Yếu, không được có ai bên cạnh],
   [3], [Cặp CAN], [19 tới 31 mm], [Hai dây phải đi cùng nhau],
@@ -833,7 +844,7 @@ sudo ip link set can0 up type can bitrate 500000
   [9], [GND], [], [Không đi dây: mỗi pad một via xuống In1, rồi đổ đồng])
 #muc("Hai lớp ngoài đi hai hướng")
 #rail[
-  Nếu F.Cu chủ yếu đi ngang thì B.Cu chủ yếu đi dọc. Dây trên hai lớp cắt nhau vuông góc nên ít nhiễu chéo, và gặp vật cản thì chỉ cần một via là đổi hướng. Đo trên A57: In2 có 58 % chiều dài đi dọc và 11 % đi ngang, B.Cu thì 44 % đi ngang và 19 % đi dọc. F.Cu không theo hướng nào, vì nó lo thoát chân.
+  Nếu F.Cu chủ yếu đi ngang thì B.Cu chủ yếu đi dọc. Dây trên hai lớp cắt nhau vuông góc nên ít nhiễu chéo, và gặp vật cản thì chỉ cần một via là đổi hướng. Đo trên A58: In2 có 58 % chiều dài đi dọc và 11 % đi ngang, B.Cu thì 44 % đi ngang và 19 % đi dọc. F.Cu không theo hướng nào, vì nó lo thoát chân.
 ]
 #sec(3, "Sáu thói quen nhỏ")
 #soat([Bẻ góc 45°, không bẻ 90°], [Không đi dây giữa hai pad của tụ 0603 trừ khi bí], [Dùng chế độ đẩy dây (_shove_) để bó dây tự dồn lại], [Đi xong một nhóm thì chạy DRC, đừng để dồn tới cuối], [Tô sáng net (phím #raw("`")) trước khi xóa bất kỳ đoạn nào], [Via GND đặt cạnh mỗi via tín hiệu đổi lớp, nếu còn chỗ])
@@ -841,7 +852,7 @@ sudo ip link set can0 up type can bitrate 500000
 // ---------------------------------------------------------------- 03.7
 #lesson("03.7", "Cặp CAN", "Từ J3 vào hai transceiver, hai dây luôn đi cạnh nhau", th: "p3")
 #sec(1, "Đường đi thật")
-#hinh("b-can")[Cặp CAN trên A57, từ J3 tỏa ra U4, U12 và hai cụm điện trở.]
+#hinh("b-can")[Cặp CAN trên A58, từ J3 tỏa ra U4, U12 và hai cụm điện trở.]
 #rail[
   J3 là ngã ba. Từ đó đi ra ba nhánh: hai transceiver bên trái, R4 với JP1 ở dưới, R22 với JP2 ở trên. Nhánh dài nhất khoảng 30 mm. So với giới hạn stub 0,3 m ở bài 01.7, chúng ngắn hơn mười lần.
 ]
@@ -862,10 +873,10 @@ sudo ip link set can0 up type can bitrate 500000
 #buoc(
   [Gán `CAN_H` và `CAN_L` vào net class `CAN_DIFF`: dây 0,2 mm, khe 0,25 mm.],
   [Phím `6` là lệnh đi cặp vi sai. Lệnh này chỉ nhận cặp tên kết thúc bằng *P và N*, hoặc *+ và −* #c("kipcb"). Tên `CAN_H`, `CAN_L` không khớp.],
-  [Có hai lựa chọn: đổi tên thành `CAN_P`, `CAN_N`, hoặc đi từng dây rồi giữ khe bằng tay. A57 giữ tên H và L vì đó là tên mọi người trong nghề CAN dùng.],
+  [Có hai lựa chọn: đổi tên thành `CAN_P`, `CAN_N`, hoặc đi từng dây rồi giữ khe bằng tay. A58 giữ tên H và L vì đó là tên mọi người trong nghề CAN dùng.],
   [Mỗi lần đổi lớp thì đặt hai via cạnh nhau, và thêm một via GND gần đó.],
   [Ở gần chân chip, hai dây buộc phải tách ra. Giữ đoạn tách này thật ngắn.])
-#hieusau(label: "Điện trở cuối dây đặt ở đâu")[R4 và R22 nên nằm *gần J3*, vì J3 mới là đầu cáp. Trên A57, R4 cách J3 15,9 mm và R22 cách 23,8 mm theo đường đồng. Ngắn hơn nhiều so với mức đáng lo, nên đạt.]
+#hieusau(label: "Điện trở cuối dây đặt ở đâu")[R4 và R22 nên nằm *gần J3*, vì J3 mới là đầu cáp. Trên A58, R4 cách J3 15,9 mm và R22 cách 23,8 mm theo đường đồng. Ngắn hơn nhiều so với mức đáng lo, nên đạt.]
 
 #sec(4, "Chỗ chưa đẹp: dây giữa U11 và U12")
 #rail[
@@ -899,7 +910,7 @@ sudo ip link set can0 up type can bitrate 500000
 
 // ---------------------------------------------------------------- 03.9
 #lesson("03.9", "Kiểm tra", "Máy soát hình học. Người soát ý nghĩa", th: "p3")
-#sec(1, "Kết quả trên A57")
+#sec(1, "Kết quả trên A58")
 #bang((1.4fr, auto, 1.6fr), ("Phép kiểm tra", "Kết quả", "Ý nghĩa"),
   [DRC, mọi mức độ], [*0*], [Không có chỗ nào phạm luật hình học],
   [Dây chưa nối], [*0*], [Mọi pad cùng net đã liền nhau],
@@ -911,12 +922,13 @@ kicad-cli pcb drc --refill-zones --all-track-errors --severity-all --schematic-p
 kicad-cli sch erc --severity-all STM32F407_DEVKIT.kicad_sch
 ```
 
-#sec(2, "Từ A43 tới A57")
+#sec(2, "Từ A43 tới A58")
 #bang((auto, auto, auto, 1.9fr), ("Bản", "Chỗ hở", "Cảnh báo", "Chuyện gì xảy ra"),
   [A43], [10], [0], [Mười net còn bị tách đôi: CAN1_TX, CAN1_RX, SCL, SDA, SWDIO…],
   [A55], [0], [1], [Nối xong cả mười. Còn một mẩu dây SWDIO thừa dài 0,18 mm trên In2],
   [A56], [0], [0], [Gỡ mẩu dây thừa. C4 còn nằm dưới ST-LINK mà không phép kiểm tra nào báo],
-  [*A57*], [*0*], [*0*], [Dời C4 sang mặt sau, cạnh U4])
+  [A57], [0], [0], [Dời C4 sang mặt sau, cạnh U4],
+  [*A58*], [*0*], [*0*], [Dời C40 về U12, đổi sang cỡ 0603. C37 vào chỗ cũ của C40, phía U11])
 #rail[
   Mười chỗ hở ở A43 là *mười dây cuối cùng*, và luôn là mười dây khó nhất, vì mọi lối đẹp đã bị chiếm. Gặp cảnh này đừng cố lách. Hãy tô sáng net, tìm dây *dễ tính* đang chắn đường (LED, nút), gỡ nó ra, nhường đường, rồi đi lại nó sau.
 ]
@@ -950,7 +962,7 @@ kicad-cli sch erc --severity-all STM32F407_DEVKIT.kicad_sch
 #sec(2, "Nên sửa ở bản sau")
 #hinh("b-review")[Tám điểm, xếp theo mức đáng làm. Đỏ nên sửa trước.]
 #bang((18pt, 1.1fr, 1.6fr, auto), ("", "Điểm", "Nếu cứ để vậy", "Công sửa"),
-  [1], [Tụ của U11, U12, U14], [Nhiễu nguồn trên node Pi, lỗi CAN lác đác khó tìm], [Dời C40, C37, C18],
+  [1], [Tụ của U11, U14], [Nhiễu nguồn trên MCP2515, lỗi SPI lác đác khó tìm], [Tách hai chip],
   [2], [Dây MAP_ADC 84 mm], [Số đo MAP nhiễu hơn IAT], [Dời C23],
   [3], [Dây thạch anh dài], [Nhạy nhiễu, trái khuyến cáo đặt sát của ST], [Dời Y1, Y2],
   [4], [Y2 8 MHz], [Kẹt ở 500 kbps], [Đổi mã linh kiện],
@@ -1031,7 +1043,7 @@ kicad-cli sch erc --severity-all STM32F407_DEVKIT.kicad_sch
 #nguon("kipcb", "PCB Editor, bản 10.0", "KiCad", "trang web, đọc 02/01/2027", "https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html")
 #nguon("ipc", "Microstrip Impedance (công thức gần đúng của IPC-2141)", "IPC", "dùng trong scripts/measure.py; sai số cỡ 10 %", "https://www.ipc.org", note: "Công thức quen thuộc trong nghề, không đọc từ bản tiêu chuẩn gốc.")
 #nguon("rep1", "Board điều khiển động cơ DC, báo cáo phần 0 đến 4", "Nguyễn Trọng Nhân", "01_DC_Motor_Controller/docs/report", "https://github.com/NguyenTrongNhan2006/PCB-Hardware-Design/blob/main/01_DC_Motor_Controller/docs/report/DC_Motor_Controller_Report.pdf")
-#rail[*Board:* `hardware/STM32F407_DEVKIT.kicad_pcb`, bản A57. Mọi khoảng cách và chiều dài đo bằng `scripts/measure.py`, va chạm 3D bằng `scripts/collide.py`. Hình vẽ bằng `scripts/draw_theory.py` và `scripts/draw_board.py`. Ảnh 3D do KiCad 10 dựng. Không dùng ảnh của bên thứ ba.]
+#rail[*Board:* `hardware/STM32F407_DEVKIT.kicad_pcb`, bản A58. Mọi khoảng cách và chiều dài đo bằng `scripts/measure.py`, va chạm 3D bằng `scripts/collide.py`. Hình vẽ bằng `scripts/draw_theory.py` và `scripts/draw_board.py`. Ảnh 3D do KiCad 10 dựng. Không dùng ảnh của bên thứ ba.]
 
 #lesson("B", "Thuật ngữ mới", "Chỉ các từ chưa có trong báo cáo 01", th: "back")
 #bang((110pt, 1fr), size: 8pt, iy: 4pt, brk: true, ("Từ", "Nghĩa trong tài liệu này"),

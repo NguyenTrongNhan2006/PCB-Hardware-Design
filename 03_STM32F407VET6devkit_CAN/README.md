@@ -1,16 +1,16 @@
 # STM32F407 DEVKIT
 
-**Nguyễn Trọng Nhân** · A57 · 02/01/2027 · KiCad 10
+**Nguyễn Trọng Nhân** · A58 · 02/01/2027 · KiCad 10
 
 Bo mạch thực hành thu thập dữ liệu cảm biến và giao tiếp CAN giữa STM32F407 và Raspberry Pi. Hai biến trở giả lập tín hiệu nhiệt độ khí nạp (IAT) và áp suất đường ống nạp (MAP). Thiết kế hỗ trợ hiển thị trên OLED và lưu dữ liệu kèm thời gian vào Flash.
 
-**Đã hoàn thành schematic và routing PCB.** A57 là A56 với tụ C4 được dời khỏi vùng module ST-LINK.
+**Đã hoàn thành schematic và routing PCB.** A58 là A56 với ba tụ được dời: C4 ra khỏi vùng ST-LINK, C40 về sát U12, C37 về phía U11.
 
 | Lỗi DRC | Cảnh báo DRC | Kết nối hở | Sai khác schematic–PCB | Vi phạm ERC |
 |:---:|:---:|:---:|:---:|:---:|
 | 0 | 0 | 0 | 0 | 0 |
 
-**Tài liệu học:** [PDF 70 trang](docs/report/STM32F407_Devkit_CAN_Report.pdf) · [Lý thuyết bằng hình](docs/devkit_basics.md) · [Cách bố trí và đi dây](docs/layout.md)
+**Tài liệu học:** [PDF 71 trang](docs/report/STM32F407_Devkit_CAN_Report.pdf) · [Lý thuyết bằng hình](docs/devkit_basics.md) · [Cách bố trí và đi dây](docs/layout.md)
 
 [Báo cáo thiết kế](docs/README.md) · [Sơ đồ khối PDF](docs/pdf/Block_Diagram_A56.pdf) · [Schematic A2](docs/pdf/Schematic_A2.pdf) · [BOM Excel](bom/STM32F407_DEVKIT_BOM.xlsx)
 
@@ -18,7 +18,7 @@ Bo mạch thực hành thu thập dữ liệu cảm biến và giao tiếp CAN g
 
 ![Hai mặt PCB với vị trí OLED, ST-LINK, CAN, nguồn, RTC, SWD và hai ngõ vào analog](docs/images/A56_Layout.png)
 
-PCB **50 × 50 mm**, 4 lớp, 117 footprint và 4 lỗ bắt vít M2. OLED, nút nhấn và LED nằm ở mặt trước. Pin CR2032 và hai biến trở nằm ở mặt sau để thuận tiện khi thay pin và điều chỉnh tín hiệu. Hình chụp ở bản A56; A57 chỉ khác [vị trí C4](docs/layout.md#4-c4-dời-khỏi-vùng-st-link).
+PCB **50 × 50 mm**, 4 lớp, 117 footprint và 4 lỗ bắt vít M2. OLED, nút nhấn và LED nằm ở mặt trước. Pin CR2032 và hai biến trở nằm ở mặt sau để thuận tiện khi thay pin và điều chỉnh tín hiệu. Hình chụp ở bản A56; A58 chỉ khác [vị trí ba tụ](docs/layout.md#4-ba-tụ-đã-dời).
 
 [Mặt trước](docs/images/A56_Front.png) · [Mặt sau](docs/images/A56_Back.png) · [Đường đồng CAN](docs/images/A56_CAN.png) · [Bảng LED](docs/reports/LED_status.csv)
 
@@ -42,6 +42,6 @@ DRC sạch nhưng vẫn có tám điểm nên biết, xem [danh sách](docs/layo
 
 Tải toàn bộ repository và mở [STM32F407_DEVKIT.kicad_pro](hardware/STM32F407_DEVKIT.kicad_pro) trong thư mục `hardware/`. Giữ nguyên các thư mục thư viện và model đi kèm.
 
-[Schematic KiCad](hardware/STM32F407_DEVKIT.kicad_sch) · [PCB KiCad](hardware/STM32F407_DEVKIT.kicad_pcb) · [Sơ đồ khối có thể chỉnh sửa](docs/images/Block_Diagram_A56.svg) · [DRC](docs/reports/DRC_A57.json) · [ERC](docs/reports/ERC.json)
+[Schematic KiCad](hardware/STM32F407_DEVKIT.kicad_sch) · [PCB KiCad](hardware/STM32F407_DEVKIT.kicad_pcb) · [Sơ đồ khối có thể chỉnh sửa](docs/images/Block_Diagram_A56.svg) · [DRC](docs/reports/DRC_A58.json) · [ERC](docs/reports/ERC.json)
 
 Kết quả trên thuộc phạm vi kiểm tra thiết kế trong KiCad. Chưa thử nghiệm trên bo thực tế.

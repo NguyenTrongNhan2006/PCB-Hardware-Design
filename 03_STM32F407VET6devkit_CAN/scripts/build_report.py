@@ -21,7 +21,7 @@ typst.compile(str(REP / "report.typ"), output=str(out), root=str(REP), font_path
 print(out, out.stat().st_size // 1024, "KiB")
 
 # hình cho README và docs/*.md: cùng bản vẽ với PDF, xuất PNG
-PNG = ("t-sys", "t-min", "t-dec", "t-usb", "t-i2c", "t-candiff", "t-canterm", "t-return", "b-steps", "b-orient", "b-dec", "b-swap", "b-c4", "b-c4fix", "b-xtal", "b-planes", "b-adc", "b-review")
+PNG = ("t-sys", "t-min", "t-dec", "t-usb", "t-i2c", "t-candiff", "t-canterm", "t-return", "b-steps", "b-orient", "b-dec", "b-swap", "b-c4", "b-c4fix", "b-c40fix", "b-xtal", "b-planes", "b-adc", "b-review")
 for n in PNG:
     src = f'#set page(width: 720pt, height: auto, margin: 6pt, fill: white)\n#image("figs/{n}.svg", width: 100%)'
     png = typst.compile(src.encode(), format="png", ppi=160, root=str(REP), font_paths=["/usr/share/fonts"])
