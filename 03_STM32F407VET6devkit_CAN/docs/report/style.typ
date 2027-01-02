@@ -157,7 +157,7 @@
 
 // --- nguồn
 #let refs = state("refs", ())
-#let ref-keys = ("stm", "an2867", "an4488", "hvd", "slla", "sloa", "mcp", "slyy", "gct", "mf", "ss14", "ap", "tlv", "xc", "lvc", "ssd", "w25", "slva", "um", "bmp", "tmp", "ds3", "tmux", "bc", "stl", "ecs", "ovl", "kipcb", "ipc", "rep1")
+#let ref-keys = ("stm", "an2867", "an4488", "hvd", "slla", "sloa", "mcp", "slyy", "gct", "mf", "ss14", "ap", "tlv", "xc", "lvc", "ssd", "w25", "slva", "um", "bmp", "tmp", "ds3", "tmux", "bc", "stl", "ecs", "ovl", "kipcb", "ipc", "lcsc", "lx", "rep1")
 #let c(key, p: none) = { let i = ref-keys.position(k => k == key) + 1; link(label("ref-" + key), text(size: .88em, fill: rgb("#4338CA"))[[#i#if p != none [, #p]]]) }
 #let nguon(key, title, by, where, url, note: none) = {
   let i = ref-keys.position(k => k == key) + 1

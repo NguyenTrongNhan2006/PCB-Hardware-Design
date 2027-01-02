@@ -973,12 +973,18 @@ kicad-cli sch erc --severity-all STM32F407_DEVKIT.kicad_sch
 #rail[Khoảng cách và chiều dài là số đo trên bản vẽ. Cột giữa là *dự đoán* từ lý thuyết phần 01; đo trên board thật mới biết mức độ. Cột phải là hướng sửa, *chưa kiểm* là quanh đó còn chỗ hay không.]
 
 #sec(3, "Trước khi đặt mua")
-#rail[
-  BOM còn *14 dòng* ghi `CHECK_LCSC`: có tên linh kiện nhưng chưa chốt mã đặt hàng. Cách chốt một mã: #b1("03.2").
-]
-#bang((1fr, 1fr), ("Chủ động", "Thụ động, cơ khí"),
-  [U1 STM32F407VET6, U6 TLV75530PDBVR, U7 SN74LVC541APWR, U8 XC6206P382MR-G, U11 MCP2515-I/SO, U14 DS3231SN, Q1 BC847BDW1T1G], [C19, C20 16 pF; R4, R22 120 Ω 1206; R12 390 kΩ; Y1, Y2 8 MHz; F1 MF-MSMF050-2; J5 USB4125-GF-A; BT1 BS-6])
-#rail[Lưu ý riêng cho U8: mã có ba chữ số *382* mới là 3,8 V. Mã 332 là 3,3 V, trông giống hệt và OLED sẽ tối.]
+14 mã chốt ngày 02/01/2027, LCSC và JLCPCB đều còn hàng #c("lcsc"). Cách chốt một mã: #b1("03.2").
+#bang((1.25fr, auto, 1.25fr, auto), ("Linh kiện", "Mã LCSC", "Linh kiện", "Mã LCSC"), iy: 3.3pt,
+  [U1 STM32F407VET6], [C28730], [Q1 BC847BDW1T1G], [C82368],
+  [U6 TLV75530PDBVR], [C507268], [J5 USB4125-GF-A], [C3151650],
+  [U7 SN74LVC541APWR], [C113281], [F1 MF-MSMF050-2], [C17313],
+  [U8 XC6206P382MR-G], [C7414639], [R12 390 kΩ 0603], [C137735],
+  [U11 MCP2515T-I/SO], [C153782], [R4, R22 120 Ω 1206 #text(fill: gray)[(mã thay)]], [C17909],
+  [U14 DS3231SN\#T&R], [C9866], [C19, C20 16 pF C0G #text(fill: gray)[(mã thay)]], [C1646],
+  [Y1, Y2 ECS-80-12-30-JGN-TR], [C6548035], [BT1 khay pin CR2032-BS-6], [C22363833])
+#rail[*U8 còn 120 con, Y1/Y2 còn 183 con*, mua trước. U8 phải là mã *382* (3,8 V); mã 332 là 3,3 V, OLED sẽ tối. \
+*BT1* đã so bản vẽ hãng #c("lx"): chân dài từ 14,40 tới 15,95 mm, nằm gọn trong pad 12,35 tới 16,55 mm.]
+#canhbao(label: "Bốn dòng có mã nhưng hết hàng")[C1, C2, C30 (mã đang ghi là Y5V, không phải X7R); LED xanh D3, D6 (mã đang ghi cần khoảng 3,3 V, bằng đúng nguồn, nên gần như không sáng); LED vàng D4, D7; U2 BMP280 (LCSC ngừng bán).]
 
 #sec(4, "Lắp board hai mặt")
 #buoc(
@@ -989,7 +995,7 @@ kicad-cli sch erc --severity-all STM32F407_DEVKIT.kicad_sch
   [*Cuối cùng mới gắn OLED*, có miếng kê cao hơn 1,6 mm.])
 
 #sec(5, "Bật điện lần đầu")
-#bang((18pt, 1.5fr, auto, 1.3fr), ("", "Làm", "Phải thấy", "Nếu không"),
+#bang((18pt, 1.5fr, auto, 1.3fr), ("", "Làm", "Phải thấy", "Nếu không"), iy: 3.8pt,
   [1], [Chưa cắm gì. Đo điện trở `+3.3V` với GND], [trên 100 Ω], [Có cầu thiếc, soi lại U1],
   [2], [Cấp 5 V có giới hạn 200 mA vào J5], [dưới 50 mA], [Ngắt ngay],
   [3], [Đo sau D1], [khoảng 4,7 V], [F1 hoặc D1],
@@ -1042,6 +1048,8 @@ kicad-cli sch erc --severity-all STM32F407_DEVKIT.kicad_sch
 #muc("PCB và KiCad")
 #nguon("kipcb", "PCB Editor, bản 10.0", "KiCad", "trang web, đọc 02/01/2027", "https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html")
 #nguon("ipc", "Microstrip Impedance (công thức gần đúng của IPC-2141)", "IPC", "dùng trong scripts/measure.py; sai số cỡ 10 %", "https://www.ipc.org", note: "Công thức quen thuộc trong nghề, không đọc từ bản tiêu chuẩn gốc.")
+#nguon("lcsc", "Trang sản phẩm của 14 mã trong mục 03.10", "LCSC, JLCPCB", "tồn kho, vỏ, giá; đọc 02/01/2027", "https://www.lcsc.com/product-detail/C28730.html")
+#nguon("lx", "CR2032-BS-6, bản vẽ khay pin", "Lian Xin Technology", "1 trang", "https://www.lcsc.com/datasheet/C22363833.pdf")
 #nguon("rep1", "Board điều khiển động cơ DC, báo cáo phần 0 đến 4", "Nguyễn Trọng Nhân", "01_DC_Motor_Controller/docs/report", "https://github.com/NguyenTrongNhan2006/PCB-Hardware-Design/blob/main/01_DC_Motor_Controller/docs/report/DC_Motor_Controller_Report.pdf")
 #rail[*Board:* `hardware/STM32F407_DEVKIT.kicad_pcb`, bản A58. Mọi khoảng cách và chiều dài đo bằng `scripts/measure.py`, va chạm 3D bằng `scripts/collide.py`. Hình vẽ bằng `scripts/draw_theory.py` và `scripts/draw_board.py`. Ảnh 3D do KiCad 10 dựng. Không dùng ảnh của bên thứ ba.]
 
