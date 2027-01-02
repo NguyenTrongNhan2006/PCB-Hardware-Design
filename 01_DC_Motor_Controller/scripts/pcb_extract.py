@@ -28,6 +28,13 @@ def polys(ps):
     return out
 
 
+def unf(ps):
+    """Vùng đổ của KiCad nối lỗ với viền bằng khe rộng 0; tách ra thành viền + lỗ thật."""
+    q = pcbnew.SHAPE_POLY_SET(ps)
+    q.Unfracture()
+    return q
+
+
 d = {"fps": [], "tracks": [], "vias": [], "zones": [], "text": []}
 for f in b.GetFootprints():
     p = f.GetPosition()
@@ -40,10 +47,15 @@ for f in b.GetFootprints():
         c = q.GetPosition()
         o["pads"].append({"n": q.GetNumber(), "net": q.GetNetname(), "x": mm(c.x), "y": mm(c.y), "layers": on, "drill": mm(q.GetDrillSize().x), "poly": polys(s)})
     for it in f.GraphicalItems():
-        if it.GetClass() == "PCB_SHAPE" and it.GetLayerName() in ("F.Silkscreen", "F.Fab"):
+        if it.GetClass() == "PCB_SHAPE" and it.GetLayerName() in ("F.Silkscreen", "F.Fab", "B.Silkscreen", "B.Fab"):
             s = pcbnew.SHAPE_POLY_SET()
             it.TransformShapeToPolygon(s, it.GetLayer(), 0, 5000, pcbnew.ERROR_INSIDE)
             o["g"].append([it.GetLayerName(), polys(s)])
+    for n in ("F_CrtYd", "B_CrtYd"):  # khung courtyard [x0, y0, x1, y1]
+        c = f.GetCourtyard(getattr(pcbnew, n))
+        if c.OutlineCount():
+            c = c.BBox()
+            o["crt"] = [mm(c.GetLeft()), mm(c.GetTop()), mm(c.GetRight()), mm(c.GetBottom())]
     d["fps"].append(o)
 for t in b.GetTracks():
     if t.GetClass() == "PCB_VIA":
@@ -55,7 +67,7 @@ for t in b.GetTracks():
 for z in b.Zones():
     for n in LAYERS:
         if z.IsOnLayer(LID[n]) and not z.GetIsRuleArea():
-            d["zones"].append({"net": z.GetNetname(), "l": n, "name": z.GetZoneName(), "area": round(z.GetFilledArea() / 1e12, 1), "poly": polys(z.GetFilledPolysList(LID[n]))})
+            d["zones"].append({"net": z.GetNetname(), "l": n, "name": z.GetZoneName(), "area": round(z.GetFilledArea() / 1e12, 1), "poly": polys(unf(z.GetFilledPolysList(LID[n])))})
 for it in b.GetDrawings():
     if it.GetClass() == "PCB_TEXT":
         c = it.GetPosition()

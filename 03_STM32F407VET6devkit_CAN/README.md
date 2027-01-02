@@ -10,6 +10,8 @@ Bo mạch thực hành thu thập dữ liệu cảm biến và giao tiếp CAN g
 |:---:|:---:|:---:|:---:|:---:|
 | 0 | 0 | 0 | 0 | 0 |
 
+**Tài liệu học:** [PDF 68 trang](docs/report/STM32F407_Devkit_CAN_Report.pdf) · [Lý thuyết bằng hình](docs/devkit_basics.md) · [Cách bố trí và đi dây](docs/layout.md)
+
 [Báo cáo thiết kế](docs/README.md) · [Sơ đồ khối PDF](docs/pdf/Block_Diagram_A56.pdf) · [Schematic A2](docs/pdf/Schematic_A2.pdf) · [BOM Excel](bom/STM32F407_DEVKIT_BOM.xlsx)
 
 ## Bố trí linh kiện
@@ -28,6 +30,14 @@ PCB **50 × 50 mm**, 4 lớp, 117 footprint và 4 lỗ bắt vít M2. OLED, nút
 - **Hiển thị và lưu trữ.** OLED qua buffer SN74LVC541A và Flash W25Q32JV dùng chung SPI1 với hai tín hiệu chọn chip riêng. Pin CR2032 duy trì thời gian cho RTC khi mất nguồn chính.
 - **Giao tiếp CAN.** STM32 dùng CAN1 tích hợp. Raspberry Pi điều khiển MCP2515 qua SPI tại J4. Mỗi node có một SN65HVD230, cùng nối vào bus tại J3.
 - **Nạp và debug.** STLINK-V3MODS trên bo kết nối qua TMUX1574. J2 cung cấp giao tiếp SWD ngoài.
+
+## Lưu ý trước khi lắp
+
+DRC sạch nhưng vẫn có tám điểm nên biết, xem [danh sách](docs/layout.md#4-nên-sửa-ở-bản-sau). Ba điểm đáng nhớ nhất:
+
+- **Không lắp C4:** tụ này nằm ngay dưới module ST-LINK U10.
+- **CAN tối đa 500 kbps** ở node Raspberry Pi, vì Y2 là thạch anh 8 MHz.
+- **Hàn và thử U1 trước khi gắn OLED**, vì màn hình che lên chip.
 
 ## Mở project
 

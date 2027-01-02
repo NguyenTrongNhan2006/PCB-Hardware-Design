@@ -2,7 +2,7 @@
 
 **Nguyễn Trọng Nhân** · A56 · 12/12/2026 · KiCad 10.0.8
 
-[Tổng quan](../README.md) · [Sơ đồ khối A4](pdf/Block_Diagram_A56.pdf) · [Schematic A2](pdf/Schematic_A2.pdf) · [PCB](../hardware/STM32F407_DEVKIT.kicad_pcb) · [BOM](../bom/STM32F407_DEVKIT_BOM.xlsx)
+[Tổng quan](../README.md) · [Lý thuyết](devkit_basics.md) · [Bố trí và đi dây](layout.md) · [PDF tài liệu học](report/STM32F407_Devkit_CAN_Report.pdf) · [Sơ đồ khối A4](pdf/Block_Diagram_A56.pdf) · [Schematic A2](pdf/Schematic_A2.pdf) · [PCB](../hardware/STM32F407_DEVKIT.kicad_pcb) · [BOM](../bom/STM32F407_DEVKIT_BOM.xlsx)
 
 ## Kết quả
 
