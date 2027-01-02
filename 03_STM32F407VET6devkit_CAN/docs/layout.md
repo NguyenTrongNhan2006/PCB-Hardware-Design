@@ -72,5 +72,6 @@ python3 scripts/build_report.py   # vẽ lại hình và PDF
 - [x] Dời C4, C40, C37
 - [ ] Tách U11 và U14 để có chỗ cho tụ
 - [x] Chốt 14 mã LCSC còn trống trong BOM (02/01/2027)
-- [ ] Thay mã của 4 dòng đã hết hàng: C1/C2/C30, LED D3/D6, LED D4/D7, U2 BMP280
+- [x] Thay mã của 3 dòng hết hàng: C1/C2/C30, LED D3/D6, LED D4/D7 (02/01/2027)
+- [ ] Tìm nguồn mua U2 BMP280: LCSC đã ngừng bán
 - [ ] Đo trên board thật

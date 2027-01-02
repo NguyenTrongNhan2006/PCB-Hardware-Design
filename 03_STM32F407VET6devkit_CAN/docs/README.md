@@ -64,4 +64,4 @@ kicad-cli pcb drc --refill-zones --all-track-errors --severity-all --schematic-p
 kicad-cli sch erc --severity-all --format json -o erc.json STM32F407_DEVKIT.kicad_sch
 ```
 
-Các báo cáo liệt kê phép kiểm tra ở mức Ignore trong `ignored_checks`. Project không có DRC/ERC exclusion. [BOM CSV](../bom/STM32F407_DEVKIT.csv) đã có mã LCSC cho mọi dòng cần JLCPCB lắp, nhưng ngày 02/01/2027 bốn dòng hết hàng và phải thay mã trước khi đặt: C1/C2/C30, LED D3/D6, LED D4/D7, U2. Hoạt động của nguồn, cảm biến, SWD và bus CAN cần được xác nhận trên bo thực tế.
+Các báo cáo liệt kê phép kiểm tra ở mức Ignore trong `ignored_checks`. Project không có DRC/ERC exclusion. [BOM CSV](../bom/STM32F407_DEVKIT.csv) đã có mã LCSC cho mọi dòng cần JLCPCB lắp. Ngày 02/01/2027 chỉ còn U2 BMP280 hết hàng (LCSC đã ngừng bán), phải mua nơi khác. Hoạt động của nguồn, cảm biến, SWD và bus CAN cần được xác nhận trên bo thực tế.
