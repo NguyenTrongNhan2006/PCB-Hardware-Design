@@ -61,17 +61,23 @@ Giờ C4 ở mặt sau, dưới chân nguồn U4:
 
 ![Hai kênh ADC](images/b_adc.png)
 
-## 6. Soát lại
+## 6. Đặt board ở JLCPCB
+
+Nạp ba file: [Gerber và drill](../hardware/fab/STM32F407_DEVKIT_A58_gerber.zip), [vị trí linh kiện](../hardware/fab/STM32F407_DEVKIT_A58_cpl.csv), [BOM](../bom/STM32F407_DEVKIT.csv).
+
+Chọn: 4 lớp, 1,6 mm, ENIG, chồng lớp **JLC04161H-3313**, lắp Standard hai mặt, viền 10 mm bốn phía. Lý do và cách soát preview: bài 03.10 của PDF.
+
+## 7. Soát lại
 
 ```bash
 python3 scripts/collide.py        # linh kiện va nhau trong mô hình 3D
 python3 scripts/build_report.py   # vẽ lại hình và PDF
+python3 scripts/export_fab.py     # DRC rồi xuất Gerber, drill, CPL
 ```
 
 - [x] DRC, ERC, so schematic với board: 0 lỗi (KiCad 10.0.9)
-- [x] Dời C4, C40, C37
 - [ ] Tách U11 và U14 để có chỗ cho tụ
-- [x] Chốt 14 mã LCSC còn trống trong BOM (02/01/2027)
-- [x] Thay mã của 3 dòng hết hàng: C1/C2/C30, LED D3/D6, LED D4/D7 (02/01/2027)
+- [x] Chốt mã LCSC, xuất file đặt board (02/01/2027)
+- [ ] Xem preview trên trang JLCPCB
 - [ ] Tìm nguồn mua U2 BMP280: LCSC đã ngừng bán
 - [ ] Đo trên board thật

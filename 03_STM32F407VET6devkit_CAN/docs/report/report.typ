@@ -988,15 +988,28 @@ Còn hàng ở LCSC và JLCPCB ngày 02/01/2027 #c("lcsc"). Cách chốt một m
 *U8 còn 120 con, Y1/Y2 còn 183 con*, mua trước. U8 phải là mã *382* (3,8 V); mã 332 là 3,3 V, OLED sẽ tối. \
 *BT1* đã so bản vẽ hãng #c("lx"): chân dài từ 14,40 tới 15,95 mm, nằm gọn trong pad 12,35 tới 16,55 mm.]
 
-#sec(4, "Lắp board hai mặt")
+#sec(4, "Đặt board ở JLCPCB")
+Ba file nạp lên: `STM32F407_DEVKIT_A58_gerber.zip` và `STM32F407_DEVKIT_A58_cpl.csv` trong `hardware/fab/`, `STM32F407_DEVKIT.csv` trong `bom/`. Lệnh xuất lại: `python3 scripts/export_fab.py`. Cách đọc Gerber: #b1("04.9").
+#bang((1fr, 1.35fr, 1.9fr), ("Mục", "Chọn", "Vì sao"), iy: 3.8pt,
+  [Số lớp, độ dày], [4 lớp, 1,6 mm], [Như file KiCad],
+  [Chồng lớp (_stackup_)], [*JLC04161H-3313*], [Mặt GND cách F.Cu 0,1 mm như thiết kế; loại mặc định 7628 cách 0,21 mm #c("jlcs"). Đồng lớp trong còn 0,015 mm, vẫn đủ cho dây nguồn 0,4 mm trên In2],
+  [Mạ pad], [ENIG (vàng nhúng)], [Pad phẳng, dễ hàn U1 chân 0,5 mm và U2, U3],
+  [Dịch vụ lắp], [Standard, hai mặt], [Loại Economic chỉ lắp một mặt #c("jlca")],
+  [Ghép tấm], [Viền (_edge rail_) bốn phía 10 mm, xưởng thêm điểm ngắm], [Dịch vụ này cần tấm từ 70 × 70 mm, có viền và điểm ngắm (_fiducial_) #c("jlca"). Board 50 × 50 mm chưa có],
+  [Bỏ viền], [Nhờ xưởng cắt], [C1, C7, C18, C25, C34, C37 cách mép 1,0 tới 1,1 mm. Bẻ tay dễ làm nứt tụ gốm])
+#rail[*Xem preview trước khi trả tiền.* Thư viện của JLCPCB vẽ 13 IC ở góc khác KiCad, nên file CPL đã xoay bù. Góc bù tính bằng cách chồng pad trên trang LCSC lên pad của board, *chưa* kiểm trên trang đặt hàng. Soi chân 1 của mọi IC, cực của D1, sáu LED và BT1. \
+*Phí cố định* của lắp hai mặt khoảng 125 USD mỗi đơn: cài đặt 51,12, khuôn kem hàn 16,42, nạp liệu 1,53 cho mỗi mã #c("jlcp"). Chưa gồm linh kiện, board và ship.]
+
+#sec(5, "Lắp board hai mặt")
+Nhờ JLCPCB lắp thì hai bước đầu do xưởng làm.
 #buoc(
-  [*Mặt sau trước.* In kem hàn, đặt 56 linh kiện, nung. Trừ khay pin BT1, hàn sau cùng.],
-  [*Lật lại, mặt trước.* In kem, đặt 47 linh kiện, nung lần hai. Linh kiện mặt dưới bám lại nhờ sức căng của thiếc lỏng. Nặng nhất là U11 và U14; nếu lo, chấm một giọt keo đỏ dưới bụng chúng.],
-  [*Hàn tay:* đầu cắm, biến trở, nút, khay pin, module ST-LINK. Mép khay pin phủ lên C8 và C15, hai tụ 0805 có thể dày tới 1,25 mm: ướm thử trước khi hàn.],
-  [*Kiểm tra điện* theo mục 5.],
+  [*Mặt sau trước.* In kem hàn, đặt 56 linh kiện, nung.],
+  [*Lật lại, mặt trước.* In kem, đặt 45 linh kiện, nung lần hai. Linh kiện mặt dưới bám lại nhờ sức căng của thiếc lỏng. Nặng nhất là U11 và U14; nếu lo, chấm một giọt keo đỏ dưới bụng chúng.],
+  [*Hàn tay:* đầu cắm, biến trở, nút, module ST-LINK. Pin CR2032 lắp sau khi hàn xong hết.],
+  [*Kiểm tra điện* theo mục 6.],
   [*Cuối cùng mới gắn OLED*, có miếng kê cao hơn 1,6 mm.])
 
-#sec(5, "Bật điện lần đầu")
+#sec(6, "Bật điện lần đầu")
 #bang((18pt, 1.5fr, auto, 1.3fr), ("", "Làm", "Phải thấy", "Nếu không"), iy: 3.8pt,
   [1], [Chưa cắm gì. Đo điện trở `+3.3V` với GND], [trên 100 Ω], [Có cầu thiếc, soi lại U1],
   [2], [Cấp 5 V có giới hạn 200 mA vào J5], [dưới 50 mA], [Ngắt ngay],
@@ -1051,6 +1064,9 @@ Còn hàng ở LCSC và JLCPCB ngày 02/01/2027 #c("lcsc"). Cách chốt một m
 #nguon("kipcb", "PCB Editor, bản 10.0", "KiCad", "trang web, đọc 02/01/2027", "https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html")
 #nguon("ipc", "Microstrip Impedance (công thức gần đúng của IPC-2141)", "IPC", "dùng trong scripts/measure.py; sai số cỡ 10 %", "https://www.ipc.org", note: "Công thức quen thuộc trong nghề, không đọc từ bản tiêu chuẩn gốc.")
 #nguon("lcsc", "Trang sản phẩm của các mã trong mục 03.10", "LCSC, JLCPCB", "tồn kho, vỏ, giá; đọc 02/01/2027", "https://www.lcsc.com/product-detail/C28730.html")
+#nguon("jlca", "PCB Assembly Capabilities", "JLCPCB", "đọc 02/01/2027", "https://jlcpcb.com/capabilities/pcb-assembly-capabilities")
+#nguon("jlcs", "Controlled Impedance PCB Layer Stackup", "JLCPCB", "bảng chồng lớp 4 lớp, 1,6 mm; đọc 02/01/2027", "https://jlcpcb.com/impedance")
+#nguon("jlcp", "How to Reduce Prototype PCB Assembly Cost", "JLCPCB", "giá ngày 09/10/2026", "https://jlcpcb.com/blog/reduce-pcb-assembly-cost-prototype")
 #nguon("lx", "CR2032-BS-6, bản vẽ khay pin", "Lian Xin Technology", "1 trang", "https://www.lcsc.com/datasheet/C22363833.pdf")
 #nguon("rep1", "Board điều khiển động cơ DC, báo cáo phần 0 đến 4", "Nguyễn Trọng Nhân", "01_DC_Motor_Controller/docs/report", "https://github.com/NguyenTrongNhan2006/PCB-Hardware-Design/blob/main/01_DC_Motor_Controller/docs/report/DC_Motor_Controller_Report.pdf")
 #rail[*Board:* `hardware/STM32F407_DEVKIT.kicad_pcb`, bản A58. Mọi khoảng cách và chiều dài đo bằng `scripts/measure.py`, va chạm 3D bằng `scripts/collide.py`. Hình vẽ bằng `scripts/draw_theory.py` và `scripts/draw_board.py`. Ảnh 3D do KiCad 10 dựng. Không dùng ảnh của bên thứ ba.]
