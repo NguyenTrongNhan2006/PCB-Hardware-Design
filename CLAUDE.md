@@ -10,7 +10,7 @@ PCB hardware projects by Nguyễn Trọng Nhân. All boards use **KiCad 10**. Te
 | --- | --- |
 | `01_DC_Motor_Controller` | H-bridge board for a brushed DC motor; schematic and 4-layer 100 × 70 mm PCB drawn (ERC/DRC clean), not fabricated; MCU is a separate STM32F407VET6 board |
 | `02_Battery_Management_System` | 4S2P BMS; schematic not started |
-| `03_STM32F407VET6devkit_CAN` | Finished A56 board (ERC/DRC clean, not fabricated), imported from the author's `intern-261-pcb-course`; MCU host for 02. Has a study PDF |
+| `03_STM32F407VET6devkit_CAN` | Finished board, version A57 (ERC/DRC clean, not fabricated), imported from the author's `intern-261-pcb-course`; MCU host for 02. Has a study PDF |
 
 ## Writing style (the owner asked for this explicitly)
 

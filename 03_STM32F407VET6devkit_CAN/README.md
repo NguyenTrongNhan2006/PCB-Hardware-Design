@@ -1,24 +1,24 @@
 # STM32F407 DEVKIT
 
-**Nguyễn Trọng Nhân** · A56 · 12/12/2026 · KiCad 10.0.8
+**Nguyễn Trọng Nhân** · A57 · 02/01/2027 · KiCad 10
 
 Bo mạch thực hành thu thập dữ liệu cảm biến và giao tiếp CAN giữa STM32F407 và Raspberry Pi. Hai biến trở giả lập tín hiệu nhiệt độ khí nạp (IAT) và áp suất đường ống nạp (MAP). Thiết kế hỗ trợ hiển thị trên OLED và lưu dữ liệu kèm thời gian vào Flash.
 
-**Đã hoàn thành schematic và routing PCB.** KiCad xác nhận cả 10 kết nối hở của A43 đã được nối trên A56.
+**Đã hoàn thành schematic và routing PCB.** A57 là A56 với tụ C4 được dời khỏi vùng module ST-LINK.
 
 | Lỗi DRC | Cảnh báo DRC | Kết nối hở | Sai khác schematic–PCB | Vi phạm ERC |
 |:---:|:---:|:---:|:---:|:---:|
 | 0 | 0 | 0 | 0 | 0 |
 
-**Tài liệu học:** [PDF 69 trang](docs/report/STM32F407_Devkit_CAN_Report.pdf) · [Lý thuyết bằng hình](docs/devkit_basics.md) · [Cách bố trí và đi dây](docs/layout.md)
+**Tài liệu học:** [PDF 70 trang](docs/report/STM32F407_Devkit_CAN_Report.pdf) · [Lý thuyết bằng hình](docs/devkit_basics.md) · [Cách bố trí và đi dây](docs/layout.md)
 
 [Báo cáo thiết kế](docs/README.md) · [Sơ đồ khối PDF](docs/pdf/Block_Diagram_A56.pdf) · [Schematic A2](docs/pdf/Schematic_A2.pdf) · [BOM Excel](bom/STM32F407_DEVKIT_BOM.xlsx)
 
 ## Bố trí linh kiện
 
-![Hai mặt PCB A56 với vị trí OLED, ST-LINK, CAN, nguồn, RTC, SWD và hai ngõ vào analog](docs/images/A56_Layout.png)
+![Hai mặt PCB với vị trí OLED, ST-LINK, CAN, nguồn, RTC, SWD và hai ngõ vào analog](docs/images/A56_Layout.png)
 
-PCB **50 × 50 mm**, 4 lớp, 117 footprint và 4 lỗ bắt vít M2. OLED, nút nhấn và LED nằm ở mặt trước. Pin CR2032 và hai biến trở nằm ở mặt sau để thuận tiện khi thay pin và điều chỉnh tín hiệu.
+PCB **50 × 50 mm**, 4 lớp, 117 footprint và 4 lỗ bắt vít M2. OLED, nút nhấn và LED nằm ở mặt trước. Pin CR2032 và hai biến trở nằm ở mặt sau để thuận tiện khi thay pin và điều chỉnh tín hiệu. Hình chụp ở bản A56; A57 chỉ khác [vị trí C4](docs/layout.md#4-c4-dời-khỏi-vùng-st-link).
 
 [Mặt trước](docs/images/A56_Front.png) · [Mặt sau](docs/images/A56_Back.png) · [Đường đồng CAN](docs/images/A56_CAN.png) · [Bảng LED](docs/reports/LED_status.csv)
 
@@ -33,9 +33,8 @@ PCB **50 × 50 mm**, 4 lớp, 117 footprint và 4 lỗ bắt vít M2. OLED, nút
 
 ## Lưu ý trước khi lắp
 
-DRC sạch nhưng vẫn có tám điểm nên biết, xem [danh sách](docs/layout.md#4-nên-sửa-ở-bản-sau). Ba điểm đáng nhớ nhất:
+DRC sạch nhưng vẫn có tám điểm nên biết, xem [danh sách](docs/layout.md#5-nên-sửa-ở-bản-sau). Hai điểm đáng nhớ nhất:
 
-- **Không lắp C4:** tụ này nằm ngay dưới module ST-LINK U10.
 - **CAN tối đa 500 kbps** ở node Raspberry Pi, vì Y2 là thạch anh 8 MHz.
 - **Hàn và thử U1 trước khi gắn OLED**, vì màn hình che lên chip.
 
@@ -43,6 +42,6 @@ DRC sạch nhưng vẫn có tám điểm nên biết, xem [danh sách](docs/layo
 
 Tải toàn bộ repository và mở [STM32F407_DEVKIT.kicad_pro](hardware/STM32F407_DEVKIT.kicad_pro) trong thư mục `hardware/`. Giữ nguyên các thư mục thư viện và model đi kèm.
 
-[Schematic KiCad](hardware/STM32F407_DEVKIT.kicad_sch) · [PCB KiCad](hardware/STM32F407_DEVKIT.kicad_pcb) · [Sơ đồ khối có thể chỉnh sửa](docs/images/Block_Diagram_A56.svg) · [DRC](docs/reports/DRC_A56.json) · [ERC](docs/reports/ERC.json)
+[Schematic KiCad](hardware/STM32F407_DEVKIT.kicad_sch) · [PCB KiCad](hardware/STM32F407_DEVKIT.kicad_pcb) · [Sơ đồ khối có thể chỉnh sửa](docs/images/Block_Diagram_A56.svg) · [DRC](docs/reports/DRC_A57.json) · [ERC](docs/reports/ERC.json)
 
 Kết quả trên thuộc phạm vi kiểm tra thiết kế trong KiCad. Chưa thử nghiệm trên bo thực tế.
