@@ -175,7 +175,8 @@ Kiểm tra ở mức nặng nhất 8,1 A. Cột phải là mật độ dòng cao
 - Hàng pad source của MOSFET chỉ rộng 3,25 mm, nên mức ≥ 5,4 mm đạt ở mảng đồng, không đạt ngay tại pad.
 - Mỗi MOSFET cầu H chỉ có 92–149 mm² đồng 1 oz trên L1 (Q5 chung mảng VM lớn hơn), ít hơn quy tắc 1 in² đồng 2 oz bên dưới. Đo nhiệt trước khi chạy quá 3,9 A.
 - GH2, SH2 và GL2 đi trên L4 (2 via mỗi dây) vì pad gate Q5, Q6 bị mảng công suất vây trên L1. Đo dạng sóng gate.
-- C21 cách U7 8,5 mm; sát U7 chỉ có C20.
+- C21 cách chân VM của U7 10,1 mm (đo tâm pad); sát U7 chỉ có C20.
+- Tính lại độc lập trong [báo cáo, bài 04.4](report/DC_Motor_Controller_Report.pdf) cho Q6 → R14 183 %, GND 123 / 72 %: hai lần tính lệch tới khoảng 25 %, chỉ coi là ước lượng.
 
 ## Quy tắc đi PCB
 
@@ -198,6 +199,8 @@ Xem hình [layout mẫu](../reference/README.md#2-drv8701-và-mosfet-rời) tron
 - [x] Board 100 × 70 mm, 4 lỗ M3; giữ cỡ này để dễ hàn tay
 - [ ] KF128 có vừa lỗ 1,3 mm của J1–J3 không
 - [ ] Hàn U7, Q1–Q6: pad nằm dưới thân, cần máy khò hoặc bếp nhiệt và stencil
+- [ ] Board Setup đang khai đồng trong 17,5 µm (0,5 oz): sửa thành 35 µm cho khớp đơn đặt 1 oz
+- [ ] L3: mảng VM và 5 V chỉ cách thành lỗ vít H2, H3 0,25 mm; vẽ vùng cấm đồng rộng hơn lỗ 1 mm
 - [ ] Đế cầu chì Keystone 3568: nhà phân phối ghi 20 A hoặc 30 A, cần xem datasheet hãng
 
 Yêu cầu đầy đủ kèm cách kiểm tra: [requirements.csv](data/requirements.csv). Số đầu vào và nguồn: [input_data.csv](data/input_data.csv), [sources.csv](data/sources.csv).

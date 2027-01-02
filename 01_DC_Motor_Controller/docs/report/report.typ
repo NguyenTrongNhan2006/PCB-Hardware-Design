@@ -4,13 +4,12 @@
 #show: inner
 
 // =====================================================================  MỞ ĐẦU
-#[#metadata((theme: "front", title: "Giới thiệu tài liệu", code: "", name: "Giới thiệu", sub: "")) <les>]
-#block(width: 100%, fill: gradient.linear(themes.front.bg, white), stroke: (left: 3.2pt + themes.front.c), radius: (right: 6pt), inset: (x: 13pt, y: 11pt), below: 13pt)[#text(size: 17pt, weight: 800)[Giới thiệu tài liệu] \ #v(-1pt) #text(size: 10pt, fill: themes.front.c)[Đọc trang này trước khi vào bài]]
+#modau("Giới thiệu tài liệu", "Đọc trang này trước khi vào bài")
 
 #rail[
 Dự án vẽ một board nhận nguồn 24 V và điều khiển một động cơ DC chổi than: quay hai chiều, đổi tốc độ, hãm và đo dòng. Bộ não là một board STM32F407VET6 cắm rời.
 
-Phần 00 chỉ chỗ học KiCad và các video nên xem theo chuyên ngành. Từ phần 01, tài liệu đi từ câu hỏi "vì sao chọn mạch này" đến "từng khối trong schematic làm gì". Phần 03 đi tiếp từ schematic sang linh kiện thật: chọn mã, footprint, vật liệu và cách lắp. Đọc xong, bạn có thể vẽ PCB mà hiểu mỗi linh kiện nằm đó để làm gì.
+Phần 00 chỉ chỗ học KiCad và các video nên xem theo chuyên ngành. Từ phần 01, tài liệu đi từ câu hỏi "vì sao chọn mạch này" đến "từng khối trong schematic làm gì". Phần 03 đi tiếp từ schematic sang linh kiện thật: chọn mã, footprint, vật liệu và cách lắp. Phần 04 mổ xẻ tấm PCB đã vẽ: bốn lớp, đường dòng lớn, dây gate, nhiệt, và những điểm cần sửa trước khi đặt làm.
 ]
 
 #sec(1, "Một phần mở đầu và bốn phần của dự án")
@@ -19,7 +18,7 @@ Phần 00 chỉ chỗ học KiCad và các video nên xem theo chuyên ngành. T
   [*01*], [Chốt phương án, cơ sở lý thuyết, block diagram], [Xong], [Có],
   [*02*], [Schematic: sheet gốc A3 và ba sheet A4], [Xong, ERC 0 lỗi], [Có],
   [*03*], [BOM, footprint, vật liệu và lắp ráp], [BOM và footprint xong; F1, R14, R hãm chờ đo motor], [Có, mức tổng quan],
-  [*04*], [Vẽ PCB], [*Chưa làm*], [Chưa có])
+  [*04*], [Vẽ PCB 4 lớp, kiểm tra, xuất file gia công], [Rev A vẽ xong, DRC 0 lỗi. *Chưa đặt làm*], [Có])
 
 #sec(2, "Cách đọc")
 - Mỗi hình có một dòng chú thích ngay dưới. Hình cắt từ schematic có #num(1) #num(2) #num(3) chỉ đúng linh kiện được giải thích.
@@ -30,16 +29,7 @@ Phần 00 chỉ chỗ học KiCad và các video nên xem theo chuyên ngành. T
 #canhbao(label: "Giới hạn của tài liệu")[Mọi con số đều trích từ datasheet hoặc tự tính. *Chưa có gì được mô phỏng hay đo trên board thật.* Thông số motor lấy từ catalog đọc gián tiếp, và chưa biết motor trong lab thuộc loại cuộn dây nào.]
 
 #sec(3, "Mục lục")
-#context {
-  let ls = query(<les>).filter(m => m.value.code != "")
-  for (th, n) in (("p0", "Phần 00"), ("p1", "Phần 01"), ("p2", "Phần 02"), ("p3", "Phần 03"), ("back", "Phụ lục")) {
-    let t = themes.at(th)
-    block(above: 9pt, below: 5pt, text(weight: 800, fill: t.c, size: 9.6pt, t.name))
-    for m in ls.filter(m => m.value.theme == th) {
-      block(above: 4.4pt, below: 4.4pt, link(m.location(), text(fill: ink, size: 9.2pt, grid(columns: (36pt, auto, 1fr, auto), column-gutter: 4pt, text(fill: t.c, weight: 700, m.value.code), m.value.name, box(width: 100%, repeat(text(fill: hair)[ .])), str(m.location().page())))))
-    }
-  }
-}
+#mucluc()
 
 // =====================================================================  PHẦN 00
 #part("00", "Thông tin chung", "General: học ở đâu, xem gì trước, xem gì cho chuyên ngành", "p0", (
@@ -55,7 +45,7 @@ Phần 00 chỉ chỗ học KiCad và các video nên xem theo chuyên ngành. T
 #rail[
   Một board đi qua cùng một chuỗi việc, dù nó là mạch nháy LED hay hộp điều khiển trên ô tô. Học theo đúng chuỗi đó thì mỗi video xem xong đều dùng được ngay.
 
-  Hình dưới đặt tám chặng lên một con đường. Board động cơ của báo cáo này đã qua bốn chặng đầu và đang đứng trước chặng 5.
+  Hình dưới đặt tám chặng lên một con đường. Board động cơ của báo cáo này đã qua bảy chặng, tức là bản vẽ đã xong. Việc kế tiếp là đặt làm và đo.
 ]
 #hinh("g-road")[Lộ trình từ mở KiCad lần đầu đến ghép được mạch chuyên ngành. Trạng thái tính cho board động cơ DC của dự án.]
 #bang((26pt, 1.1fr, 1.5fr, 1.35fr), ("", "Chặng", "Dấu hiệu đã xong chặng", "Học ở đâu"),
@@ -63,9 +53,9 @@ Phần 00 chỉ chỗ học KiCad và các video nên xem theo chuyên ngành. T
   [2], [Schematic và ERC], [ERC 0 lỗi, và giải thích được vì sao có từng linh kiện], [Bài 00.2, phần 02],
   [3], [Symbol, footprint], [Tự vẽ được một footprint từ bản vẽ của hãng], [Bài 00.2, bài 03.5],
   [4], [BOM], [Mỗi dòng có mã đặt hàng và một mã thay], [Bài 03.1 đến 03.6],
-  [5], [PCB và DRC], [DRC (máy soát khoảng cách đồng) 0 lỗi, không còn dây chưa nối], [Bài 00.2, 00.3],
+  [5], [PCB và DRC], [DRC (máy soát khoảng cách đồng) 0 lỗi, không còn dây chưa nối], [Bài 00.2, 00.3, phần 04],
   [6], [3D viewer], [Không linh kiện nào va nhau hay quay ngược], [Bài 00.5],
-  [7], [Từ 2 lên 4 lớp], [Nói được lớp nào làm gì và dòng về đi đường nào], [Bài 00.3, 03.7],
+  [7], [Từ 2 lên 4 lớp], [Nói được lớp nào làm gì và dòng về đi đường nào], [Bài 00.3, 03.7, 04.2],
   [8], [Mạch chuyên ngành], [Đọc được schematic của một BMS hay một ECU lạ], [Bài 00.4])
 
 #sec(2, "Bốn cửa sổ của KiCad")
@@ -110,7 +100,7 @@ Phần 00 chỉ chỗ học KiCad và các video nên xem theo chuyên ngành. T
   [BOM], [#xem("7NmxqYhXJcI", "Chỉnh sửa file BOM và upload lên Digikey mua hàng", "Son-Elec")], [12:11], [Chặng sau của bài 03.1],
   [Sang PCB], [#xem("Lh4lXFwAXys", "Sửa lỗi xuất từ nguyên lý sang PCB không khớp chân", "Son-Elec")], [5:56], [Lỗi hay gặp ở lần bấm `F8` đầu],
   [Các lớp], [#xem("qVS-7chYxts", "Phân tích các thành phần layer cần thiết, P1/3", "Son-Elec")], [12:01], [Mask, paste, silkscreen, courtyard],
-  [Đặt linh kiện], [#xem("Rwe2Smj2jyA", "Kinh nghiệm trong bố trí linh kiện và đi dây", "Son-Elec")], [16:39], [Xem ngay trước phần 04],
+  [Đặt linh kiện], [#xem("Rwe2Smj2jyA", "Kinh nghiệm trong bố trí linh kiện và đi dây", "Son-Elec")], [16:39], [Xem cùng bài 04.3],
   [Phủ đồng], [#xem("Ug9bUUTlgA8", "Phân tích lỗi \"thắt cổ chai\" trong khi phủ mass", "Son-Elec")], [14:46], [Đường 8 A không được có chỗ hẹp],
   [Cầu H], [#xem("o7EDRsWKZrk", "Nhận xét layout bài mạch cầu H của học viên", "Son-Elec")], [7:53], [Cùng loại mạch, xem lỗi của người khác],
   [Cả loạt], [#xem("PLrpZFkmBLoKSxjTgiq94UmIHdWzNpveIu", "Học phân tích và thiết kế PCB trên KiCad", "Son-Elec, 40 video")], [], [Tra khi vướng])
@@ -161,7 +151,7 @@ Phần 00 chỉ chỗ học KiCad và các video nên xem theo chuyên ngành. T
   [#link("https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html")[*Getting Started in KiCad 10*] #c("kigs")], [Lần đầu mở KiCad. Có bài thực hành trọn vẹn từ project đến 3D viewer],
   [#link("https://docs.kicad.org/10.0/en/eeschema/eeschema.html")[*Schematic Editor, KiCad 10*] #c("kisch")], [Tra một nút lạ, sheet phân cấp, ERC, mô phỏng],
   [#link("https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html")[*PCB Editor, KiCad 10*] #c("kipcb")], [Khai báo các lớp, luật DRC, phủ đồng, 3D viewer, xuất file],
-  [*Best Practices for Board Layout of Motor Drivers* #c("lay")], [Trước khi đặt con MOSFET đầu tiên của phần 04],
+  [*Best Practices for Board Layout of Motor Drivers* #c("lay")], [Cùng lúc với phần 04],
   [*Datasheet DRV8701* #c("drv"), mục Layout], [Khi đặt U7, tụ bơm điện và shunt])
 #rail[Tài liệu KiCad 10 chưa có bản tiếng Việt: mở địa chỉ tiếng Việt thì trang trả về bản tiếng Anh. Trình duyệt dịch tự động đọc được, trừ tên menu, nên đọc tên menu bằng tiếng Anh.]
 
@@ -225,7 +215,7 @@ Phần 00 chỉ chỗ học KiCad và các video nên xem theo chuyên ngành. T
 
 // ---------------------------------------------------------------- 00.5
 #lesson("00.5", "Mô phỏng và xem 3D", "Hai cách bắt lỗi trước khi tốn tiền làm board", th: "p0")
-#tt([Chọn phần đáng mô phỏng và danh sách soát 3D.], [Chưa chạy mô phỏng nào. Board 01 chưa có PCB nên chưa xem 3D được.])
+#tt([Chọn phần đáng mô phỏng và danh sách soát 3D.], [Chưa chạy mô phỏng nào. Ảnh 3D của board 01 nằm ở bài 04.1.])
 #sec(1, "Mô phỏng ngay trong KiCad")
 #rail[
   KiCad có sẵn bộ mô phỏng dùng lõi *ngspice* #c("kisch"). Vẽ mạch, gắn mô hình cho từng linh kiện, rồi xem điện áp và dòng điện thay đổi theo thời gian.
@@ -250,7 +240,7 @@ Phần 00 chỉ chỗ học KiCad và các video nên xem theo chuyên ngành. T
   DRC chỉ biết đồng và khoảng cách. Nó không biết đầu nối quay ngược hay tụ cao che mất lỗ vít. Những lỗi đó chỉ mắt người thấy, và thấy nhanh nhất khi xem 3D.
 ]
 #hinh("g-see3d", width: 92%)[Bốn lỗi DRC thường không báo nhưng 3D viewer cho thấy ngay.]
-#block(breakable: false, width: 100%, above: 6pt, below: 8pt)[#align(center, image("photos/a56_layout.jpg", width: 58%)) #cap[Board 03 nhìn từ hai mặt. Mặt sau mang pin CR2032 và hai biến trở.]]
+#block(breakable: false, width: 100%, above: 6pt, below: 8pt)[#align(center, image("photos/a56_layout.jpg", width: 50%)) #cap[Board 03 nhìn từ hai mặt. Mặt sau mang pin CR2032 và hai biến trở.]]
 #bang((1.9fr, 40pt, 1.5fr), ("Video", "Dài", "Xem để"),
   [#xem("I31sNmrmHDg", "KiCad 8: 3D viewer", "Tech Explorations, tiếng Anh")], [3:07], [Xoay, tắt bật từng loại linh kiện],
   [#xem("MeFAjyUaPfo", "Master KiCAD 10 3D Models in 10 Minutes", "The Design Graveyard, tiếng Anh, KiCad 10")], [9:16], [Gắn mô hình 3D cho footprint tự vẽ như U7])
@@ -415,7 +405,7 @@ Phần 00 chỉ chỗ học KiCad và các video nên xem theo chuyên ngành. T
 #hinh("mosfet")[BJT, MOSFET và cách kênh dẫn hình thành. Mặt cắt vẽ kiểu phẳng cho dễ hiểu; MOSFET công suất thật cho dòng đi theo chiều dọc.]
 #rail[
   Board dùng MOSFET vì khi dẫn, nó như một điện trở rất nhỏ. Với CSD18540Q5B, R#sub[DS(on)] tối đa là 2,2 mΩ #c("csd18", p: "tr. 1"). Ở dòng 3,9 A, mỗi con chỉ nóng:
-  $ P = I^2 dot R_"DS(on)" = 3.9^2 times 0.0022 approx 0.033 "W" $
+  $ P = I^2 dot R_"DS(on)" = "3,9"^2 times "0,0022" approx "0,033 W" $
   R#sub[DS(on)] tăng khoảng 0,7–1 % cho mỗi độ C #c("slua", p: "tr. 3"), nên khi tính nhiệt phải chừa dư.
 ]
 
@@ -834,7 +824,7 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
   [#sch("root", 11.5, 77.4, 62.2, 139.6) #cap[Khung 02.]],
   [#rail[
     ADC của STM32 chỉ chịu tối đa 3,3 V, nên VM phải được chia nhỏ. R12 và R13 chia 14,3 lần; C18 lọc nhiễu PWM.
-    $ V_"SENSE" = "VM" times 7.5 / (100 + 7.5) $
+    $ V_"SENSE" = "VM" times "7,5" / (100 + "7,5") $
     ]
     #bang((1fr, 1fr), ("VM", "VM_SENSE"), [24 V], [1,67 V], [27,95 V (bắt đầu hãm)], [1,95 V], [45,4 V (D3 kẹp)], [3,17 V])
     #rail[Ngay cả khi D3 đang kẹp, ADC vẫn an toàn. MCU dùng số này để biết motor có đang trả năng lượng về hay không.]
@@ -1019,7 +1009,7 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
 
 #sec(2, "Đo dòng kiểu Kelvin")
 #hinh("kelvin")[Vì sao cần NT1 và NT2. Ví dụ 1 mΩ đồng so với 20 mΩ của R14 là sai số 5 %.]
-#rail[Trong schematic, dây nào cũng có điện trở bằng 0, nên `SP` và `LS_SRC` trông như một. Net tie đặt cho chúng hai tên khác nhau. Khi vẽ PCB, KiCad sẽ buộc bạn đi đường đo riêng từ đúng pad của R14.]
+#rail[Trong schematic, dây nào cũng có điện trở bằng 0, nên `SP` và `LS_SRC` trông như một. Net tie đặt cho chúng hai tên khác nhau. Khi vẽ PCB, KiCad sẽ buộc bạn đi đường đo riêng từ đúng pad của R14. Hình thật trên đồng ở bài 04.5.]
 
 #muc("Vì sao shunt là 20 mΩ")
 #rail[Shunt lớn thì tín hiệu rõ nhưng nóng. Shunt nhỏ thì mát nhưng tín hiệu chìm trong độ lệch 50 mV của SO. Ngoài ra, nó còn quyết định dòng lớn nhất mà VREF 3,3 V đặt được.]
@@ -1091,7 +1081,7 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
 #block(breakable: false, grid(columns: (1.25fr, 1fr), column-gutter: 11pt,
   [#sch("mcu_io", 19.3, 109.1, 83.2, 138.9, width: 82%) #cap[Khung 02: chia tín hiệu SO.]
    #rail[SO có thể lên tới 4,8 V, quá mức chịu của ADC. R18 và R19 chia còn 2/3, tức tối đa 3,2 V. C19 lọc nhiễu. MCU tính ngược lại:
-   $ I = (V_"ADC" times 1.5 - 0.05) / (20 times 0.02) $]],
+   $ I = (V_"ADC" times "1,5" - "0,05") / (20 times "0,02") $]],
   [#sch("mcu_io", 12.8, 156.4, 91, 198.4, width: 94%) #cap[Khung 04: NTC.]
    #rail[TH1 giảm điện trở khi nóng, nên `NTC_ADC` giảm theo: 1,65 V ở 25 °C, 0,77 V ở 60 °C, 0,31 V ở 100 °C (tính với B = 3380 K).]]))
 
@@ -1161,10 +1151,10 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
   [Số chân của symbol trùng với pad của footprint])
 #rail[Nên in danh sách này ra và soát vào một ngày khác với ngày vẽ. Mắt người rất dễ bỏ qua lỗi của chính mình vừa vẽ xong.]
 
-#sec(3, "Việc còn mở trước khi sang phần 3 và 4")
+#sec(3, "Việc còn mở trước khi đặt board")
 #bang((1.1fr, 1.5fr, auto), ("Việc", "Vì sao quan trọng", "Ảnh hưởng"),
   [Đo điện trở motor], [Biết cuộn 25 V hay 75 V. Cuộn 75 V chạy 24 V chỉ đạt khoảng 1300 rpm không tải], [F1, R14, R hãm],
-  [Xác định ngõ ra encoder], [Mạch hiện tại nhận push-pull và open collector. Loại vi sai A+/A− cần thêm IC nhận], [U8, J5],
+  [Xác định ngõ ra encoder], [Cáp có năm dây (đỏ, đen, xanh lá, trắng, vàng) nên nhiều khả năng là A/B không vi sai, loại mạch hiện tại nhận được. Đây là suy luận: dò từng dây trước khi cắm J5], [U8, J5],
   [Firmware giới hạn dòng phanh], [Phần cứng không cắt được dòng khi phanh (bài 01.3)], [Firmware],
   [Hạn dòng nạp tụ], [Dòng nạp lớn có thể làm đứt F1], [Sheet gốc],
   [Xem lại J1, J3, L1], [Giắc chịu 10 A theo UL #c("phx"), đủ cho 8,1 A nhưng dư ít. L1 bão hòa ở 2,00 A #c("srn", p: "tr. 1"), chỉ dư 3 % so với giới hạn đỉnh 1,95 A của U2], [BOM])
@@ -1196,7 +1186,7 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
 
   Phần 03 là bước nối giữa hai thế giới. Mỗi ký hiệu phải có thêm hai thứ: một *mã đặt hàng* để mua, và một *footprint* để hàn.
 ]
-#hinh("b-flow")[Năm chặng của một linh kiện, lấy R4 làm ví dụ. Hai chặng cuối chưa làm.]
+#hinh("b-flow")[Năm chặng của một linh kiện, lấy R4 làm ví dụ. Chặng cuối chưa làm.]
 
 #sec(2, "BOM là gì")
 #rail[
@@ -1436,9 +1426,9 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
 
 // ---------------------------------------------------------------- 03.7
 #lesson("03.7", "Vật liệu của tấm PCB", "Tấm xanh đó làm bằng vải, keo và đồng", th: "p3")
-#tt([Chốt hướng: FR-4, 4 lớp, lớp 2 là GND liền.], [Chưa vẽ PCB. Chưa chốt kích thước, chưa chọn xưởng.])
+#tt([Chốt hướng: FR-4, 4 lớp, lớp 2 là GND liền.], [Chưa chọn xưởng, chưa đặt làm. Board thật ở phần 04.])
 #sec(1, "Cắt ngang một tấm PCB bốn lớp")
-#hinh("b-stack")[Cấu tạo điển hình. Cách chia lớp bên phải là đề xuất cho board này.]
+#hinh("b-stack")[Cấu tạo điển hình. Việc của bốn lớp đồng ghi theo board Rev A (bài 04.2).]
 #anhs(49mm, (1.35fr, 1fr), ("xsec.jpg", [Mặt cắt thật của một module RAM: các đường nâu đỏ là lớp đồng, cột đồng bên phải là một via.]), ("glass.jpg", [Vải thủy tinh. Nó chịu lực, còn epoxy giữ các sợi dính vào nhau.]))
 #rail[
   *FR-4* là vải sợi thủy tinh tẩm epoxy chống cháy. *Lõi* là tấm đã cứng, có đồng sẵn hai mặt. *Prepreg* là cùng vật liệu nhưng keo chưa khô hẳn; khi ép nóng, nó chảy ra và dán các lớp lại.
@@ -1498,11 +1488,11 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
   [Lớp mạ], [ENIG], [U7 chân cách 0,5 mm, pad giữa cần phẳng],
   [Lỗ nhỏ nhất], [0,2 mm dưới U7, chỗ khác 0,3 mm], [Hỏi xưởng về phụ phí lỗ 0,2 mm],
   [Khuôn in kem], [Thép 0,12 mm, đặt kèm], [TI gợi ý 0,125 mm cho chân cách 0,5 mm #c("qfn", p: "tr. 10")])
-#canhbao(label: "Đề xuất, chưa làm")[Bảng trên chưa được chốt. Kích thước board, vị trí giắc, lỗ vít và xưởng gia công đều chưa chọn. Các con số sẽ được xem lại ở phần 04.]
+#canhbao(label: "Đối chiếu với board đã vẽ")[Board Rev A theo đúng các dòng về số lớp, bề dày, đồng ngoài 1 oz và cỡ lỗ. Đồng lớp trong phải chọn *1 oz* (bài 04.4). Lớp mạ, Tg và xưởng gia công vẫn là đề xuất, chốt khi đặt hàng ở bài 04.9.]
 
 // ---------------------------------------------------------------- 03.8
 #lesson("03.8", "Đặt và hàn linh kiện", "Từ tấm board trống đến board chạy được", th: "p3")
-#tt([Mới có lý thuyết và đề xuất sắp xếp.], [Layout, khuôn in kem, hàn, kiểm tra: tất cả chưa làm.])
+#tt([Lý thuyết và đề xuất sắp xếp. Layout đã vẽ ở phần 04.], [Khuôn in kem, hàn, đo: tất cả chưa làm.])
 #sec(1, "Dây chuyền dán linh kiện")
 #buoc([*In kem hàn.* Đặt tấm thép đục lỗ lên board, gạt kem qua. Lỗ nào ứng với pad đó.],
   [*Đặt linh kiện.* Máy hút từng con bằng đầu chân không, camera chỉnh góc rồi thả lên kem. Kem dính giữ nó lại.],
@@ -1537,7 +1527,7 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
 #rail[Board này có sáu tụ 1210 và hai tụ 1206, phần lớn nằm trên rail nguồn. Hãy để chúng xa mép cắt, xa lỗ vít và xa giắc J1–J3, nơi tay người vặn vít làm cong board mỗi lần đấu dây.]
 
 #sec(5, "Sắp xếp trên board này")
-#hinh("b-place")[Đề xuất cho phần 04. Số trong vòng cam là thứ tự ưu tiên khi đặt.]
+#hinh("b-place")[Đề xuất đưa ra trước khi vẽ. Số trong vòng cam là thứ tự ưu tiên khi đặt. Cách đặt thật ở bài 04.3.]
 #buoc([*Tụ bulk và tụ gốm cạnh cầu H.* Vòng tụ, MOSFET, shunt, GND càng nhỏ thì gai áp càng thấp.],
   [*Bốn MOSFET và R14* thành một cụm. Mỗi MOSFET cần khoảng 1 inch vuông (6,45 cm²) đồng để tản nhiệt.],
   [*U7 sát cầu H*, dây gate ngắn. SP và SN đi thành cặp từ đúng hai đầu R14.],
@@ -1567,19 +1557,296 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
   [Đo lỗ giắc KF128, đế cầu chì], no, [Cần thước kẹp và hàng thật],
   [Gộp bớt giá trị điện trở], no, [Việc nên làm, không bắt buộc],
   [Đặt mua], no, [Nên đặt U5 trước, LCSC còn 129 con],
-  [Chốt loại PCB], no, [Mới có bảng đề xuất ở bài 03.7],
-  [Layout PCB], no, [Phần 04],
+  [Chốt loại PCB], do, [4 lớp, 1,6 mm, 1 oz đã chốt. Lớp mạ và xưởng chưa chốt],
+  [Layout PCB], ok, [Rev A, xem phần 04],
   [Hàn và đo], no, [Chưa có board])
 #sec(1, "Ba việc chặn đường")
 #buoc([*Đo điện trở hai dây motor.* Khoảng 1 Ω là cuộn 25 V; khoảng 10 Ω là cuộn 75 V. Có số này mới chọn được F1, R14 và R hãm. Hai mốc này suy từ catalog đọc gián tiếp.],
   [*Mua mẫu giắc và linh kiện khó trước*: U1, U5, U6, U7, MOSFET, một giắc KF128. Ướm lên bản in 1:1.],
-  [*Chốt kích thước board và vị trí giắc*, rồi mới bắt đầu phần 04.])
+  [*Sửa ba việc đỏ* ở bài 04.8, rồi mới đặt board.])
 #nho(label: "Nếu chỉ nhớ năm điều của phần 03")[
 + Chọn linh kiện theo thứ tự: điện, vật liệu, vỏ, nguồn hàng, rồi mới tới giá.
 + Mã mới "mạnh hơn" vẫn có thể làm hỏng linh kiện bên cạnh.
 + Tụ gốm ghi 10 µF chưa chắc là 10 µF khi có điện áp.
 + Nhiệt đi bằng đồng và via, không đi bằng FR-4.
 + Footprint sai là lỗi đắt nhất, và là lỗi dễ tránh nhất: in ra giấy rồi ướm thử.]
+
+// =====================================================================  PHẦN 04
+#part("04", "Vẽ PCB", "Từ 88 ký hiệu trên giấy đến một tấm board 100 × 70 mm", "p4", (
+  ("04.1", "Từ schematic sang board", "Tám bước, và board này bằng số"),
+  ("04.2", "Bốn lớp và bộ luật", "Mỗi lớp làm gì, nhóm dây, khe hở, so với khả năng của xưởng"),
+  ("04.3", "Đặt linh kiện", "Mười một khối, ai được đứng gần ai"),
+  ("04.4", "Đường công suất", "24 V đi đâu, rơi bao nhiêu, chỗ nào đồng nóng nhất"),
+  ("04.5", "Gate driver và đo dòng", "Dây gate, tụ quanh U7, hai net tie ở R14"),
+  ("04.6", "Buck, GND và tín hiệu", "Vòng nóng, mặt GND liền, chỗ dây vượt khe"),
+  ("04.7", "Nhiệt", "Mỗi MOSFET có bao nhiêu đồng, nóng tới đâu"),
+  ("04.8", "Kiểm tra", "DRC nói gì, không nói gì, mười điểm cần nhớ"),
+  ("04.9", "File gia công và đặt board", "14 file trong gói Gerber, chọn gì trên trang đặt hàng"),
+  ("04.10", "Đã làm gì, chưa làm gì", "Bảng trạng thái thật của phần 04")))
+
+// ---------------------------------------------------------------- 04.1
+#lesson("04.1", "Từ schematic sang board", "Schematic nói nối với ai. PCB nói nối bằng đường nào", th: "p4", brk: false)
+#tt([Board Rev A vẽ xong: 4 lớp, 100 × 70 mm, DRC 0 lỗi.], [Chưa đặt gia công, chưa hàn, chưa đo.])
+#hinh3d("iso.jpg")[Board Rev A, KiCad dựng từ file PCB của dự án. Ảnh dựng, chưa phải board thật.]
+#sec(1, "Vì sao phải vẽ thêm lần nữa")
+#rail[
+  Schematic coi mọi dây là lý tưởng: không điện trở, không điện cảm, không nóng. Trên board thật, dây nào cũng có cả ba thứ đó. Phần 04 là chỗ hai thế giới gặp nhau.
+
+  Vì vậy vẽ PCB không phải là nối cho hết dây. Nó là chọn xem dòng lớn đi đường nào, dòng về đi đường nào, và linh kiện nào phải đứng cạnh nhau.
+]
+#hinh("p-flow")[Tám bước đã đi qua để có board Rev A. Xanh dương là chuẩn bị, cam là vẽ, xanh lá là soát và xuất.]
+#sec(2, "Board này bằng số")
+#bang((1fr, auto, 1.5fr), ("Mục", "Giá trị", "Ghi chú"),
+  [Kích thước, bề dày], [100 × 70 × 1,6 mm], [Bốn lỗ M3 ở góc, tâm cách mép 4 mm],
+  [Linh kiện trên board], [88 con], [Khớp BOM. Thêm 7 điểm đo, 2 net tie, 4 lỗ vít; tất cả nằm ở mặt trên],
+  [Chân hàn], [332 pad dán, 44 lỗ cắm], [Linh kiện chiếm 31 % mặt trên],
+  [Đoạn dây, via], [481 và 456], [332 via là GND, 75 via là VM],
+  [Dây và khe nhỏ nhất], [0,2 mm], [Chỉ ở quanh U7],
+  [Lỗ nhỏ nhất], [0,2 mm], [Năm via dẫn nhiệt dưới U7; các via khác 0,3 và 0,4 mm])
+#rail[Số liệu đọc thẳng từ file `.kicad_pcb` bằng script của dự án. Các phím dùng nhiều nhất khi vẽ board này: F8 đưa linh kiện sang, X đi dây, V đặt via, B đổ lại mảng đồng, Alt+3 xem 3D #c("kipcb").]
+#hinh3d("top.jpg", width: 80%)[Mặt trên. Nhãn in ở mọi giắc đã được đối chiếu với tên net: cả năm giắc đều khớp.]
+
+// ---------------------------------------------------------------- 04.2
+#lesson("04.2", "Bốn lớp và bộ luật", "Chia việc cho từng lớp trước, rồi mới đi dây", th: "p4")
+#tt([Bốn lớp, bốn nhóm dây, luật khe hở đã khai trong KiCad.], [Xưởng chưa chọn. Độ dày đồng lớp trong còn phải sửa cho khớp.])
+#sec(1, "Mỗi lớp một việc")
+#hinh("p-stack")[Bốn lớp của board, số đo lấy từ Board Setup trong file PCB.]
+#rail[
+  Lớp 2 là *GND liền*: không một sợi dây nào được chạy trên đó. Mọi dây ở lớp 1 đều có GND nằm ngay dưới 0,2 mm, nên dòng về luôn có đường ngắn nhất.
+
+  Lớp 3 chở nguồn. VM chiếm nửa phải vì cầu H và mạch hãm nằm ở đó. 5 V và 3,3 V chia nhau góc dưới bên trái, nơi có encoder và header MCU.
+]
+#hinh("p-layers")[Bốn lớp đồng thật của board, tô màu theo net. Hình lớn từng lớp ở phụ lục G đến J.]
+#canhbao(label: "Lệch giữa file và yêu cầu")[File KiCad khai đồng lớp trong là 17,5 µm (0,5 oz). Phần tính dòng lại cần 1 oz. Sửa Board Setup cho khớp, và *tự tay chọn 1 oz* ở mục inner copper khi đặt board.]
+
+#sec(2, "Nhóm dây")
+#rail[Thay vì nhớ từng dây phải rộng bao nhiêu, ta xếp chúng vào *net class*. KiCad lấy đúng bề rộng của nhóm mỗi khi bấm X, và DRC dùng cùng bộ số đó để soát.]
+#bang((62pt, auto, auto, 1.6fr), ("Nhóm", "Dây", "Via / lỗ", "Dùng cho"),
+  [Default], [0,2 mm], [0,6 / 0,3 mm], [Mọi tín hiệu. Thực tế đi 0,25 mm khi đủ chỗ],
+  [Gate], [0,4 mm], [0,6 / 0,3 mm], [GH1, GL1, GH2, GL2],
+  [Rail], [0,5 mm], [0,6 / 0,3 mm], [12 V, 5 V, 3,3 V và hai nút SW],
+  [Power], [1,0 mm], [0,8 / 0,4 mm], [VM, ngõ vào, OUT1, OUT2, LS_SRC, nút hãm])
+#hinh("p-widths")[Mỗi bề rộng chở được bao nhiêu dòng. Ô cuối cho thấy vì sao VM và OUT phải là mảng đồng.]
+#hieusau[1,0 mm của nhóm Power chỉ chịu 2,4 A, chưa bằng một phần ba mức cắt 8,1 A. Con số đó là mức *tối thiểu* để dây không mảnh hơn. Dòng lớn thật sự đi trong các *zone*, tức mảng đồng đổ kín một vùng.]
+
+#sec(3, "Luật của board so với khả năng của xưởng")
+#bang((1.2fr, auto, auto, 1.4fr), ("Luật", "Trong KiCad", "Xưởng làm được", "Nhận xét"),
+  [Khe giữa hai đồng], [0,2 mm], [khoảng 0,09 mm], [Dư hơn hai lần, giá vẫn ở mức thường],
+  [Đồng cách mép board], [0,5 mm], [0,2 đến 0,3 mm], [Dư],
+  [Lỗ nhỏ nhất], [0,2 mm], [0,15 đến 0,3 mm], [Tùy xưởng, có nơi tính thêm tiền],
+  [Vành đồng quanh lỗ], [0,1 mm], [chưa tra], [Via thật có vành 0,15 đến 0,2 mm])
+#rail[Cột thứ ba là năng lực công bố cho board bốn lớp 1 oz #c("jlc"), mới đọc gián tiếp. Hỏi lại đúng xưởng sẽ đặt.]
+
+// ---------------------------------------------------------------- 04.3
+#lesson("04.3", "Đặt linh kiện", "Đặt đúng chỗ thì dây tự ngắn", th: "p4")
+#tt([101 footprint đã đặt, chia 11 khối, khoảng cách đã đo lại.], [Chưa in 1:1 để ướm linh kiện thật.])
+#sec(1, "Ai đứng cạnh ai")
+#hinh("p-place")[Mười một khối trên board. Mũi tên đỏ là đường 24 V, nét đứt là đường về.]
+#rail[
+  Dòng lớn đi theo một hình chữ U ở nửa trên: vào ở J1 bên trái, qua cầu chì, diode lý tưởng, hai tụ bulk, tới cầu H rồi ra J3 bên phải. Nửa dưới dành cho tín hiệu nhỏ. Hai thế giới đó chỉ gặp nhau ở U7.
+
+  So với đề xuất ở bài 03.8, board thật đi đúng thứ tự ưu tiên: tụ cạnh cầu H, bốn MOSFET cùng R14 thành một cột, U7 sát bên, mạch buck gom hai góc, J4 ở phía đối diện cầu H.
+]
+#pagebreak(weak: true)
+#sec(2, "Khoảng cách quan trọng, đo trên file")
+#bang((1.35fr, auto, 1.6fr, auto), ("Cặp", "Đo được", "Vì sao phải gần", "Nhận xét"),
+  [Tụ 100 nF C20 tới chân VM của U7], [2,0 mm], [TI yêu cầu đặt ngay cạnh chân VM #c("drv", p: "tr. 33")], [Đạt],
+  [Tụ bơm C22, C23 tới U7], [1,3 đến 3,1 mm], [Bơm điện tích ở tần số cao], [Đạt],
+  [Tụ vào hai mạch buck], [2,7 mm], [Giữ vòng nóng nhỏ #c("lmr", p: "tr. 23")], [Đạt],
+  [C3 tới drain Q2], [5,4 mm], [Dập gai khi Q2 đóng cắt], [Đạt],
+  [C21 tới drain Q5], [8,5 mm], [Dập gai khi Q5 đóng cắt], [Hơi xa],
+  [C21 tới chân VM của U7], [10,1 mm], [TI muốn có thêm tụ từ 10 µF trên VM #c("drv", p: "tr. 33")], [Hơi xa],
+  [C4 tới Q1], [9,6 mm], [TI khuyên *tránh xa* MOSFET vì nóng #c("lm747", p: "tr. 23")], [Đạt])
+#rail[Đo từ tâm pad đến tâm pad. Hai dòng "hơi xa" vẫn chạy được, vì đường VM giữa chúng là một mảng rộng chứ không phải dây. Bản sau có thể dời C21 xuống gần Q5 và U7 hơn.]
+#nho[Thứ tự đặt tốt: giắc và lỗ vít trước vì chúng bị ràng buộc bởi vỏ hộp, rồi đường dòng lớn, rồi IC, cuối cùng là R và C nhỏ bám theo chân IC.]
+
+// ---------------------------------------------------------------- 04.4
+#lesson("04.4", "Đường công suất", "Đi theo 8,1 A từ J1 ra motor rồi quay về", th: "p4")
+#tt([Đã tính phân bố dòng trên đúng hình đồng của board.], [Chưa đo sụt áp, chưa chụp nhiệt. Mọi con số trong bài là tính toán.])
+#sec(1, "Một vòng dòng khép kín")
+#hinh("p-path")[Quay thuận. Nét liền chạy trên L1, nét đứt đen là VM qua L3, nét đứt xám là GND qua L2.]
+#chu([J1 nhận 24 V.], [F1 đứt khi chập mạch.], [Q1 chặn cắm ngược cực.], [C1, C2 giữ VM phẳng.], [Q2 băm xung, cấp dòng ra OUT1.], [J3 chân OUT1 ra motor.], [J3 chân OUT2 nhận dòng về.], [Q6 mở suốt khi quay thuận.], [R14 đo dòng.], [GND về J1 trong mặt phẳng L2.])
+#rail[
+  Q2 nằm cuối cột MOSFET, xa cụm tụ bulk nhất. VM không thể tới đó bằng L1 vì OUT1, OUT2 chắn ngang. Board giải bằng cách cho VM *lặn xuống L3* qua 36 via ở hai cụm cạnh Q1 và Q5, rồi *trồi lên* qua 24 via cạnh Q2.
+]
+
+#sec(2, "Chỗ nào đồng làm việc nặng nhất")
+#rail[Dòng điện không chia đều trong mảng đồng. Nó chen nhau ở chỗ thắt và ở chân linh kiện. Hình dưới giải lưới điện trở trên đúng hình đồng của board, rồi so từng chỗ với mức mà IPC-2221 cho là nóng thêm 10 °C.]
+#hinh("p-heat")[Dòng chen nhau ở đâu. 100 % nghĩa là nóng thêm khoảng 10 °C nếu cả dải đồng dài chịu như vậy.]
+#bang((1.5fr, auto, auto, auto, auto), ("Đoạn, ở 8,1 A", "Điện trở", "Sụt áp", "Nhiệt", "Chỗ căng nhất"),
+  [J1 tới F1], [0,51 mΩ], [4,1 mV], [33 mW], [94 %],
+  [F1 tới Q1], [0,68 mΩ], [5,5 mV], [44 mW], [114 %],
+  [VM, Q1 tới Q2 (qua L3)], [1,32 mΩ], [10,7 mV], [87 mW], [94 %],
+  [Q2 tới J3 (OUT1)], [0,68 mΩ], [5,5 mV], [44 mW], [*143 %*],
+  [J3 tới Q6 (OUT2)], [0,37 mΩ], [3,0 mV], [24 mW], [88 %],
+  [Q6 tới R14], [0,38 mΩ], [3,1 mV], [25 mW], [*183 %*],
+  [R14 về J1 (GND)], [0,56 mΩ], [4,5 mV], [37 mW], [72 %],
+  [*Cả vòng*], [*4,5 mΩ*], [*36 mV*], [*0,3 W*], [])
+#rail[
+  Đồng trong tính theo 1 oz, đồng ở 20 °C. Cả vòng chỉ ăn 36 mV trong 24 V, tức 0,15 %. Để so sánh, riêng R14 đã là 20 mΩ. Đồng của board vì vậy không phải chỗ tốn điện; câu hỏi chỉ là vài điểm *nóng cục bộ*.
+]
+#pagebreak(weak: true)
+#bang((1.5fr, auto, auto, 1.6fr), ("Nếu đồng lớp trong là", "0,5 oz", "1 oz", "Nghĩa là"),
+  [VM từ Q1 tới Q2, chỗ căng nhất], [151 %], [94 %], [0,5 oz thì L3 vượt mức 10 °C],
+  [VM từ Q1 tới Q5, chỗ căng nhất], [113 %], [76 %], [Như trên],
+  [GND từ R14 về J1, chỗ căng nhất], [123 %], [72 %], [Như trên])
+#canhbao(label: "Điều kiện của các con số này")[Muốn có cột 1 oz thì phải *đặt* 1 oz. Nếu quên chọn, board về với 0,5 oz vẫn chạy ở 3,9 A, nhưng không còn dư ở 8,1 A.]
+
+#sec(3, "Cái cổ 2,6 mm giữa Q6 và R14")
+#hinh("p-neck")[Phóng to cụm Q4, Q6, R14. Dấu chấm than là điểm nóng nhất của toàn bộ đồng trên board.]
+#hieusau(label: "183 % có phải là hỏng không")[Không hẳn. Công thức IPC-2221 dành cho một dải đồng *dài và đều*. Ở đó 183 % ứng với nóng thêm khoảng 27 °C. Cổ này chỉ dài vài mm, hai đầu là mảng rộng kéo nhiệt đi, nên thực tế sẽ thấp hơn. Nhưng nó nằm ngay cạnh hai MOSFET đang nóng, vì vậy vẫn là chỗ đầu tiên cần chụp nhiệt. Bảng tính trước đó trong `docs/design.md` cho 161 %, và ở các chỗ khác hai lần tính lệch nhau tới khoảng một phần tư. Hãy đọc chúng như ước lượng, không phải số đo.]
+
+#sec(4, "Via cũng là dây dẫn")
+#bang((1.5fr, auto, auto, 1.5fr), ("Nhóm via", "Via nóng nhất", "TI cho phép", "Nhận xét"),
+  [VM xuống và lên L3, lỗ 0,4 mm], [0,9 A], [1,1 A], [Đạt],
+  [GND quanh R14, lỗ 0,3 mm], [khoảng 1,2 A], [0,84 A], [*Vượt ở 8,1 A*. Ở 3,9 A còn khoảng 0,6 A, đạt])
+#rail[Cột "TI cho phép" lấy từ bảng cho mức nóng thêm 10 °C #c("lay", p: "tr. 12"). Các via không chia đều dòng: hàng gần pad của R14 gánh nhiều nhất. Bản sau nên thêm một hàng via sát mép pad GND của R14.]
+
+// ---------------------------------------------------------------- 04.5
+#lesson("04.5", "Gate driver và đo dòng", "Phần khó nhất của board nằm trong một ô 30 × 30 mm", th: "p4")
+#tt([Bốn dây gate, sáu tụ quanh U7 và cặp dây đo đã đi xong.], [Chưa đo sóng gate. Chưa có chỗ hàn điện trở gate.])
+#sec(1, "Tụ sát chân U7")
+#hinh("p-u7")[Quanh U7. Màu pad: đỏ VM, cam bơm điện tích, tím OUT1, xanh dương OUT2, xanh lá đo dòng.]
+#rail[Tụ gốm là bình nước nhỏ đặt cạnh người khát. Ở xa thì nước vẫn tới, nhưng trễ vài nano giây, và trong vài nano giây đó điện áp đã tụt. Vì vậy tụ *nhỏ nhất* phải nằm *gần nhất* #c("lay", p: "tr. 19–20").]
+
+#sec(2, "Bốn dây gate")
+#hinh("p-gate")[Đường đi thật của dây gate (đậm) và dây SH (nhạt). Vòng tròn đen là pad gate.]
+#rail[
+  Mỗi lần mở MOSFET, U7 bơm 25 mA vào gate trong khoảng 1,6 µs (bài 02.4). Dây gate càng dài thì điện cảm càng lớn, gate càng dễ rung. Dây dài nhất trên board là GH2, 25 mm; dòng gate đã chọn mức êm nên rủi ro rung không cao.
+
+  Gate của Q5 và Q6 bị các mảng VM, OUT và LS_SRC vây kín trên L1. Lối ra duy nhất là chui xuống L4. Cái giá là hai via mỗi dây, và mặt phẳng nằm trên chúng là VM ở L3 chứ không phải GND.
+]
+#doi("Đúng theo TI", [GH đi cặp với SH. Góc bẻ 45°. Dây rộng 0,4 mm, chỉ thu về 0,25 mm ở sát chân U7. U7 ngay cạnh cầu H.],
+  "Lệch so với TI", [TI khuyên bắt đầu từ 0,5 mm #c("lay", p: "tr. 16"), board dùng 0,4 mm. Chưa chừa chỗ cho điện trở gate 0 Ω và snubber như gợi ý ở bài 02.5.])
+#rail[
+  Lệch 0,1 mm không làm mạch hỏng. Thiếu chỗ hàn điện trở gate thì đáng tiếc hơn: nếu sóng gate rung, cách chỉnh duy nhất còn lại là đổi R nối chân IDRIVE của U7, và nó chỉnh cả bốn MOSFET cùng lúc.
+]
+
+#sec(3, "Đo dòng đúng chỗ: hai net tie")
+#hinh("p-kelvin")[Dòng motor (cam) và dây đo SP, SN (xanh) chỉ gặp nhau tại hai đầu R14.]
+#rail[
+  Đây là *Kelvin sensing* ở bài 02.5, nay thành hình trên đồng thật. *Net tie* là một footprint đặc biệt gồm hai pad nối liền nhau. Nó cho phép hai net chạm nhau tại đúng một điểm mà DRC không báo chập.
+]
+#bang((1fr, auto, auto, 1.5fr), ("Dây đo", "Dài", "Rộng", "Ghi chú"),
+  [SP], [15,3 mm], [0,2 mm], [Lấy từ mép trong của pad nóng R14],
+  [SN], [8,0 mm], [0,2 mm], [Lấy từ mép trên của pad GND R14],
+  [ISENSE_SO về J4], [37 mm], [0,25 mm], [Ngõ ra đã khuếch đại 20 lần nên đỡ sợ nhiễu])
+
+// ---------------------------------------------------------------- 04.6
+#lesson("04.6", "Buck, GND và tín hiệu", "Ba chuyện nhỏ quyết định board có nhiễu hay không", th: "p4")
+#tt([Hai mạch buck, mặt GND và toàn bộ tín hiệu đã đi xong.], [Chưa đo gợn áp ở 12 V, 5 V, 3,3 V.])
+#sec(1, "Vòng nóng của mạch buck")
+#hinh("p-buck")[Buck 5 V quanh U3, trên L1. Buck 12 V quanh U2 có cùng cách xếp.]
+#rail[TI xếp theo thứ tự: tụ vào sát VIN và GND trước, rồi tới nút SW ngắn, rồi dây FB ngắn #c("lmr", p: "tr. 23"). Cả hai mạch buck trên board theo đúng thứ tự đó. Mặt GND ở L2 nằm ngay dưới vòng nóng, làm từ trường của nó tự triệt tiêu bớt.]
+
+#sec(2, "Dòng về chọn đường nào")
+#hinh("p-ground")[Trái: dây tín hiệu L1 trên nền GND L2. Phải: dây L4 dưới các mảng nguồn của L3.]
+#rail[
+  Dòng một chiều về bằng đường ít *điện trở* nhất, tức là tỏa rộng. Dòng đổi nhanh về bằng đường ít *điện cảm* nhất, tức là bám ngay dưới dây đi. Nếu mặt phẳng bên dưới bị cắt, dòng về phải đi vòng, và cái vòng đó phát nhiễu.
+
+  Trên L1 điều này không xảy ra, vì L2 liền. Trên L4 có năm dây vượt khe giữa VM và 3,3 V của L3: 12 V, VREF, ISENSE_SO, nFAULT, SNSOUT. Chúng đều là tín hiệu chậm và có GND của L4 chạy song song, nên rủi ro thấp. PWM, DIR và encoder kênh A đi hoàn toàn trên L1.
+]
+#sec(3, "Giắc và nhãn in")
+#bang((40pt, 1.5fr, 1fr, 1.3fr), ("Giắc", "Chân theo nhãn in", "Hướng", "Lưu ý khi đấu"),
+  [J1], [+24V IN, GND], [Cửa dây ở mép trái], [Cắm ngược thì Q1 chặn],
+  [J3], [OUT2, OUT1], [Mép phải], [Đảo hai dây thì motor quay ngược],
+  [J2], [SW, VM], [Mép phải], [Chỉ nối R hãm. *Không nối motor vào đây*],
+  [J5], [5V, GND, A, B, NC], [Mép dưới], [Dò từng dây encoder trước khi cắm],
+  [J4], [2 × 10 chân, nhãn cạnh từng chân], [Mép dưới], [Chân 1 ở góc dưới bên trái])
+#canhbao[J2 và J3 cùng loại giắc, cùng cỡ, tâm cách nhau 22 mm. Cắm nhầm motor vào J2 thì motor nằm thẳng trên VM mỗi khi Q3 mở. Nên dán nhãn hai màu hoặc dùng giắc khác màu.]
+
+// ---------------------------------------------------------------- 04.7
+#lesson("04.7", "Nhiệt", "Board đủ rộng cho dòng, nhưng chưa chắc đủ rộng cho nhiệt", th: "p4")
+#tt([Đã đo diện tích đồng của từng MOSFET và ước nhiệt độ.], [Chưa đo nhiệt. Đây là rủi ro lớn nhất còn lại của board.])
+#hinh("p-thermal", width: 94%)[Diện tích đồng đo từ file. Nhiệt độ tính từ hai mốc trong datasheet CSD18540Q5B.]
+#sec(1, "Đọc hai mốc của datasheet")
+#rail[
+  TI cho hai con số tối đa của R#sub[θJA]: *50 °C/W* khi có 1 in² đồng 2 oz, và *125 °C/W* khi chỉ có pad tối thiểu #c("csd18", p: "tr. 3"). Board có 92 đến 149 mm² đồng 1 oz cho Q2, Q4, Q6, cộng mặt GND bên dưới. Con số thật nằm giữa hai mốc, và chưa ai biết ở đâu cho tới khi đo.
+]
+#bang((1fr, auto, auto, auto), ("MOSFET nóng nhất (Q2)", "Công suất", "Nếu 50 °C/W", "Nếu 125 °C/W"),
+  [3,9 A, dòng định mức], [0,55 W], [58 °C], [99 °C],
+  [8,1 A, mức cắt, chạy lâu], [1,21 W], [90 °C], [*181 °C, vượt 175 °C*])
+#rail[Tính ở không khí 30 °C. Dòng đầu an toàn ở cả hai đầu. Dòng sau thì không chắc, nên *đừng giữ quá 3,9 A lâu trước khi đo nhiệt*. Vọt lên 8,1 A trong lúc khởi động thì được, vì khối đồng cần thời gian mới nóng lên.]
+#sec(2, "Ba đường thoát nhiệt trên board")
+- *Lan ngang trong L1.* Q5 và Q1 có lợi nhất vì tab nối vào bus VM 493 mm². Q2 thiệt nhất: mảng VM riêng của nó chỉ 92 mm².
+- *Xuống L3 qua via VM.* Quanh Q2 có một hàng via nối mảng riêng đó với 2434 mm² đồng VM ở L3. Đây là lối thoát chính của Q2.
+- *Xuyên prepreg 0,2 mm* xuống GND, ước khoảng 5 °C/W cho mảng 140 mm². Q4 và Q6 dựa vào đường này vì tab của chúng là OUT.
+#rail[Bản sau có thể đục via dưới tab Q4, Q6 xuống một mảng OUT trên L4 để đón nhiệt. Đổi lại, nút OUT to hơn sẽ phát nhiễu nhiều hơn. Đây là đánh đổi thường gặp nhất khi vẽ cầu H.]
+
+// ---------------------------------------------------------------- 04.8
+#lesson("04.8", "Kiểm tra", "Máy soát được hình học. Người phải soát ý nghĩa", th: "p4")
+#tt([DRC, ERC, khớp schematic, khớp Gerber, khớp BOM.], [Chưa ướm linh kiện thật, chưa có người thứ hai soát.])
+#sec(1, "Kết quả chạy máy")
+#bang((1.3fr, auto, 1.7fr), ("Phép kiểm", "Kết quả", "Nghĩa là"),
+  [DRC, đổ lại mọi mảng đồng trước khi chạy], [*0 lỗi*], [Không chỗ nào sát hơn luật, không chập],
+  [Dây chưa nối], [*0*], [Mọi net đã nối đủ],
+  [Khớp với schematic (parity)], [*0 lệch*], [Board không thiếu, không thừa linh kiện],
+  [ERC của schematic], [0 lỗi, 6 cảnh báo], [Sáu symbol Q1–Q6 khác bản trong thư viện, không ảnh hưởng nối dây],
+  [Gerber xuất lại rồi so từng file], [Khớp], [Đồng, mask, kem, viền, lỗ khoan đúng với file PCB. Chữ in chỉ khác do tùy chọn cắt theo mask],
+  [File vị trí và BOM], [88 / 88], [Mã linh kiện và tọa độ khớp board])
+#rail[Chạy lại ngày 01/01/2027 bằng KiCad 10.0.9, trên commit `582a0f6`.]
+
+#sec(2, "Điều máy không thấy")
+#hinh("p-review")[Mười điểm rút ra khi soát tay. Đỏ: xử lý trước khi đặt. Cam: chạy được nhưng phải đo. Xanh: để bản sau.]
+#pagebreak(weak: true)
+#bang((32pt, 1.1fr, 1.9fr), ("", "Việc", "Làm cụ thể"),
+  [1], [Khai lại đồng lớp trong], [Board Setup, Physical Stackup: đổi In1.Cu và In2.Cu thành 0,035 mm. Chạy lại DRC, xuất lại Gerber],
+  [2], [Nới đồng quanh H2, H3], [Trên L3, mảng VM và 5 V chỉ cách thành lỗ 0,25 mm. Vẽ vùng cấm đồng rộng hơn lỗ 1 mm],
+  [3], [Ướm giắc và đế cầu chì], [Đo chân KF128 so với lỗ 1,3 mm. Xem datasheet Keystone 3568 để chốt 20 A hay 30 A],
+  [4], [Cổ Q6 sang R14], [Chụp nhiệt ở 3,9 A, rồi tăng dần. Bản sau nới mảng LS_SRC và thêm via GND cạnh R14],
+  [5, 6], [Dây gate], [Đo V#sub[GS] của Q5, Q6 bằng que đo ngắn. Rung quá 20 V là phải dừng],
+  [7], [Đồng quanh MOSFET], [Gắn cặp nhiệt lên Q2, đọc sau mười phút ở 3,9 A],
+  [8], [C21 ở xa], [Đo gợn VM ngay tại chân U7 khi PWM chạy],
+  [9, 10], [Chỗ hàn phụ], [Thêm footprint R gate 0 Ω, RC snubber ở OUT1, OUT2 và ba fiducial])
+#canhbao(label: "Ba việc đỏ")[Chỉ ba việc đầu cần xong *trước khi* bấm đặt board. Việc 1 và 2 sửa trong KiCad mất vài phút. Việc 3 cần linh kiện thật và một cây thước kẹp.]
+
+#sec(3, "Danh sách tự soát cho board sau")
+#soat([Đổ lại mảng đồng (phím B) rồi mới chạy DRC], [Bật mục so với schematic trong cửa sổ DRC], [Mở 3D, xoay một vòng, nhìn hướng giắc], [Mở Gerber bằng trình xem riêng, không phải PCB Editor], [Lần theo dòng lớn bằng ngón tay từ nguồn tới tải rồi về], [Chân 1 của mọi IC và cực của mọi tụ, diode], [Nhãn in ở giắc khớp tên net], [In 1:1, đặt linh kiện thật lên giấy])
+
+// ---------------------------------------------------------------- 04.9
+#lesson("04.9", "File gia công và đặt board", "Xưởng không mở KiCad. Xưởng đọc Gerber", th: "p4")
+#tt([Đã xuất gói Gerber, file khoan và file vị trí.], [*Chưa gửi xưởng, chưa đặt hàng.* Gói hiện tại cần xuất lại sau khi sửa việc 1 và 2.])
+#sec(1, "Trong gói có gì")
+#hinh("p-fab")[14 file trong `01_DC_Motor_Controller_revA_gerber.zip`.]
+#rail[*Gerber* là bản in từng lớp: mỗi file một lớp, chỉ gồm hình và tọa độ. *File khoan* ghi vị trí và cỡ từng lỗ, tách riêng lỗ mạ đồng (PTH) và lỗ trơn (NPTH). Xưởng không biết gì về schematic, nên lỗi nào có trong Gerber thì sẽ có trên board.]
+
+#sec(2, "Chọn gì trên trang đặt hàng")
+#bang((1fr, auto, 1.7fr), ("Mục", "Chọn", "Lý do"),
+  [Số lớp, kích thước], [4 lớp, 100 × 70 mm], [Theo file],
+  [Vật liệu, bề dày], [FR-4 Tg từ 150 °C, 1,6 mm], [Chịu được vài lần khò (bài 03.7)],
+  [Đồng lớp ngoài], [1 oz], [Các phép tính ở bài 04.4 dựa trên số này],
+  [*Đồng lớp trong*], [*1 oz*], [*Dễ sót nhất.* Nhiều nơi để sẵn 0,5 oz],
+  [Lớp mạ], [ENIG], [U7 chân cách 0,5 mm cần mặt phẳng. File mô tả đang để trống mục này],
+  [Dây, khe nhỏ nhất], [0,2 / 0,2 mm], [Theo file],
+  [Lỗ nhỏ nhất], [0,2 mm], [Hỏi phụ phí. Nếu đắt, đổi năm via dưới U7 sang 0,3 mm],
+  [Khuôn in kem], [Đặt kèm, thép 0,12 mm], [U7 và sáu MOSFET có pad nằm dưới thân])
+#sec(3, "Trước khi bấm đặt")
+#buoc([*Sửa ba việc đỏ* ở bài 04.8, chạy lại DRC.], [*Xuất lại* Gerber, khoan và file vị trí. Không dùng gói cũ.], [*Mở gói bằng trình xem Gerber*, đếm đủ bốn lớp đồng và nhìn đúng thứ tự lớp.],
+  [*Đo R motor* để chốt F1, R14. Hai con này không đổi hình board, nhưng đổi BOM.], [*Đặt số lượng nhỏ.* Rev A là bản để học và đo, gần như chắc chắn sẽ có Rev B.])
+
+// ---------------------------------------------------------------- 04.10
+#v(10pt)
+#lesson("04.10", "Đã làm gì, chưa làm gì", "Bảng trạng thái thật, ngày 01/01/2027", th: "p4", brk: false)
+#bang((1.1fr, 66pt, 1.9fr), iy: 3.9pt, ("Việc", "Trạng thái", "Chi tiết"),
+  [Viền board, đặt linh kiện], ok, [100 × 70 mm, bốn lỗ M3, 88 linh kiện ở mặt trên],
+  [Đi dây, đổ đồng], ok, [0 dây chưa nối],
+  [DRC, khớp schematic], ok, [0 lỗi, 0 lệch],
+  [Tính dòng trên hình đồng thật], ok, [Một chiều, ở 20 °C, chưa kể nhiệt],
+  [Khai báo lớp đồng], do, [File ghi 0,5 oz cho lớp trong, cần 1 oz],
+  [File gia công], do, [Đã xuất và khớp file PCB. Cần xuất lại sau khi sửa],
+  [In 1:1, ướm linh kiện], no, [Chưa có linh kiện trên tay],
+  [Mô phỏng nhiệt, mô phỏng gate], no, [Nên có trước khi chạy quá 3,9 A],
+  [Chọn xưởng, đặt board], no, [Chờ xong ba việc đỏ ở bài 04.8],
+  [Hàn, đo, chạy motor], no, [Chưa có board])
+#sec(1, "Khi board về: đo theo thứ tự này")
+#buoc([*Chưa hàn gì:* đo điện trở VM với GND, 12 V, 5 V, 3,3 V với GND. Không chỗ nào được chập.], [*Hàn phần nguồn phụ*, cấp 24 V qua nguồn có giới hạn 0,2 A. Đọc 12 V, 5 V, 3,3 V ở TP2, TP3, TP4.],
+  [*Hàn U7 và cầu H*, chưa nối motor. Xem sóng gate và OUT1, OUT2 với duty 10 %.], [*Nối motor*, giới hạn dòng 1 A, rồi tăng dần. So ISENSE_SO với ampe kìm.], [*Chạy 3,9 A mười phút*, chụp nhiệt Q2, Q6, R14 và cổ LS_SRC.])
+#nho(label: "Nếu chỉ nhớ năm điều của phần 04")[
++ Đặt linh kiện quyết định phần lớn chất lượng board. Đi dây chỉ là hệ quả.
++ Mỗi dòng đi đều có dòng về. Giữ một mặt GND liền để nó tự tìm đường ngắn nhất.
++ Dòng lớn cần *mảng* và nhiều via, và luôn chen ở chỗ thắt.
++ Dây đo bắt đầu từ đúng pad của shunt, không từ mảng đồng gần đó.
++ DRC 0 lỗi nghĩa là *làm được*, chưa nghĩa là *chạy tốt*.]
 
 // =====================================================================  PHỤ LỤC
 #lesson("A", "Nguồn tham khảo", "Tài liệu đã dùng, kèm trang và đường dẫn", th: "back")
@@ -1630,7 +1897,10 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
 #nguon("kt", "AN-1520 A Guide to Board Layout for Best Thermal Resistance for Exposed Packages", "Texas Instruments", "SNVA183B", ti("pdf/snva183"))
 #nguon("fr4", "R-1766, vật liệu FR-4 cho PCB nhiều lớp", "Panasonic", "giá trị điển hình", "https://industrial.panasonic.com/ww/products/pt/glass-epoxy-multi/ger1766")
 #nguon("hip", "HIPER M, R-1755M", "Panasonic", "giá trị điển hình", "https://industrial.panasonic.com/ww/products/pt/hiper/hiperm")
+#nguon("jlc", "Năng lực gia công PCB bốn lớp", "JLCPCB, PCBWay", "trang năng lực", "https://jlcpcb.com/features/4-layer-pcb", note: "Đọc qua kết quả tìm kiếm, chưa mở được trang hãng.")
 #rail[*Dữ liệu BOM:* `docs/data/bom.csv` của dự án, tồn kho và giá tra ngày 01/01/2027.]
+
+#rail[*PCB:* `hardware/01_DC_Motor_Controller.kicad_pcb`, commit `582a0f6`. Khoảng cách, diện tích và phân bố dòng tính bằng `scripts/pcb_extract.py` và `scripts/pcb_current.py`. Ảnh 3D do KiCad 10 dựng, dùng mô hình linh kiện của thư viện KiCad.]
 
 #rail[*Schematic và ảnh:* schematic của dự án, nhánh `claude/optimistic-noether-31treg`, commit `3a73a95`. Ảnh motor do tác giả chụp. Các hình còn lại do dự án tự vẽ bằng `scripts/draw_report_*.py`.]
 
@@ -1639,7 +1909,7 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
 #bang((1.9fr, 1fr, 92pt), size: 7.8pt, ("Ảnh", "Tác giả", "Giấy phép"), ..credits.map(m => (link(m.url, text(fill: rgb("#4338CA"), m.ten_goc)), m.tac_gia, m.giay_phep)).flatten())
 
 #v(8pt)
-#lesson("B", "Thuật ngữ", "Giải thích ngắn các từ hay gặp", th: "back", brk: false)
+#lesson("B", "Thuật ngữ", "Giải thích ngắn các từ hay gặp", th: "back")
 #bang((98pt, 1fr), size: 8pt, iy: 4pt, ("Từ", "Nghĩa trong tài liệu này"),
   [Back-EMF (E)], [Điện áp motor tự sinh ra khi quay, tỉ lệ với tốc độ],
   [Bão hòa], [Lõi cuộn cảm không chứa thêm từ trường được nữa, điện cảm tụt và dòng vọt lên],
@@ -1663,11 +1933,14 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
   [ESR, ESL], [Điện trở và điện cảm ký sinh nằm sẵn trong mọi con tụ],
   [Fail-safe], [Mất điều khiển thì mạch tự rơi về trạng thái an toàn],
   [Fast decay], [Dòng motor giảm nhanh vì VM cũng kéo nó xuống],
+  [Fiducial], [Chấm đồng tròn để camera của máy dán canh vị trí board],
   [Footprint], [Hình pad đồng trên board để hàn một linh kiện],
   [FR-4], [Tấm nền PCB phổ biến: vải thủy tinh tẩm epoxy],
   [Gerber], [Bộ file mô tả từng lớp của PCB, gửi cho xưởng để làm board],
   [Hằng số thời gian (τ)], [Thời gian để tín hiệu đi được 63 % quãng đường; bằng R·C hoặc L/R],
+  [Hot loop (vòng nóng)], [Vòng dòng bật tắt nhanh nhất trong một mạch đóng cắt, cần làm nhỏ nhất],
   [Hysteresis], [Ngưỡng bật và ngưỡng tắt khác nhau, tránh bật tắt liên tục],
+  [IPC-2221], [Tiêu chuẩn thiết kế PCB, có công thức bề rộng đồng theo dòng và độ nóng],
   [Kelvin sensing], [Đo áp trên shunt bằng hai dây riêng, không dùng chung đường dòng lớn],
   [Line driver], [Ngõ ra vi sai, mỗi kênh có hai dây luôn ngược nhau],
   [Load dump], [Điện áp vọt lên khi ắc quy tuột ra lúc máy phát đang chạy],
@@ -1676,9 +1949,13 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
   [MPN], [Mã đặt hàng đầy đủ của hãng],
   [MSL], [Mức nhạy ẩm của vỏ IC, cho biết được để ngoài túi bao lâu],
   [Net], [Các điểm được nối điện với nhau, có chung một tên],
+  [Net class], [Nhóm các net dùng chung bề rộng dây, cỡ via và khe hở],
+  [Net tie], [Footprint nối hai net khác tên tại đúng một điểm],
   [ngspice], [Lõi mô phỏng mạch nằm sẵn trong KiCad],
+  [NPTH, PTH], [Lỗ không mạ đồng (lỗ vít) và lỗ có mạ đồng (chân cắm, via)],
   [Nửa cầu], [Hai MOSFET chồng nhau, điểm giữa nối ra tải],
   [Open-drain, open collector], [Ngõ ra chỉ kéo xuống được, cần điện trở kéo lên],
+  [Parity], [Phép so board với schematic: thiếu, thừa hay lệch linh kiện],
   [PI], [Bộ điều khiển cộng hai phần: theo sai số hiện tại và theo sai số cộng dồn],
   [Pull-up, pull-down], [Điện trở giữ một dây ở mức 1 hoặc mức 0 khi không ai lái nó],
   [Push-pull], [Ngõ ra tự kéo được cả lên lẫn xuống],
@@ -1688,22 +1965,26 @@ Firmware phải giảm duty từ từ và chờ motor gần dừng rồi mới �
   [Slow decay], [Dòng motor chạy vòng qua hai MOSFET dưới và giảm chậm],
   [Snubber], [Cặp R và C nhỏ dùng để dập rung ở điểm đóng cắt],
   [Solder mask], [Lớp sơn phủ board, chừa lỗ ở chỗ cần hàn],
+  [Stencil], [Tấm thép đục lỗ để in kem hàn lên pad],
   [Stackup], [Cách xếp các lớp đồng và lớp cách điện trong PCB],
   [Switching loss], [Nhiệt sinh ra trong lúc MOSFET đang đóng hoặc mở],
   [Tg], [Nhiệt độ mà epoxy trong FR-4 bắt đầu mềm],
+  [Thermal relief], [Pad nối vào mảng đồng bằng vài nan mảnh, để dễ hàn],
   [Tombstone], [Linh kiện dựng đứng một đầu vì hai pad nóng không đều],
   [TVS], [Diode kẹp xung điện áp để bảo vệ mạch],
   [Via], [Ống đồng nối các lớp của PCB],
   [VM], [Rail nguồn công suất của motor, nằm sau ideal diode],
-  [Windup], [Phần I của bộ PI cộng dồn quá mức khi ngõ ra đã chạm giới hạn])
+  [Windup], [Phần I của bộ PI cộng dồn quá mức khi ngõ ra đã chạm giới hạn],
+  [Zone], [Mảng đồng đổ kín một vùng, tự chừa khe quanh net khác])
 
 // --- schematic đầy đủ
-#let full(code, file, w, h, paper, width, name) = {
-  set page(paper: paper, flipped: true, margin: (x: 12mm, top: 20mm, bottom: 15mm))
-  [#metadata((theme: "back", title: code + "  " + name, code: code, name: name, sub: none)) <les>]
-  align(center + horizon, sch(file, ..w, ..h, width: width))
-}
 #full("C", "root", (8, 8), (408, 282), "a3", 374mm, "Schematic: sheet gốc (A3)")
 #full("D", "gate_driver", (106, 46), (268, 152), "a4", 256mm, "Schematic: gate_driver")
 #full("E", "h_bridge", (78, 38), (212, 149), "a4", 200mm, "Schematic: h_bridge")
 #full("F", "mcu_io", (10, 11), (285, 199), "a4", 246mm, "Schematic: mcu_io")
+
+// --- bốn lớp đồng
+#lop("G", "p-full1", "PCB: lớp 1 (F.Cu)", [Nhìn từ mặt trên. Đỏ VM, cam ngõ vào, xanh dương OUT2, tím OUT1, nâu LS_SRC, hồng R hãm, xám GND.])
+#lop("H", "p-full2", "PCB: lớp 2 (In1.Cu)", [GND liền, không có dây. Chấm trắng là lỗ chừa quanh via của net khác.])
+#lop("I", "p-full3", "PCB: lớp 3 (In2.Cu)", [Các mảng nguồn. Nhìn xuyên từ mặt trên.])
+#lop("J", "p-full4", "PCB: lớp 4 (B.Cu)", [GND, dây gate của nửa cầu OUT2 và tín hiệu. Nhìn xuyên từ mặt trên, không lật gương.])

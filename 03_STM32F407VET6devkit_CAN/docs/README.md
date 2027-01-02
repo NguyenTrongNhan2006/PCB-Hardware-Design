@@ -1,8 +1,8 @@
 # Báo cáo thiết kế PCB STM32F407 DEVKIT
 
-**Nguyễn Trọng Nhân** · A56 · 12/12/2026 · KiCad 10.0.8
+**Nguyễn Trọng Nhân** · A58 · 02/01/2027 · KiCad 10
 
-[Tổng quan](../README.md) · [Sơ đồ khối A4](pdf/Block_Diagram_A56.pdf) · [Schematic A2](pdf/Schematic_A2.pdf) · [PCB](../hardware/STM32F407_DEVKIT.kicad_pcb) · [BOM](../bom/STM32F407_DEVKIT_BOM.xlsx)
+[Tổng quan](../README.md) · [Lý thuyết](devkit_basics.md) · [Bố trí và đi dây](layout.md) · [PDF tài liệu học](report/STM32F407_Devkit_CAN_Report.pdf) · [Sơ đồ khối A4](pdf/Block_Diagram_A56.pdf) · [Schematic A2](pdf/Schematic_A2.pdf) · [PCB](../hardware/STM32F407_DEVKIT.kicad_pcb) · [BOM](../bom/STM32F407_DEVKIT_BOM.xlsx)
 
 ## Kết quả
 
@@ -12,7 +12,16 @@
 |---|---:|---:|---:|---:|---:|
 | A43 | 0 | 0 | 10 | 0 | 0 |
 | A55 | 0 | 1 | 0 | 0 | 0 |
-| **A56** | **0** | **0** | **0** | **0** | **0** |
+| A56 | 0 | 0 | 0 | 0 | 0 |
+| A57 | 0 | 0 | 0 | 0 | 0 |
+| **A58** | **0** | **0** | **0** | **0** | **0** |
+
+- **A57:** C4 từ dưới module ST-LINK sang mặt sau, cạnh chân nguồn U4.
+- **A58:** C40 về dưới bụng U12 và đổi từ 0805 sang 0603 (schematic, BOM đã sửa theo). C37 vào chỗ cũ của C40, phía U11.
+
+114 footprint còn lại giữ nguyên vị trí. [Lý do và hình](layout.md#4-ba-tụ-đã-dời).
+
+Bảng dưới là 10 net đã nối từ A43 tới A56.
 
 | Nhóm | Net đã nối | Điểm kiểm tra |
 |---|---|---|
@@ -23,7 +32,7 @@
 
 A56 gỡ đoạn `SWDIO` thừa dài 0,1816 mm trên `In2.Cu` gây cảnh báo ở A55. Không thay đổi schematic, vị trí 117 footprint, vùng cấm quanh Y1/Y2 hay quy tắc DRC.
 
-[Đối chiếu pad theo net](reports/Connectivity_A56.csv) · [DRC A56](reports/DRC_A56.json) · [ERC JSON](reports/ERC.json) · [ERC dạng text](reports/ERC.rpt)
+[Đối chiếu pad theo net](reports/Connectivity_A56.csv) · [DRC A58](reports/DRC_A58.json) · [DRC A57](reports/DRC_A57.json) · [DRC A56](reports/DRC_A56.json) · [ERC JSON](reports/ERC.json) · [ERC dạng text](reports/ERC.rpt)
 
 ## PCB và nguồn
 
@@ -55,4 +64,4 @@ kicad-cli pcb drc --refill-zones --all-track-errors --severity-all --schematic-p
 kicad-cli sch erc --severity-all --format json -o erc.json STM32F407_DEVKIT.kicad_sch
 ```
 
-Các báo cáo liệt kê phép kiểm tra ở mức Ignore trong `ignored_checks`. Project không có DRC/ERC exclusion. Trước khi đặt linh kiện, cần đối chiếu 14 dòng `CHECK_LCSC` trong [BOM CSV](../bom/STM32F407_DEVKIT.csv). Hoạt động của nguồn, cảm biến, SWD và bus CAN cần được xác nhận trên bo thực tế.
+Các báo cáo liệt kê phép kiểm tra ở mức Ignore trong `ignored_checks`. Project không có DRC/ERC exclusion. [BOM CSV](../bom/STM32F407_DEVKIT.csv) đã có mã LCSC cho mọi dòng cần JLCPCB lắp. Ngày 02/01/2027 chỉ còn U2 BMP280 hết hàng (LCSC đã ngừng bán), phải mua nơi khác. Hoạt động của nguồn, cảm biến, SWD và bus CAN cần được xác nhận trên bo thực tế.

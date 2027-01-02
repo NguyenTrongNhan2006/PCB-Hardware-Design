@@ -8,6 +8,7 @@
   p1: (c: rgb("#4338CA"), b: rgb("#8B5CF6"), bg: rgb("#F0EFFF"), name: "Phần 01: Ý tưởng và cơ sở lý thuyết"),
   p2: (c: rgb("#0F766E"), b: rgb("#10B981"), bg: rgb("#E9F8F4"), name: "Phần 02: Thiết kế schematic"),
   p3: (c: rgb("#C2410C"), b: rgb("#F59E0B"), bg: rgb("#FFF4E8"), name: "Phần 03: BOM, footprint và vật liệu"),
+  p4: (c: rgb("#BE185D"), b: rgb("#F472B6"), bg: rgb("#FDF0F6"), name: "Phần 04: Vẽ PCB"),
   back: (c: rgb("#334155"), b: rgb("#64748B"), bg: rgb("#F1F5F9"), name: "Phụ lục"),
 )
 #let theme = state("theme", "front")
@@ -24,7 +25,7 @@
   if l.len() > 0 { l.last().value } else { (theme: "front", title: "") }
 }
 #let report(body) = {
-  set document(title: "Board điều khiển động cơ DC, phần 0 đến 3", author: "Nguyễn Trọng Nhân")
+  set document(title: "Board điều khiển động cơ DC, phần 0 đến 4", author: "Nguyễn Trọng Nhân")
   set text(font: "Inter", size: 9.6pt, lang: "vi", fill: ink, hyphenate: false)
   set par(leading: .68em, spacing: .82em, justify: false)
   show raw: set text(font: "DejaVu Sans Mono", size: 8.4pt)
@@ -46,7 +47,7 @@
     },
     footer: context {
       set text(size: 7.6pt, fill: muted)
-      grid(columns: (1fr, auto), [#doc-title, phần 0 đến 3], [Trang #text(weight: 700, fill: themes.at(current-lesson().theme).c, counter(page).display()) / #counter(page).final().first()])
+      grid(columns: (1fr, auto), [#doc-title, phần 0 đến 4], [Trang #text(weight: 700, fill: themes.at(current-lesson().theme).c, counter(page).display()) / #counter(page).final().first()])
     },
   )
   body
@@ -87,6 +88,8 @@
   block(width: 100%, above: 5pt, below: 11pt, fill: t.bg, radius: 3pt, inset: (x: 7pt, y: 4.5pt), text(size: 8pt)[#text(weight: 700, fill: t.c)[Hình #les-code.get()-#context les-counter.display()]#h(5pt)#text(fill: rgb("#475569"), body)])
 }
 #let hinh(name, caption, width: 100%) = block(breakable: false, width: 100%, above: 9pt, below: 12pt)[#align(center, image("figs/" + name + ".svg", width: width)) #cap(caption)]
+
+#let hinh3d(file, caption, width: 100%) = block(breakable: false, width: 100%, above: 9pt, below: 12pt)[#align(center, box(radius: 5pt, clip: true, stroke: .6pt + hair, image("pcb/" + file, width: width))) #cap(caption)]
 
 // Cắt một vùng của sheet KiCad. Tọa độ tính bằng mm trên sheet; marks = ((x, y, "1"), ...)
 #let sheets = (root: (419.98, 297.0), gate_driver: (297.0, 210.0), h_bridge: (297.0, 210.0), mcu_io: (297.0, 210.0))
@@ -161,7 +164,7 @@
 
 // --- nguồn
 #let refs = state("refs", ())
-#let ref-keys = ("drv", "irs", "ir2110", "lmd", "slua", "slva714", "af66", "aft0", "lm747", "idio", "lmr", "buck", "tlv", "ucc", "csd18", "csd19", "ap", "lvc", "aaem", "stm", "mca", "smbj", "tama", "phx", "srn", "mot", "dec", "foc", "lay", "cl32", "ifx", "qfn", "sold", "msl", "pan", "cra", "mur", "grm", "life", "kt", "fr4", "hip", "kigs", "kisch", "kipcb")
+#let ref-keys = ("drv", "irs", "ir2110", "lmd", "slua", "slva714", "af66", "aft0", "lm747", "idio", "lmr", "buck", "tlv", "ucc", "csd18", "csd19", "ap", "lvc", "aaem", "stm", "mca", "smbj", "tama", "phx", "srn", "mot", "dec", "foc", "lay", "cl32", "ifx", "qfn", "sold", "msl", "pan", "cra", "mur", "grm", "life", "kt", "fr4", "hip", "kigs", "kisch", "kipcb", "jlc")
 #let c(key, p: none) = { let i = ref-keys.position(k => k == key) + 1; link(label("ref-" + key), text(size: .88em, fill: rgb("#4338CA"))[[#i#if p != none [, #p]]]) }
 #let nguon(key, title, by, where, url, note: none) = {
   let i = ref-keys.position(k => k == key) + 1
@@ -176,15 +179,15 @@
 #let cover() = page(margin: 0pt, paper: "a4", header: none, footer: none)[
   #place(top, rect(width: 100%, height: 150mm, fill: gradient.linear(rgb("#1E1B4B"), rgb("#312E81"), rgb("#2E4A7F"), rgb("#0F766E"), angle: 28deg)))
   #place(top + right, dy: 14mm, { for i in range(16) { place(top + right, dy: i * 8mm, line(length: 92mm, stroke: .35pt + rgb("#FFFFFF2A"))) }; for i in range(12) { place(top + right, dx: -i * 8mm, line(start: (0mm, 0mm), end: (0mm, 120mm), stroke: .35pt + rgb("#FFFFFF2A"))) } })
-  #place(top + left, dx: 22mm, dy: 26mm, box(fill: rgb("#FFFFFF2E"), radius: 3pt, inset: (x: 8pt, y: 5pt), text(fill: white, weight: 600, size: 8.6pt)[Đồ án PCB với KiCad 10  |  Phần 0 đến 3]))
+  #place(top + left, dx: 22mm, dy: 26mm, box(fill: rgb("#FFFFFF2E"), radius: 3pt, inset: (x: 8pt, y: 5pt), text(fill: white, weight: 600, size: 8.6pt)[Đồ án PCB với KiCad 10  |  Phần 0 đến 4]))
   #place(top + left, dx: 22mm, dy: 43mm, box(width: 165mm)[#set par(leading: .42em); #text(fill: white, weight: 800, size: 38pt)[Board điều khiển \ động cơ DC]])
-  #place(top + left, dx: 22mm, dy: 84mm, text(fill: white, weight: 700, size: 13.5pt)[Từ nguồn học, ý tưởng, schematic đến BOM và vật liệu])
+  #place(top + left, dx: 22mm, dy: 84mm, text(fill: white, weight: 700, size: 13.5pt)[Từ nguồn học, ý tưởng, schematic, BOM đến PCB bốn lớp])
   #place(top + left, dx: 22mm, dy: 92mm, text(fill: rgb("#DDE3F5"), size: 9.8pt)[Cầu H 24 V, driver DRV8701E, hãm tái sinh, MCU STM32F407VET6])
   #place(top + left, dx: 0mm, dy: 126mm, pad(x: 22mm, box(width: 166mm, stack(spacing: 3.6mm,
-    card("04", "Vẽ PCB", "chưa làm", rgb("#475569"), rgb("#94A3B8"), 118mm), card("03", "BOM, footprint và vật liệu", "88 linh kiện, chọn mã, thay mã, lắp ráp", rgb("#C2410C"), rgb("#F59E0B"), 130mm),
+    card("04", "Vẽ PCB", "4 lớp, 100 × 70 mm, DRC 0 lỗi", rgb("#BE185D"), rgb("#F472B6"), 118mm), card("03", "BOM, footprint và vật liệu", "88 linh kiện, chọn mã, thay mã, lắp ráp", rgb("#C2410C"), rgb("#F59E0B"), 130mm),
     card("02", "Thiết kế schematic", "4 sheet, 8 khung, 88 linh kiện", rgb("#0F766E"), rgb("#10B981"), 142mm), card("01", "Ý tưởng và cơ sở lý thuyết", "phương án, MOSFET, cầu H, block diagram", rgb("#4338CA"), rgb("#8B5CF6"), 154mm),
     card("00", "Thông tin chung", "lộ trình học KiCad, video nên xem: BMS, motor, ECU", rgb("#1D4ED8"), rgb("#0EA5E9"), 166mm)))))
-  #place(bottom + left, dx: 22mm, dy: -20mm, text(size: 8.8pt, fill: muted)[Nguyễn Trọng Nhân  |  01/01/2027  |  Bản 1.3 \ Schematic và BOM theo commit `3a73a95`. Mọi số liệu là tính toán hoặc trích datasheet, chưa mô phỏng, chưa đo.])
+  #place(bottom + left, dx: 22mm, dy: -20mm, text(size: 8.8pt, fill: muted)[Nguyễn Trọng Nhân  |  01/01/2027  |  Bản 1.4 \ Schematic, BOM và PCB theo commit `582a0f6`. Mọi số liệu là tính toán hoặc trích datasheet, chưa mô phỏng, chưa đo.])
 ]
 #let part(n, title, sub, th, items) = {
   let t = themes.at(th)
@@ -194,4 +197,30 @@
     #place(top + left, dx: 22mm, dy: 37mm, box(width: 160mm)[#text(fill: white, size: 11.5pt, weight: 600)[Phần #n] \ #v(2pt) #text(fill: white, size: 27pt, weight: 800, title) \ #v(3pt) #text(fill: rgb("#FFFFFFD8"), size: 11.5pt, sub)])
     #place(top + left, dx: 22mm, dy: 118mm, box(width: 166mm, grid(columns: (21mm, 1fr), row-gutter: 13pt, ..items.map(((a, b, d)) => (pill(a, fill: t.bg, fg: t.c, size: 8.6pt), [#text(weight: 700, size: 10.6pt, b) \ #text(size: 8.8pt, fill: muted, d)])).flatten())))
   ]
+}
+
+// --- trang giới thiệu, mục lục, trang phụ lục khổ ngang
+#let modau(title, sub) = {
+  [#metadata((theme: "front", title: title, code: "", name: title, sub: "")) <les>]
+  block(width: 100%, fill: gradient.linear(themes.front.bg, white), stroke: (left: 3.2pt + themes.front.c), radius: (right: 6pt), inset: (x: 13pt, y: 11pt), below: 13pt)[#text(size: 17pt, weight: 800, title) \ #v(-1pt) #text(size: 10pt, fill: themes.front.c, sub)]
+}
+#let mucluc() = context {
+  let ls = query(<les>).filter(m => m.value.code != "")
+  for (th, n) in (("p0", "Phần 00"), ("p1", "Phần 01"), ("p2", "Phần 02"), ("p3", "Phần 03"), ("p4", "Phần 04"), ("back", "Phụ lục")) {
+    let t = themes.at(th)
+    block(above: 9pt, below: 5pt, text(weight: 800, fill: t.c, size: 9.6pt, t.name))
+    for m in ls.filter(m => m.value.theme == th) {
+      block(above: 4.4pt, below: 4.4pt, link(m.location(), text(fill: ink, size: 9.2pt, grid(columns: (36pt, auto, 1fr, auto), column-gutter: 4pt, text(fill: t.c, weight: 700, m.value.code), m.value.name, box(width: 100%, repeat(text(fill: hair)[ .])), str(m.location().page())))))
+    }
+  }
+}
+#let full(code, file, w, h, paper, width, name) = {
+  set page(paper: paper, flipped: true, margin: (x: 12mm, top: 20mm, bottom: 15mm))
+  [#metadata((theme: "back", title: code + "  " + name, code: code, name: name, sub: none)) <les>]
+  align(center + horizon, sch(file, ..w, ..h, width: width))
+}
+#let lop(code, fig, name, note) = {
+  set page(paper: "a4", flipped: true, margin: (x: 12mm, top: 20mm, bottom: 15mm))
+  [#metadata((theme: "back", title: code + "  " + name, code: code, name: name, sub: none)) <les>]
+  align(center + horizon, { image("figs/" + fig + ".svg", height: 160mm); text(size: 8.4pt, fill: muted, note) })
 }

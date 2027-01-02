@@ -20,8 +20,8 @@ def road():
     f.raw(f'<path d="{d}" fill="none" stroke="#E2E8F0" stroke-width="30" stroke-linecap="round"/><path d="{d}" fill="none" stroke="white" stroke-width="2.4" stroke-dasharray="12 12"/>')
     S = ((0, top, "1", "Làm quen KiCad", "cài đặt, mở project", "green", "xong"), (1, top, "2", "Schematic và ERC", "vẽ sheet, soát lỗi nối dây", "green", "xong, phần 02"),
          (2, top, "3", "Symbol, footprint", "chân nào hàn vào đâu", "green", "xong, bài 03.5"), (3, top, "4", "BOM", "mã nào, hãng nào", "green", "còn 3 mã, phần 03"),
-         (3, bot, "5", "PCB và DRC", "đặt linh kiện, đi dây", "orange", "chặng kế tiếp"), (2, bot, "6", "3D viewer", "soát lắp ghép bằng mắt", "grey", "chưa làm"),
-         (1, bot, "7", "Từ 2 lên 4 lớp", "GND liền một lớp", "grey", "chưa làm"), (0, bot, "8", "BMS, motor, ECU", "ghép các khối lại", "grey", "đích đến"))
+         (3, bot, "5", "PCB và DRC", "đặt linh kiện, đi dây", "green", "xong, phần 04"), (2, bot, "6", "3D viewer", "soát lắp ghép bằng mắt", "green", "xong, bài 04.1"),
+         (1, bot, "7", "Từ 2 lên 4 lớp", "GND liền một lớp", "green", "xong, bài 04.2"), (0, bot, "8", "BMS, motor, ECU", "ghép các khối lại", "orange", "chặng kế tiếp"))
     for i, y, n, t, s, c, st in S:
         x = X[i]; col = P[c][0]
         f.raw(f'<circle cx="{x}" cy="{y}" r="25" fill="{col if c != "grey" else "white"}" stroke="{col}" stroke-width="3"/>')
